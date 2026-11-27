@@ -216,6 +216,17 @@ export async function offerRestore() {
   return ok;
 }
 
+/** Proefversie: laad het VBG-voorbeeld als er nog niets geladen is (alleen via http, niet als los bestand). */
+export async function loadSample() {
+  if (heeftInhoud(store.get()) || !location.protocol.startsWith('http')) return;
+  try {
+    const r = await fetch('voorbeeld.begroting.json');
+    if (!r.ok) return;
+    await adoptNew(parseProject(await r.text()), 'Voorbeeld (proefversie)');
+    toast('Proefversie: het voorbeeldproject Van Boekel – Gemalen is geladen (periode 1–11 afgesloten, peilperiode 12).', 6000);
+  } catch { /* geen voorbeeld beschikbaar */ }
+}
+
 function flushSave() {
   if (!pending || !handle || store.isReadOnly()) return;
   clearTimeout(saveTimer);

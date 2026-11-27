@@ -2,7 +2,7 @@
 import { createProject } from '../core/model.js';
 import { createStore } from './store.js';
 import { toast } from './ui.js';
-import { mountFileIO, openProject, saveProject, newProject, offerRestore } from './fileIO.js';
+import { mountFileIO, openProject, saveProject, newProject, offerRestore, loadSample } from './fileIO.js';
 import { mountBalk } from './balk.js';
 import { startImport } from './importView.js';
 import { mountProject } from './views/project.js';
@@ -42,4 +42,4 @@ mountUren(document.getElementById('view-uren'), store);
 mountVoortgang(document.getElementById('view-voortgang'), store);
 mountFacturatie(document.getElementById('view-facturatie'), store);
 mountWijzigingen(document.getElementById('view-wijzigingen'), store);
-offerRestore();
+offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });
