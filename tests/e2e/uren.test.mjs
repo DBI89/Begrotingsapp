@@ -15,8 +15,8 @@ before(async () => {
 after(async () => browser?.close());
 
 test('alle 1.033 urenregels; filter "Niet gekoppeld" geeft er 2', async () => {
-  assert.equal(await rijen().count(), 1033);
   assert.match(await page.textContent('#view-uren .kop'), /1\.033 regels/);
+  assert.ok(await rijen().count() < 400, 'lange lijst: alleen de rijen in beeld worden getekend');
   await page.selectOption('#uren-filter', 'los');
   assert.equal(await rijen().count(), 2);
   await page.selectOption('#uren-filter', 'alle');
@@ -46,7 +46,7 @@ test('soort uren aanpassen blijft staan na het inlezen van een nieuwe AFAS-expor
 test('een wijziging plus hertekenen van 1.033 regels blijft onder 400 ms', async () => {
   await page.keyboard.press('Control+z'); // terug naar de werkboekuren
   await page.keyboard.press('Control+z');
-  assert.equal(await rijen().count(), 1033);
+  assert.equal(await stand(page, 'p.uren.regels.length'), 1033);
   const ms = await page.evaluate(() => {
     const s = window.__begrotingsapp.store;
     const t = performance.now();
@@ -54,6 +54,18 @@ test('een wijziging plus hertekenen van 1.033 regels blijft onder 400 ms', async
     return performance.now() - t;
   });
   assert.ok(ms < 400, `duurde ${ms} ms`);
+});
+
+test('naar onderen scrollen toont de laatste regel; pijltje omlaag volgt de selectie', async () => {
+  await page.selectOption('#uren-filter', 'alle');
+  await page.locator('#uren').evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  await page.waitForTimeout(100);
+  assert.equal(await page.locator('#uren td[data-r="1032"]').count() > 0, true);
+  await page.locator('#uren').evaluate((el) => { el.scrollTop = 0; });
+  await page.waitForTimeout(100);
+  await page.locator('#uren td[data-r="0"][data-k=naam]').click();
+  for (let i = 0; i < 120; i++) await page.keyboard.press('ArrowDown');
+  assert.match(await page.locator('#uren td[data-r="120"][data-k=naam]').getAttribute('class'), /sel/);
 });
 
 test('geen fouten in de console', () => assert.deepEqual(errors, []));

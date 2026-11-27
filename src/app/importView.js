@@ -1,7 +1,7 @@
 // Importeren: VBG-werkboek (nieuw project) of scopebestand (nieuw project uit de scope).
 import * as XLSX from 'xlsx';
 import { h, dialog, toast } from './ui.js';
-import { pickFileFallback, confirmLeaveUnsaved, adoptNew, vraagProjectgegevens } from './fileIO.js';
+import { pickFileFallback, confirmVervangen, adoptNew, vraagProjectgegevens } from './fileIO.js';
 import { importWerkboek } from '../import/werkboek.js';
 import { sluitImportPeriodes } from '../core/periodes.js';
 import { nieuwProjectUitScope } from '../core/scope.js';
@@ -56,7 +56,7 @@ async function importeerScopeBestand() {
 }
 
 export async function startImport() {
-  if (!(await confirmLeaveUnsaved('importeren'))) return;
+  if (!(await confirmVervangen('importeren'))) return;
   const keuze = await new Promise((resolve) => {
     const opt = (value, titel, tekst) => h('button', { class: 'opt', onclick: () => { document.getElementById('dialog').close(); resolve(value); } }, h('div', {}, h('b', {}, titel), tekst));
     dialog('Importeren', h('div', {},

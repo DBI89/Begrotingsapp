@@ -322,3 +322,4 @@ table.tb tr.n1 td:nth-child(-n+2),table.tb tr.groep td:nth-child(-n+2){backgroun
 .blok{display:flex;flex-direction:column;min-height:240px;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
 .blok .tabel-wrap{max-height:460px}
 table.tb tr.conflict td{background:var(--bad-soft)}
+table.tb tr.vul-rij td{border:0;padding:0}

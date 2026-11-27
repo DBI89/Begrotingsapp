@@ -35,3 +35,22 @@ test('alleen-lezen weigert mutaties', () => {
   s.setReadOnly(true);
   assert.throws(() => s.mutate('x', () => {}), /alleen-lezen/);
 });
+
+test('review 1: na een mislukte mutatie krijgen de schermen een seintje (rollback)', () => {
+  const s = createStore(laadVbg().project);
+  const labels = [];
+  s.subscribe((l) => labels.push(l));
+  const voor = s.get();
+  assert.throws(() => s.mutate('kapot', () => { throw new Error('mis'); }));
+  assert.deepEqual(labels, ['rollback']);
+  assert.notEqual(s.get(), voor, 'project is vervangen door de herstelde kopie');
+});
+
+test('review 2: peilperiode bekijken mag ook in alleen-lezen, zonder undo-stap', () => {
+  const s = createStore(laadVbg().project);
+  s.setReadOnly(true);
+  s.bekijkPeriode(11);
+  assert.equal(s.get().meta.peilperiode, 11);
+  assert.equal(s.stand().nr, 11);
+  assert.equal(s.canUndo(), false);
+});

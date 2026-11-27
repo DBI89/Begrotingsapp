@@ -23,7 +23,9 @@ export function createStore(initial) {
       try {
         fn(project);
       } catch (e) {
+        // Herstelde kopie: schermen moeten opnieuw tekenen, anders bewerken ze nog het weggegooide project.
         project = JSON.parse(snapshot);
+        notify('rollback');
         throw e;
       }
       undoStack.push(snapshot);
@@ -45,6 +47,8 @@ export function createStore(initial) {
       notify('redo');
       return true;
     },
+    /** Peilperiode kiezen is een weergavekeuze: ook in alleen-lezen, zonder undo-stap. */
+    bekijkPeriode(nr) { project.meta.peilperiode = nr; notify('peil'); },
     canUndo: () => undoStack.length > 0,
     canRedo: () => redoStack.length > 0,
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },

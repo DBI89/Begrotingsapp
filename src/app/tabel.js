@@ -10,6 +10,8 @@ import { parseGetal, parseProcent, fmtGetal, fmtEuro, fmtProcent } from './invoe
  */
 
 const NUM = new Set(['getal', 'euro', 'procent']);
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ESC[ch]);
 
 export function toonWaarde(k, rij) {
   if (k.tekst) return k.tekst(rij);
@@ -53,6 +55,7 @@ export function leesInvoer(k, tekst, rij) {
 const magBewerken = (k, rij) => k.soort !== 'berekend' && !!k.zet && (k.bewerkbaar ? k.bewerkbaar(rij) : true);
 
 /**
+ * voorPlakken(kolommen, breedte): optionele controle vóór het plakken; geeft een melding terug om het plakken te weigeren.
  * @param {HTMLElement} container
  * @param {{store:any, id?:string, kolommen:Kolom[]|(()=>Kolom[]), rijen:()=>any[], rijKlasse?:(rij:any)=>string, label?:string,
  *   leeg?:string, onSelectie?:(rij:any)=>void}} opt
@@ -79,14 +82,11 @@ export function mountTabel(container, opt) {
       class: NUM.has(k.soort) ? 'num' : '', title: k.titel || k.label,
       style: k.breedte ? { minWidth: `${k.breedte}px`, maxWidth: `${Math.max(k.breedte, 60)}px` } : null,
     }, k.label))));
-    const tbody = h('tbody', {}, rijen.map((rij, r) => h('tr', { class: opt.rijKlasse?.(rij) || '' }, kolommen.map((k, c) => {
-      const cls = [NUM.has(k.soort) ? 'num' : '', magBewerken(k, rij) ? '' : 'ro', k.klasse?.(rij) || '', r === sel.r && c === sel.c ? 'sel' : ''].filter(Boolean).join(' ');
-      const tekst = toonWaarde(k, rij);
-      return h('td', { class: cls, 'data-k': k.key, 'data-r': r, 'data-c': c, title: tekst.length > 30 ? tekst : null }, tekst);
-    }))));
-    const table = h('table', { class: 'tb' }, thead, tbody);
+    const table = h('table', { class: 'tb' }, thead, h('tbody'));
     if (!rijen.length && opt.leeg) wrap.replaceChildren(table, h('p', { class: 'leeg-tab' }, opt.leeg));
     else wrap.replaceChildren(table);
+    venster = null;
+    tekenRijen(true);
     const eerste = wrap.querySelector('tbody td:nth-child(1)');
     if (eerste) wrap.style.setProperty('--k1', `${eerste.offsetWidth}px`);
     editor = null;
@@ -94,9 +94,55 @@ export function mountTabel(container, opt) {
 
   const td = (r, c) => wrap.querySelector(`td[data-r="${r}"][data-c="${c}"]`);
 
+  // Lange lijsten (urenlijst): alleen de rijen in beeld plus een marge tekenen; lege rijen boven en onder houden de schuifbalk goed.
+  const MARGE = 30, VIRTUEEL_VANAF = 200;
+  let RIJ = 29; // wordt na het eerste tekenen gemeten
+  let venster = null;
+  function tekenRijen(forceer = false) {
+    const tbody = wrap.querySelector('tbody');
+    if (!tbody) return;
+    const n = rijen.length;
+    let van = 0, tot = n;
+    if (n > VIRTUEEL_VANAF) {
+      const top = Math.floor(wrap.scrollTop / RIJ);
+      van = Math.max(0, top - MARGE);
+      tot = Math.min(n, top + Math.ceil((wrap.clientHeight || 900) / RIJ) + MARGE);
+      if (!forceer && venster && van >= venster.van && tot <= venster.tot) return;
+      van = Math.max(0, van - MARGE);
+      tot = Math.min(n, tot + MARGE);
+    }
+    venster = { van, tot };
+    const delen = [];
+    if (van > 0) delen.push(`<tr class="vul-rij" style="height:${van * RIJ}px"></tr>`);
+    for (let r = van; r < tot; r++) {
+      const rij = rijen[r];
+      delen.push(`<tr class="${esc(opt.rijKlasse?.(rij) || '')}">`);
+      kolommen.forEach((k, c) => {
+        const cls = [NUM.has(k.soort) ? 'num' : '', magBewerken(k, rij) ? '' : 'ro', k.klasse?.(rij) || '', r === sel.r && c === sel.c ? 'sel' : ''].filter(Boolean).join(' ');
+        const tekst = toonWaarde(k, rij);
+        delen.push(`<td class="${esc(cls)}" data-k="${esc(k.key)}" data-r="${r}" data-c="${c}"${tekst.length > 30 ? ` title="${esc(tekst)}"` : ''}>${esc(tekst)}</td>`);
+      });
+      delen.push('</tr>');
+    }
+    if (tot < n) delen.push(`<tr class="vul-rij" style="height:${(n - tot) * RIJ}px"></tr>`);
+    tbody.innerHTML = delen.join('');
+    const echte = tbody.querySelector('tr:not(.vul-rij)');
+    if (echte && echte.offsetHeight) RIJ = echte.offsetHeight;
+  }
+  let scrollGepland = false;
+  wrap.addEventListener('scroll', () => {
+    if (editor || scrollGepland || rijen.length <= VIRTUEEL_VANAF) return;
+    scrollGepland = true;
+    requestAnimationFrame(() => { scrollGepland = false; tekenRijen(); });
+  });
+
   function kies(r, c, { scroll = true } = {}) {
     td(sel.r, sel.c)?.classList.remove('sel');
     sel = { r: Math.max(0, Math.min(r, rijen.length - 1)), c: Math.max(0, Math.min(c, kolommen.length - 1)) };
+    if (venster && (sel.r < venster.van || sel.r >= venster.tot)) {
+      wrap.scrollTop = Math.max(0, sel.r * RIJ - wrap.clientHeight / 2);
+      tekenRijen(true);
+    }
     const cel = td(sel.r, sel.c);
     cel?.classList.add('sel');
     if (scroll) cel?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -122,8 +168,14 @@ export function mountTabel(container, opt) {
     const cel = td(sel.r, sel.c);
     let input;
     if (k.soort === 'keuze') {
-      input = h('select', {}, keuzes(k, rij).map((o) => h('option', { value: o.waarde, selected: o.waarde === (k.waarde(rij) ?? '') }, o.label)));
-      input.addEventListener('change', () => { const pos = { ...sel }; editor = null; zetWaarde(pos.r, pos.c, input.value); wrap.focus(); });
+      const opts = keuzes(k, rij);
+      const letter = begin && opts.find((o) => o.label.toLowerCase().startsWith(begin.toLowerCase()));
+      const gekozen = letter ? letter.waarde : (k.waarde(rij) ?? '');
+      input = h('select', {}, opts.map((o) => h('option', { value: o.waarde, selected: o.waarde === gekozen }, o.label)));
+      // Pijltjes in een gesloten keuzelijst geven al 'change': dan pas vastleggen bij Enter/Tab/verlaten. Een muiskeuze legt direct vast.
+      let toetsenbord = false;
+      input.addEventListener('keydown', () => { toetsenbord = true; });
+      input.addEventListener('change', () => { if (!toetsenbord) stopEdit(true); });
     } else {
       const huidig = k.waarde(rij);
       const start = begin ?? (huidig == null ? '' : k.soort === 'procent' ? fmtGetal(huidig * 100, 2).replace(/,00$/, '')
@@ -143,7 +195,7 @@ export function mountTabel(container, opt) {
     const { input, r, c } = editor;
     editor = null;
     const rij = rijen[r], k = kolommen[c];
-    if (opslaan && k.soort !== 'keuze') {
+    if (opslaan) {
       const ok = zetWaarde(r, c, input.value);
       if (!ok) { teken(); kies(r, c); wrap.focus(); return; }
     }
@@ -182,7 +234,7 @@ export function mountTabel(container, opt) {
       if (k && rij && magBewerken(k, rij) && !store.isReadOnly()) zetWaarde(sel.r, sel.c, '');
     } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
-      if (kolommen[sel.c]?.soort === 'keuze') startEdit(); else startEdit(e.key);
+      startEdit(e.key);
     }
   });
   wrap.addEventListener('focusout', (e) => { if (editor && !wrap.contains(e.relatedTarget)) stopEdit(true); });
@@ -194,19 +246,27 @@ export function mountTabel(container, opt) {
     e.preventDefault();
     if (store.isReadOnly()) { toast('Dit bestand is alleen-lezen geopend.'); return; }
     const blok = tekst.replace(/\r/g, '').replace(/\n$/, '').split('\n').map((l) => l.split('\t'));
+    const breedte = Math.max(...blok.map((r) => r.length));
+    const bezwaar = opt.voorPlakken?.(kolommen.slice(sel.c, sel.c + breedte), breedte);
+    if (bezwaar) { toast(bezwaar, 7000); return; }
     const wijzigingen = [];
     const fouten = [];
+    let overgeslagen = 0;
     blok.forEach((regel, i) => regel.forEach((v, j) => {
       const r = sel.r + i, c = sel.c + j;
       const rij = rijen[r], k = kolommen[c];
-      if (!rij || !k || !magBewerken(k, rij)) return;
+      if (!rij || !k) { if (v !== '') overgeslagen++; return; }
+      if (!magBewerken(k, rij)) { if (v !== '' || k.soort !== 'berekend') overgeslagen++; return; }
       const w = leesInvoer(k, v, rij);
       if (w === undefined) fouten.push(`"${v}" (${k.label})`);
       else wijzigingen.push([k, rij, w]);
     }));
     if (wijzigingen.length) wijzig('plakken', (p) => { for (const [k, rij, w] of wijzigingen) k.zet(rij, w, p); });
-    if (fouten.length) toast(`Niet geplakt, ongeldige waarde: ${fouten.slice(0, 3).join(', ')}${fouten.length > 3 ? ' …' : ''}`, 5000);
-    else toast(`${wijzigingen.length} cel${wijzigingen.length === 1 ? '' : 'len'} geplakt.`);
+    const n = wijzigingen.length;
+    const delen = [`${n} cel${n === 1 ? '' : 'len'} geplakt`];
+    if (overgeslagen) delen.push(`${overgeslagen} overgeslagen (niet te bewerken of buiten de tabel)`);
+    if (fouten.length) delen.push(`niet geplakt, ongeldige waarde: ${fouten.slice(0, 3).join(', ')}${fouten.length > 3 ? ' …' : ''}`);
+    toast(`${delen.join('; ')}.`, fouten.length || overgeslagen ? 6000 : 3200);
   });
 
   return { teken, wrap, selectie: () => rijen[sel.r], kies };

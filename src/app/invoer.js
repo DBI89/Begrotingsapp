@@ -1,6 +1,10 @@
 // Invoer en weergave van getallen, bedragen, procenten en KPI's in nl-NL (puur, zonder DOM).
 
-const nl = (n, dec) => n.toLocaleString('nl-NL', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const NF = new Map();
+const nl = (n, dec) => {
+  if (!NF.has(dec)) NF.set(dec, new Intl.NumberFormat('nl-NL', { minimumFractionDigits: dec, maximumFractionDigits: dec }));
+  return NF.get(dec).format(n);
+};
 
 /** '1.234,5', '1234,5', '1234.5', '€ 1.000' → getal; leeg → null; ongeldig → undefined. */
 export function parseGetal(s) {

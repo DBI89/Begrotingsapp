@@ -16,7 +16,7 @@ export function mountBalk(store) {
     const dicht = p.periodestanden.some((s) => s.nr === nr);
     const laatste = p.periodestanden.at(-1)?.nr;
     const sel = h('select', { id: 'peilperiode', title: 'Peilperiode: alle bladen rekenen tot en met het einde van deze periode',
-      onchange: (e) => store.mutate('peilperiode', (q) => { q.meta.peilperiode = +e.target.value; }) },
+      onchange: (e) => store.bekijkPeriode(+e.target.value) },
     periodes(p).map((x) => h('option', { value: x.nr, selected: x.nr === nr }, `Periode ${x.nr} · t/m ${fmtDate(x.einde)}`)));
     const knop = dicht
       ? h('button', { class: 'btn sm', 'data-peil': 'heropenen', disabled: nr !== laatste || store.isReadOnly(),

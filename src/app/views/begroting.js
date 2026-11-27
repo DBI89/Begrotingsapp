@@ -90,7 +90,15 @@ export function mountBegroting(view, store) {
     h('span', { class: 'hint' }, 'F01…F15: aandeel per functie (1 = alle uren, 0,2 = 20% extra). Budget = uren × Σ(aandeel × tarief) + specifiek budget.'));
   const wrapper = h('div', { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' } });
   view.append(toolbar, kop, wrapper);
-  tabel = mountTabel(wrapper, { store, id: 'begroting', rijen, kolommen, rijKlasse: (r) => `n${r.niveau}` });
+  const voorPlakken = (kols) => {
+    const verborgen = store.get().functies.length - kolommen().filter((k) => /^f\d\d$/.test(k.key)).length;
+    const overFuncties = kols.some((k) => /^f\d\d$/.test(k.key)) && kols.some((k) => k.key === 'specifiek' || k.key === 'toelichting');
+    if (!alleFuncties && verborgen > 0 && overFuncties) {
+      return `Niet geplakt: ${verborgen} functiekolom(men) zijn verborgen, dus de waarden zouden in de verkeerde kolommen komen. Schakel eerst "Alle 15 functies tonen" in.`;
+    }
+    return null;
+  };
+  tabel = mountTabel(wrapper, { store, id: 'begroting', rijen, kolommen, voorPlakken, rijKlasse: (r) => `n${r.niveau}` });
 
   const render = whenVisible(view, () => {
     const p = store.get();

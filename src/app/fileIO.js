@@ -1,7 +1,7 @@
 // Projectbestand openen en opslaan (File System Access API), automatisch opslaan, browserkopie en lock.
 // Aangepast uit planningsapp/src/app/fileIO.js.
 import { h, toast, dialog, promptDialog, confirmDialog, parseDateInput } from './ui.js';
-import { serializeProject, parseProject, lockStatus, takeLock, releaseLock } from '../core/storage.js';
+import { serializeProject, parseProject, lockStatus, releaseLock } from '../core/storage.js';
 import { createProject } from '../core/model.js';
 import { berekenStand } from '../core/voortgang.js';
 
@@ -9,6 +9,9 @@ const BACKUP_KEY = 'begrotingsapp:backup';
 const USER_KEY = 'begrotingsapp:user';
 const TYPES = [{ description: 'Begrotingsbestand', accept: { 'application/json': ['.begroting.json', '.json'] } }];
 
+// mijnLock: de lock die deze sessie op het bestand heeft. Wordt bij elke schrijfactie opnieuw gezet,
+// zodat ongedaan maken (dat een oudere kopie van het project terugzet) hem niet uit het bestand haalt.
+let mijnLock = null;
 let store, handle = null, fileName = '', savedAt = null, saveTimer = null, pending = false, saving = Promise.resolve();
 const inFrame = () => { try { return window.self !== window.top; } catch { return true; } };
 // In een ingesloten pagina blokkeert de browser de bestandskiezer: dan uploaden/downloaden.
@@ -37,8 +40,10 @@ function updateLabel() {
 async function writeHandle() {
   if (!handle) return;
   pending = false;
+  const p = store.get();
+  if (mijnLock && !store.isReadOnly()) p.lock = { ...mijnLock };
   const w = await handle.createWritable();
-  await w.write(serializeProject(store.get()));
+  await w.write(serializeProject(p));
   await w.close();
   savedAt = new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
   updateLabel();
@@ -98,7 +103,7 @@ async function adopt(project, newHandle, name, { forceReadOnly = false } = {}) {
   store.set(project);
   store.setReadOnly(readOnly);
   if (!readOnly && handle) {
-    takeLock(store.get(), me, now);
+    mijnLock = { by: me, at: now };
     await writeHandle();
   }
   updateLabel();
@@ -136,9 +141,11 @@ export async function saveProject({ saveAs = false } = {}) {
   try {
     if (supported()) {
       if (!handle || saveAs) {
-        handle = await window.showSaveFilePicker({ suggestedName: name, types: TYPES });
+        const nieuw = await window.showSaveFilePicker({ suggestedName: name, types: TYPES });
+        await releaseCurrent(); // Opslaan als: het oude bestand vrijgeven
+        handle = nieuw;
         fileName = handle.name;
-        takeLock(p, await userName(), new Date().toISOString());
+        mijnLock = { by: await userName(), at: new Date().toISOString() };
       }
       await writeHandle();
       toast('Opgeslagen.');
@@ -194,9 +201,17 @@ export async function adoptNew(project, name = '') {
 
 async function releaseCurrent() {
   if (handle && !store.isReadOnly()) {
+    mijnLock = null;
     releaseLock(store.get());
     await writeHandle().catch(() => {});
   }
+  mijnLock = null;
+}
+
+/** Vóór een import: bevestiging als er een project open is (opgeslagen of niet). */
+export async function confirmVervangen(action) {
+  if (!handle) return confirmLeaveUnsaved(action);
+  return confirmDialog('Huidig project sluiten', `Importeren maakt een nieuw project. Het huidige project is opgeslagen in ${fileName} en wordt gesloten.`, 'Doorgaan');
 }
 
 export async function offerRestore() {
@@ -242,7 +257,7 @@ export function mountFileIO(theStore) {
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
   window.addEventListener('pagehide', () => {
-    if (handle && !store.isReadOnly()) { clearTimeout(saveTimer); releaseLock(store.get()); writeHandle(); }
+    if (handle && !store.isReadOnly()) { clearTimeout(saveTimer); mijnLock = null; releaseLock(store.get()); writeHandle(); }
   });
   window.addEventListener('beforeunload', (e) => {
     if (pending || (!handle && heeftInhoud(store.get()))) { e.preventDefault(); e.returnValue = ''; }

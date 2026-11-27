@@ -8,7 +8,7 @@ const result = await build({
   format: 'iife',
   platform: 'browser',
   target: ['chrome110', 'edge110'],
-  minify: true,
+  minify: process.env.DEBUG ? false : true,
   write: false,
   logLevel: 'warning',
 });
