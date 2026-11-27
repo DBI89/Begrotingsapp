@@ -88,10 +88,15 @@ export function rowsFromCsv(text) {
   return rows;
 }
 
+/** UTF-8 als dat geldig is, anders Windows-1252 (zo slaat een Nederlandse Excel een CSV op). */
+function decodeer(bytes) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch { return new TextDecoder('windows-1252').decode(bytes); }
+}
+
 /** Een geüpload bestand (csv of xlsx) inlezen. */
 export function leesAfasBestand(XLSX, data, bestandsnaam) {
   const bytes = data instanceof ArrayBuffer ? new Uint8Array(data) : data;
-  if (/\.csv$|\.txt$/i.test(bestandsnaam)) return parseAfasRijen(rowsFromCsv(new TextDecoder('utf-8').decode(bytes)));
+  if (/\.csv$|\.txt$/i.test(bestandsnaam)) return parseAfasRijen(rowsFromCsv(decodeer(bytes)));
   const wb = XLSX.read(bytes, { type: 'array' });
   const ws = wb.Sheets[wb.SheetNames[0]];
   return parseAfasRijen(XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '', blankrows: false }));

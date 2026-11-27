@@ -4,11 +4,15 @@ import { SOORT_UREN, SOORT_ONBEKEND } from './lijsten.js';
 
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 
+// Sleutelvelden gelijk maken tussen xlsx (getallen) en csv (tekst): code zonder voorloopnullen, bedragen afgerond.
+const codeSleutel = (c) => String(c ?? '').trim().replace(/^0+(?=\d)/, '');
+const bedrag = (n) => (Number(n) || 0).toFixed(4);
+
 /** Vaste sleutel per regel; gelijke regels krijgen een volgnummer (#2, #3, …). */
 export function urenSleutels(regels) {
   const gezien = new Map();
   return regels.map((r) => {
-    const basis = [r.datum, r.naam, r.werkpakket, r.code, r.omschrijving, r.uren, r.verkoopBV].join('|');
+    const basis = [r.datum, r.naam, r.werkpakket, codeSleutel(r.code), r.omschrijving, bedrag(r.uren), bedrag(r.verkoopBV)].join('|');
     const n = (gezien.get(basis) || 0) + 1;
     gezien.set(basis, n);
     return n === 1 ? basis : `${basis}#${n}`;
@@ -46,6 +50,17 @@ export function gekoppeldeUren(p) {
 
 /** Een nieuwe export vervangt de vorige volledig; aanvullingen blijven bewaard op sleutel. */
 export function vervangUren(p, regels, bestandsnaam, datum) {
+  // Soort uren en toelichting die op de vorige regels stonden (uit het werkboek of een eerdere export)
+  // blijven bewaard als aanvulling, zodat een export zonder die kolommen ze niet wist.
+  if (p.uren) {
+    const oud = p.uren.regels;
+    urenSleutels(oud).forEach((k, i) => {
+      const r = oud[i];
+      if (!p.urenAanvullingen[k] && (r.soortUren || r.toelichting)) {
+        p.urenAanvullingen[k] = { soortUren: r.soortUren || '', toelichting: r.toelichting || '' };
+      }
+    });
+  }
   p.uren = { bestandsnaam, geimporteerdOp: datum, regels };
 }
 

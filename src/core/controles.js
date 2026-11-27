@@ -1,5 +1,5 @@
 // Controles op ontbrekende of tegenstrijdige gegevens (ontwerp §9), als pure berekening.
-import { activiteiten, korteCode } from './model.js';
+import { activiteiten, korteCode, periodeVan } from './model.js';
 import { berekenStand } from './voortgang.js';
 import { gekoppeldeUren } from './uren.js';
 import { afwijkingen } from './periodes.js';
@@ -55,8 +55,11 @@ export function berekenControles(p, stand = berekenStand(p, p.meta.peilperiode))
     controle(4, 'Urenregels zonder activiteit (AFAS-activiteit niet gekoppeld)', 'Scope, kolom AFAS-activiteit',
       zonderActiviteit.map((r) => ({ sleutel: r.sleutel, tekst: `${r.datum} ${r.naam}: "${r.werkpakket}" (€ ${r.verkoopBV})` })),
       { bedrag: zonderActiviteit.reduce((s, r) => s + r.verkoopBV, 0) }),
-    controle(5, 'Urenregels buiten de periodetabel', 'Project: startdatum en aantal periodes',
-      uren.filter((r) => r.periode === null).map((r) => ({ sleutel: r.sleutel, tekst: `${r.datum ?? 'geen datum'} ${r.naam}` }))),
+    controle(5, 'Urenregels en facturen buiten de periodetabel', 'Project: startdatum en aantal periodes', [
+      ...uren.filter((r) => r.periode === null).map((r) => ({ sleutel: r.sleutel, tekst: `${r.datum ?? 'geen datum'} ${r.naam}` })),
+      ...p.facturen.filter((f) => periodeVan(p, f.factuurdatum) === null)
+        .map((f) => ({ factuurId: f.id, tekst: `factuur ${f.ontvangstbon} (${f.factuurdatum ?? 'geen datum'}) telt niet mee in Gefactureerd` })),
+    ]),
     controle(6, 'Scope: elementen die uit het gekoppelde scopebestand verdwenen zijn', 'Scope: scopebestand bijwerken',
       (p.scopeBron?.verdwenen || []).map((code) => ({ tekst: code }))),
     controle(7, 'Voortgang: activiteit zonder voortgangsregel of voortgang bij een onbekende activiteit', 'Voortgang invoeren', [

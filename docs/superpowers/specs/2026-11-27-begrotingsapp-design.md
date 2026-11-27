@@ -249,7 +249,7 @@ De tabellen werken als in de Planningsapp: Excel-achtig, met inline bewerken, to
 2. AFAS-activiteit gekoppeld aan meer dan één activiteit. In VBG gaat dat om Werkpakket 18–20 (site engineering en as-built). De uren gaan dan naar de **eerste** activiteit met die code in documentvolgorde, zoals het werkboek doet.
 3. Activiteit zonder AFAS-activiteit.
 4. Urenregels zonder activiteit, met het bedrag.
-5. Urenregels buiten de periodetabel.
+5. Urenregels en facturen buiten de periodetabel.
 6. Scope: elementen die uit het gekoppelde scopebestand verdwenen zijn, of codes die ten opzichte van het scopebestand verschillen. (Dit vervangt "CBS-nummering verschoven t.o.v. begrotingsversie 1"; codes verschuiven in de app niet meer.)
 7. Voortgang: activiteit zonder voortgangsregel (geïmporteerd), of een onbekende of dubbele code bij de import.
 8. Planning: einddatum vóór start.

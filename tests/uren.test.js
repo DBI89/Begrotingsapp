@@ -61,6 +61,7 @@ test('kolommen zonder kopregel worden op positie A–P gelezen; ongeldige datum 
 test('handmatige soort uren blijft bewaard bij een nieuwe import; identieke regels krijgen eigen sleutels', () => {
   const { project: p } = laadVbg();
   const basis = { ...p.uren.regels[0], soortUren: '' };
+  p.uren = null; // begin zonder eerdere import, zodat alleen de handmatige aanvulling meetelt
   const ander = { ...basis, naam: 'Iemand anders', uren: 2, verkoopBV: 200 };
   vervangUren(p, [basis, basis, ander], 'week1.csv', '2026-11-27');
   const s = urenSleutels(p.uren.regels);
