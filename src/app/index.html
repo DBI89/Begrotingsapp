@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kostenvoortgang</title>
+<!--APP_CSS-->
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="18" width="5" height="9" rx="1.5"/><rect x="11.5" y="12" width="5" height="15" rx="1.5"/><rect x="19" y="6" width="5" height="21" rx="1.5"/></svg>
+      <div><b id="project-name">Kostenvoortgang</b><small id="file-state">Geen bestand geopend</small></div>
+    </div>
+    <div class="peil" id="peil"></div>
+    <div class="actions">
+      <button class="btn" data-action="new">Nieuw</button>
+      <button class="btn" data-action="open">Openen</button>
+      <button class="btn" data-action="save">Opslaan</button>
+      <button class="btn primary" data-action="import">Importeren</button>
+    </div>
+    <nav class="tabs" role="tablist" style="flex-basis:100%;flex-wrap:wrap">
+      <button class="tab on" data-tab="project" role="tab">Project</button>
+      <button class="tab" data-tab="scope" role="tab">Scope</button>
+      <button class="tab" data-tab="begroting" role="tab">Begroting</button>
+      <button class="tab" data-tab="uren" role="tab">Uren (AFAS)</button>
+      <button class="tab" data-tab="voortgang" role="tab">Voortgang invoeren</button>
+      <button class="tab" data-tab="facturatie" role="tab">Facturatie</button>
+      <button class="tab" data-tab="wijzigingen" role="tab">Wijzigingen</button>
+      <button class="tab" data-tab="overzicht" role="tab">Overzicht</button>
+      <button class="tab" data-tab="dashboard" role="tab">Dashboard</button>
+      <button class="tab" data-tab="ontwerpbudget" role="tab">Ontwerpbudget</button>
+      <button class="tab" data-tab="controles" role="tab">Controles</button>
+    </nav>
+  </header>
+  <div id="banner" hidden></div>
+  <main>
+    <section id="view-project" class="view on"></section>
+    <section id="view-scope" class="view"></section>
+    <section id="view-begroting" class="view"></section>
+    <section id="view-uren" class="view"></section>
+    <section id="view-voortgang" class="view"></section>
+    <section id="view-facturatie" class="view"></section>
+    <section id="view-wijzigingen" class="view"></section>
+    <section id="view-overzicht" class="view"><p class="leeg-tab">Volgt in fase 3.</p></section>
+    <section id="view-dashboard" class="view"><p class="leeg-tab">Volgt in fase 3.</p></section>
+    <section id="view-ontwerpbudget" class="view"><p class="leeg-tab">Volgt in fase 3.</p></section>
+    <section id="view-controles" class="view"><p class="leeg-tab">Volgt in fase 3.</p></section>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="dialog"></dialog>
+</div>
+<!--APP_JS-->
+</body>
+</html>
