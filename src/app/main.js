@@ -6,6 +6,7 @@ import { mountFileIO, openProject, saveProject, newProject, offerRestore } from 
 import { mountBalk } from './balk.js';
 import { startImport } from './importView.js';
 import { mountProject } from './views/project.js';
+import { mountScope } from './views/scope.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: new Date().toISOString().slice(0, 10) }));
 window.__begrotingsapp = { store };
@@ -31,4 +32,5 @@ document.addEventListener('keydown', (e) => {
 mountFileIO(store);
 mountBalk(store);
 mountProject(document.getElementById('view-project'), store);
+mountScope(document.getElementById('view-scope'), store);
 offerRestore();
