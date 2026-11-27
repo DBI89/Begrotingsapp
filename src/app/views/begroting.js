@@ -65,19 +65,19 @@ export function mountBegroting(view, store) {
       { key: 'code', label: 'Code', soort: 'tekst', waarde: (r) => korteCode(p, r.x.code) || r.x.code },
       { key: 'naam', label: 'Naam', soort: 'tekst', breedte: 340, tekst: (r) => inspring(r.niveau) + r.x.naam, waarde: (r) => r.x.naam,
         bewerkbaar: isRegel, zet: (r, v) => { r.x.naam = v; } },
+      { key: 'budget', label: 'Budget', soort: 'berekend', tekst: (r) => fmtEuro(isRegel(r) ? regelBudget(p, r.x) : perElement.get(r.x.id)?.budget), waarde: () => null, klasse: () => 'num' },
+      { key: 'netto', label: 'Netto uren', soort: 'berekend', tekst: (r) => fmtGetal(isRegel(r) ? regelNettoUren(p, r.x) : perElement.get(r.x.id)?.nettoUren, 1), waarde: () => null, klasse: () => 'num' },
+      { key: 'fte', label: 'Netto FTE', soort: 'berekend', tekst: (r) => fmtGetal(isRegel(r) ? regelNettoUren(p, r.x) / 40 : perElement.get(r.x.id)?.nettoFte, 2), waarde: () => null, klasse: () => 'num' },
       regelVeld('fase', 'Fase', 'keuze', 'fase', { keuzes: ['', ...FASE_CODES], elWaarde: (r) => (r.niveau === 4 ? r.x.fase : null) }),
       regelVeld('vakgebied', 'Vakgebied', 'keuze', 'vakgebied', { keuzes: ['', ...VAKGEBIEDEN.map((v) => v.naam)], breedte: 150 }),
       regelVeld('specialisme', 'Specialisme', 'keuze', 'specialisme', { keuzes: ['', ...SPECIALISMEN.map((v) => v.naam)], breedte: 150 }),
       regelVeld('uren', 'Uren', 'getal', 'uren', { dec: 1 }),
-      regelVeld('specifiek', 'Specifiek budget', 'euro', 'specifiekBudget'),
-      { key: 'netto', label: 'Netto uren', soort: 'berekend', tekst: (r) => fmtGetal(isRegel(r) ? regelNettoUren(p, r.x) : perElement.get(r.x.id)?.nettoUren, 1), waarde: () => null, klasse: () => 'num' },
-      { key: 'fte', label: 'Netto FTE', soort: 'berekend', tekst: (r) => fmtGetal(isRegel(r) ? regelNettoUren(p, r.x) / 40 : perElement.get(r.x.id)?.nettoFte, 2), waarde: () => null, klasse: () => 'num' },
-      { key: 'budget', label: 'Budget', soort: 'berekend', tekst: (r) => fmtEuro(isRegel(r) ? regelBudget(p, r.x) : perElement.get(r.x.id)?.budget), waarde: () => null, klasse: () => 'num' },
       ...functies.map((f) => ({
         key: `f${f.id.slice(-2)}`, label: `F${f.id.slice(-2)}`, titel: `${f.id}: ${f.naam || '—'} (€ ${fmtGetal(f.tarief, 2)}/u)`, soort: 'getal', dec: 2,
         waarde: (r) => (isRegel(r) ? (r.x.fracties[f.id] ?? null) : null), bewerkbaar: isRegel,
         zet: (r, v) => { if (v) r.x.fracties[f.id] = v; else delete r.x.fracties[f.id]; },
       })),
+      regelVeld('specifiek', 'Specifiek budget', 'euro', 'specifiekBudget'),
       regelVeld('toelichting', 'Toelichting', 'tekst', 'toelichting', { breedte: 240 }),
     ];
   }
