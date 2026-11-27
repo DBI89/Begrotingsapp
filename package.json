@@ -1,0 +1,14 @@
+{
+  "name": "begrotingsapp",
+  "version": "0.1.0",
+  "description": "Kostenvoortgang per project: begroting, uren uit AFAS, voortgang en prognose",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "xlsx": "^0.18.5"
+  }
+}
