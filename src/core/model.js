@@ -94,7 +94,12 @@ export function addElement(p, ouderId, velden = {}) {
     id: newId(), niveau: ouder.niveau + 1, naam: '', ...velden, code: `${ouder.code}.${teller}`, ouderId, teller,
   };
   if (el.niveau === MAX_NIVEAU_ELEMENT) Object.assign(el, { fase: el.fase || '', afasActiviteit: el.afasActiviteit || '' });
-  const familie = nakomelingIds(p, ouderId);
+  return plaatsElement(p, el);
+}
+
+/** Zet een element als laatste onder zijn ouder in de documentvolgorde (na alle nakomelingen van de ouder). */
+export function plaatsElement(p, el) {
+  const familie = nakomelingIds(p, el.ouderId);
   let i = p.elementen.length - 1;
   while (i >= 0 && !familie.has(p.elementen[i].id)) i--;
   p.elementen.splice(i + 1, 0, el);

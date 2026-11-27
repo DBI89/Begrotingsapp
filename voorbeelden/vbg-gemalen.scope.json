@@ -1,0 +1,300 @@
+{
+  "format": "scope",
+  "schemaVersion": 1,
+  "projectId": "00000000-0000-4000-8000-000000000001",
+  "project": {
+    "nummer": "000996",
+    "naam": "Van Boekel - Gemalen",
+    "opdrachtgever": ""
+  },
+  "fasen": [
+    "FO",
+    "SO",
+    "VO",
+    "DO",
+    "UO",
+    "SE",
+    "AB"
+  ],
+  "elementen": [
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "niveau": 1,
+      "code": "000996",
+      "naam": "Van Boekel - Gemalen",
+      "ouder": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "niveau": 2,
+      "code": "000996.1",
+      "naam": "Ontwerpen Gemalen",
+      "ouder": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "niveau": 3,
+      "code": "000996.1.1",
+      "naam": "Ontwerpen Gemaal Doespolder",
+      "ouder": "00000000-0000-4000-8000-000000000003"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "niveau": 4,
+      "code": "000996.1.1.1",
+      "naam": "Opstellen UO gemaal Doespolder",
+      "ouder": "00000000-0000-4000-8000-000000000004",
+      "fase": "UO",
+      "afasActiviteit": "Werkpakket 1"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "niveau": 3,
+      "code": "000996.1.2",
+      "naam": "Ontwerpen Gemaal Voorofsepolder",
+      "ouder": "00000000-0000-4000-8000-000000000003"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000007",
+      "niveau": 4,
+      "code": "000996.1.2.1",
+      "naam": "Opstellen VO gemaal Voorofsepolder",
+      "ouder": "00000000-0000-4000-8000-000000000006",
+      "fase": "VO",
+      "afasActiviteit": "Werkpakket 2"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "niveau": 4,
+      "code": "000996.1.2.2",
+      "naam": "Opstellen DO gemaal Voorofsepolder",
+      "ouder": "00000000-0000-4000-8000-000000000006",
+      "fase": "DO",
+      "afasActiviteit": "Werkpakket 3"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000009",
+      "niveau": 4,
+      "code": "000996.1.2.3",
+      "naam": "Opstellen UO gemaal Voorofsepolder",
+      "ouder": "00000000-0000-4000-8000-000000000006",
+      "fase": "UO",
+      "afasActiviteit": "Werkpakket 4"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000010",
+      "niveau": 3,
+      "code": "000996.1.3",
+      "naam": "Ontwerpen Gemaal Zwetterpolder",
+      "ouder": "00000000-0000-4000-8000-000000000003"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "niveau": 4,
+      "code": "000996.1.3.1",
+      "naam": "Opstellen VO gemaal Zwetterpolder",
+      "ouder": "00000000-0000-4000-8000-000000000010",
+      "fase": "VO",
+      "afasActiviteit": "Werkpakket 5"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000012",
+      "niveau": 4,
+      "code": "000996.1.3.2",
+      "naam": "Opstellen DO gemaal Zwetterpolder",
+      "ouder": "00000000-0000-4000-8000-000000000010",
+      "fase": "DO",
+      "afasActiviteit": "Werkpakket 6"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000013",
+      "niveau": 4,
+      "code": "000996.1.3.3",
+      "naam": "Opstellen UO gemaal Zwetterpolder",
+      "ouder": "00000000-0000-4000-8000-000000000010",
+      "fase": "UO",
+      "afasActiviteit": "Werkpakket 7"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000014",
+      "niveau": 3,
+      "code": "000996.1.4",
+      "naam": "Ontwerpen Gemaal Ridderveld de Bijlen",
+      "ouder": "00000000-0000-4000-8000-000000000003"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000015",
+      "niveau": 4,
+      "code": "000996.1.4.1",
+      "naam": "Opstellen VO gemaal Ridderveld de Bijlen",
+      "ouder": "00000000-0000-4000-8000-000000000014",
+      "fase": "VO",
+      "afasActiviteit": "Werkpakket 11"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000016",
+      "niveau": 4,
+      "code": "000996.1.4.2",
+      "naam": "Opstellen DO gemaal Bouw Ridderveld de Bijlen",
+      "ouder": "00000000-0000-4000-8000-000000000014",
+      "fase": "DO",
+      "afasActiviteit": "Werkpakket 12"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000017",
+      "niveau": 4,
+      "code": "000996.1.4.3",
+      "naam": "Opstellen UO gemaal Ridderveld de Bijlen",
+      "ouder": "00000000-0000-4000-8000-000000000014",
+      "fase": "UO",
+      "afasActiviteit": "Werkpakket 13"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000018",
+      "niveau": 3,
+      "code": "000996.1.5",
+      "naam": "Integrale ontwerpleiding",
+      "ouder": "00000000-0000-4000-8000-000000000003"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000019",
+      "niveau": 4,
+      "code": "000996.1.5.1",
+      "naam": "Integrale overleggen en samenwerkingsdag",
+      "ouder": "00000000-0000-4000-8000-000000000018",
+      "fase": "FO",
+      "afasActiviteit": "Werkpakket 15"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000020",
+      "niveau": 2,
+      "code": "000996.2",
+      "naam": "Realisatiefase Gemalen",
+      "ouder": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000021",
+      "niveau": 3,
+      "code": "000996.2.1",
+      "naam": "Realisatiefase Doespolder",
+      "ouder": "00000000-0000-4000-8000-000000000020"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000022",
+      "niveau": 4,
+      "code": "000996.2.1.1",
+      "naam": "Site Engineering Doespolder",
+      "ouder": "00000000-0000-4000-8000-000000000021",
+      "fase": "SE",
+      "afasActiviteit": "Werkpakket 17"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000023",
+      "niveau": 4,
+      "code": "000996.2.1.2",
+      "naam": "As-built Doespolder",
+      "ouder": "00000000-0000-4000-8000-000000000021",
+      "fase": "AB",
+      "afasActiviteit": ""
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000024",
+      "niveau": 3,
+      "code": "000996.2.2",
+      "naam": "Realisatiefase Voorofsepolder",
+      "ouder": "00000000-0000-4000-8000-000000000020"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000025",
+      "niveau": 4,
+      "code": "000996.2.2.1",
+      "naam": "Site Engineering Voorofsepolder",
+      "ouder": "00000000-0000-4000-8000-000000000024",
+      "fase": "SE",
+      "afasActiviteit": "Werkpakket 18"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000026",
+      "niveau": 4,
+      "code": "000996.2.2.2",
+      "naam": "As-built Voorofsepolder",
+      "ouder": "00000000-0000-4000-8000-000000000024",
+      "fase": "AB",
+      "afasActiviteit": "Werkpakket 18"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000027",
+      "niveau": 3,
+      "code": "000996.2.3",
+      "naam": "Realisatiefase Zwetterpolder",
+      "ouder": "00000000-0000-4000-8000-000000000020"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000028",
+      "niveau": 4,
+      "code": "000996.2.3.1",
+      "naam": "Site Engineering Zwetterpolder",
+      "ouder": "00000000-0000-4000-8000-000000000027",
+      "fase": "SE",
+      "afasActiviteit": "Werkpakket 19"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000029",
+      "niveau": 4,
+      "code": "000996.2.3.2",
+      "naam": "As-built Zwetterpolder",
+      "ouder": "00000000-0000-4000-8000-000000000027",
+      "fase": "AB",
+      "afasActiviteit": "Werkpakket 19"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000030",
+      "niveau": 3,
+      "code": "000996.2.4",
+      "naam": "Realisatiefase Ridderveld de Bijlen",
+      "ouder": "00000000-0000-4000-8000-000000000020"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000031",
+      "niveau": 4,
+      "code": "000996.2.4.1",
+      "naam": "Site Engineering Ridderveld de Bijlen",
+      "ouder": "00000000-0000-4000-8000-000000000030",
+      "fase": "SE",
+      "afasActiviteit": "Werkpakket 20"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000032",
+      "niveau": 4,
+      "code": "000996.2.4.2",
+      "naam": "As-built Ridderveld de Bijlen",
+      "ouder": "00000000-0000-4000-8000-000000000030",
+      "fase": "AB",
+      "afasActiviteit": "Werkpakket 20"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000033",
+      "niveau": 2,
+      "code": "000996.3",
+      "naam": "Ontwerpen Tijdelijke voorzieningen",
+      "ouder": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000034",
+      "niveau": 3,
+      "code": "000996.3.1",
+      "naam": "Opstellen UO Hulpwerk Voorofsepolder",
+      "ouder": "00000000-0000-4000-8000-000000000033"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000035",
+      "niveau": 4,
+      "code": "000996.3.1.1",
+      "naam": "Opstellen UO Stempelraam Voorofsepolder",
+      "ouder": "00000000-0000-4000-8000-000000000034",
+      "fase": "UO",
+      "afasActiviteit": "Werkpakket 21"
+    }
+  ],
+  "bijgewerkt": "2026-11-27"
+}
