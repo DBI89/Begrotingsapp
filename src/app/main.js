@@ -8,6 +8,7 @@ import { startImport } from './importView.js';
 import { mountProject } from './views/project.js';
 import { mountScope } from './views/scope.js';
 import { mountBegroting } from './views/begroting.js';
+import { mountUren } from './views/uren.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: new Date().toISOString().slice(0, 10) }));
 window.__begrotingsapp = { store };
@@ -35,4 +36,5 @@ mountBalk(store);
 mountProject(document.getElementById('view-project'), store);
 mountScope(document.getElementById('view-scope'), store);
 mountBegroting(document.getElementById('view-begroting'), store);
+mountUren(document.getElementById('view-uren'), store);
 offerRestore();
