@@ -5,6 +5,7 @@ import { toast } from './ui.js';
 import { mountFileIO, openProject, saveProject, newProject, offerRestore } from './fileIO.js';
 import { mountBalk } from './balk.js';
 import { startImport } from './importView.js';
+import { mountProject } from './views/project.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: new Date().toISOString().slice(0, 10) }));
 window.__begrotingsapp = { store };
@@ -29,4 +30,5 @@ document.addEventListener('keydown', (e) => {
 
 mountFileIO(store);
 mountBalk(store);
+mountProject(document.getElementById('view-project'), store);
 offerRestore();
