@@ -160,7 +160,7 @@ Afgeleid en dus niet opgeslagen: de periodetabel, de peildatum, de vorige period
 - Budget begrotingsregel (niveau 5) = uren × Σ(fractie functie × tarief functie) + specifiek budget.
 - Netto uren begrotingsregel = uren × Σ(fracties). Netto FTE = netto uren / 40.
 - Niveau 1–4 = de som van de directe kinderen; het projecttotaal staat op het projectelement (niveau 1).
-- Ontwerpbudget per fase, per werkdomein (niveau 2), per vakgebied en per specialisme. Dit rekent op de begrotingsregels met hun eigen fase, vakgebied en specialisme, en toont de volledige lijsten, ook met € 0. Een begrotingsregel krijgt standaard de fase van zijn activiteit.
+- Ontwerpbudget per fase (fase van de **activiteit**, niveau 4), per werkdomein (niveau 2), per vakgebied en per specialisme (vakgebied en specialisme van de **begrotingsregels**; regels zonder vakgebied tellen daar niet mee, zoals in het werkboek). Volledige lijsten, ook met € 0. Een begrotingsregel krijgt standaard de fase van zijn activiteit.
 
 ### 7.3 Voortgang per activiteit (niveau 4), op peilperiode p met peildatum d
 
