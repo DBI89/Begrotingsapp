@@ -258,7 +258,7 @@ De tabellen werken als in de Planningsapp: Excel-achtig, met inline bewerken, to
 11. Wijzigingen zonder soort of status.
 12. Afgesloten periode wijkt af van de actuele herberekening (§7.5).
 13. Urenregels zonder soort uren.
-14. Urenregels die meetellen met uren > 0 maar Verkoop BV = 0 (in VBG 33 regels). Dit is een signaal; de berekening blijft Verkoop BV volgen.
+14. Urenregels die meetellen met uren > 0 maar Verkoop BV = 0 (in VBG 32 regels; 33 regels hebben Verkoop BV = 0, waarvan 1 niet meetelt). Dit is een signaal; de berekening blijft Verkoop BV volgen.
 
 ## 10. Import
 
