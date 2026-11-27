@@ -10,6 +10,7 @@ import { mountScope } from './views/scope.js';
 import { mountBegroting } from './views/begroting.js';
 import { mountUren } from './views/uren.js';
 import { mountVoortgang } from './views/voortgang.js';
+import { mountFacturatie, mountWijzigingen } from './views/registers.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: new Date().toISOString().slice(0, 10) }));
 window.__begrotingsapp = { store };
@@ -39,4 +40,6 @@ mountScope(document.getElementById('view-scope'), store);
 mountBegroting(document.getElementById('view-begroting'), store);
 mountUren(document.getElementById('view-uren'), store);
 mountVoortgang(document.getElementById('view-voortgang'), store);
+mountFacturatie(document.getElementById('view-facturatie'), store);
+mountWijzigingen(document.getElementById('view-wijzigingen'), store);
 offerRestore();
