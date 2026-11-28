@@ -12,18 +12,19 @@ import { mountBegroting } from './views/begroting.js';
 import { mountUren } from './views/uren.js';
 import { mountVoortgang } from './views/voortgang.js';
 import { mountFacturatie, mountWijzigingen } from './views/registers.js';
+import { mountOverzicht } from './views/overzicht.js';
+import { mountDashboard } from './views/dashboard.js';
+import { maakRapportage, mountRapport } from './rapport.js';
+import { toonTab, registreer } from './navigatie.js';
+import { mountOntwerpbudget } from './views/ontwerpbudget.js';
+import { mountControles } from './views/controles.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: lokaleDatum() }));
 window.__begrotingsapp = { store };
 
-function showTab(name) {
-  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === name));
-  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === `view-${name}`));
-  document.dispatchEvent(new Event('viewshown'));
-}
-document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
+document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => toonTab(t.dataset.tab)));
 
-const actions = { new: newProject, open: openProject, save: () => saveProject(), import: startImport };
+const actions = { new: newProject, open: openProject, save: () => saveProject(), import: startImport, rapport: () => maakRapportage(store) };
 document.querySelectorAll('[data-action]').forEach((b) => b.addEventListener('click', () => actions[b.dataset.action]()));
 
 document.addEventListener('keydown', (e) => {
@@ -46,6 +47,7 @@ function renderBanner() {
 store.subscribe(renderBanner);
 renderBanner();
 mountFileIO(store);
+mountRapport();
 mountBalk(store);
 mountProject(document.getElementById('view-project'), store);
 mountScope(document.getElementById('view-scope'), store);
@@ -54,4 +56,9 @@ mountUren(document.getElementById('view-uren'), store);
 mountVoortgang(document.getElementById('view-voortgang'), store);
 mountFacturatie(document.getElementById('view-facturatie'), store);
 mountWijzigingen(document.getElementById('view-wijzigingen'), store);
+const overzicht = mountOverzicht(document.getElementById('view-overzicht'), store);
+const dashboard = mountDashboard(document.getElementById('view-dashboard'), store);
+mountOntwerpbudget(document.getElementById('view-ontwerpbudget'), store);
+mountControles(document.getElementById('view-controles'), store);
+registreer('overzicht', ({ activiteitId }) => activiteitId && overzicht.openActiviteit(activiteitId));
 offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });

@@ -52,11 +52,14 @@ export function standVoor(p, nr) {
 export function historie(p, elementId = p.elementen[0].id) {
   return periodes(p).map(({ nr, einde }) => {
     if (nr > p.meta.peilperiode) {
-      const pv = berekenStand(p, nr).elementen[elementId].pv;
+      const st = berekenStand(p, nr);
+      const pv = (st.elementen[elementId] || st.activiteiten[elementId])?.pv ?? null;
       return { nr, peildatum: einde, pv, ev: null, ac: null, gefactureerd: null, cpi: null, spi: null, bevroren: false };
     }
     const { stand, bevroren } = standVoor(p, nr);
     const t = stand.elementen[elementId] || stand.activiteiten[elementId];
+    // Element dat in deze (bevroren) stand nog niet bestond: geen gegevens.
+    if (!t) return { nr, peildatum: einde, pv: null, ev: null, ac: null, gefactureerd: null, cpi: null, spi: null, bevroren };
     return { nr, peildatum: einde, pv: t.pv, ev: t.ev, ac: t.ac, gefactureerd: t.gefactureerd, cpi: t.cpi, spi: t.spi, bevroren };
   });
 }
