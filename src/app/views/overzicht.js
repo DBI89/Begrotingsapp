@@ -20,23 +20,32 @@ export function standLabel(p) {
 
 function detail(p, stand, a, g) {
   const v = p.voortgang[a.id] || {};
-  const rij = (l, w) => h('div', {}, h('span', {}, l), h('span', { class: 'num' }, w));
-  const velden = [
-    ['Planning', v.startGepland ? `${fmtDate(v.startGepland)} → ${fmtDate(v.eindGepland)}` : '—'],
-    ['Werkelijke start', fmtDate(v.startWerkelijk) || '—'], ['Verwacht einde', fmtDate(v.eindVerwacht) || '—'],
-    ['% vorige periode', fmtProcent(g.procentVorige) || '—'], ['% gepland', fmtProcent(g.procentGepland) || '—'],
-    ['% volgens planning', fmtProcent(voorspeldeVoortgang(p, a, stand.nr)) || '—'],
-    ['Kosten t/m vorige periode', fmtEuro(g.acVorige)], ['Kosten deze periode', fmtEuro(g.acDeze)],
-    ['Geplande waarde (PV)', fmtEuro(g.pv)], ['Kosten te gaan (ETC)', fmtEuro(g.etc)], ['Prognose (AC + ETC)', fmtEuro(g.eac2)],
-    ['Correctie afboeking', fmtEuro(g.correctie)], ['Wijzigingen', fmtEuro(g.wijzigingen)],
-    ['Gecorrigeerd budget', fmtEuro(g.gecorrigeerd)], ['Delta gecorrigeerd budget', fmtEuro(g.deltaGecorrigeerd)],
-    ['Gefactureerd', fmtEuro(g.gefactureerd)], ['Delta facturatie − kosten', fmtEuro(g.deltaFacturatie)],
-    ['TCPI', fmtKpi(g.tcpi)], ['EAC1 (BAC / CPI)', fmtEuro(g.eac1) || '–'], ['EAC3', fmtEuro(g.eac3) || '–'],
-    ...SOORTEN_MET_ONBEKEND.filter((s) => s !== 'Onbekend' || g.soort[s]).map((s) => [s, fmtEuro(g.soort[s])]),
-  ];
+  const regel = (l, w) => h('div', {}, h('span', {}, l), h('span', { class: 'num' }, w));
+  const groep = (titel, rijen) => h('div', { class: 'dgroep' }, h('h4', {}, titel), rijen.map(([l, w]) => regel(l, w)));
+  const begroot = g.bacOorspronkelijk ?? g.bac;
+  const goedgekeurd = g.wijzigingenGoedgekeurd ?? 0;
   const meld = meldingenActiviteit(p, stand, a.id);
   return h('div', {},
-    h('div', { class: 'dgrid' }, velden.map(([l, w]) => rij(l, w))),
+    h('div', { class: 'dgroepen' },
+      groep('Planning en voortgang', [
+        ['Planning', v.startGepland ? `${fmtDate(v.startGepland)} → ${fmtDate(v.eindGepland)}` : '—'],
+        ['Werkelijke start', fmtDate(v.startWerkelijk) || '—'], ['Verwacht einde', fmtDate(v.eindVerwacht) || '—'],
+        ['% vorige periode', fmtProcent(g.procentVorige) || '—'], ['% gereed', fmtProcent(g.procent) || '—'],
+        ['% gepland', fmtProcent(g.procentGepland) || '—'], ['% volgens planning', fmtProcent(voorspeldeVoortgang(p, a, stand.nr)) || '—']]),
+      groep('Kosten en prognose', [
+        ['Kosten t/m vorige periode', fmtEuro(g.acVorige)], ['Kosten deze periode', fmtEuro(g.acDeze)], ['Actuele kosten (AC)', fmtEuro(g.ac)],
+        ['Geplande waarde (PV)', fmtEuro(g.pv)], ['Verdiende waarde (EV)', fmtEuro(g.ev)], ['Kosten te gaan (ETC)', fmtEuro(g.etc)],
+        ['Prognose (AC + ETC)', fmtEuro(g.eac2)], ['Correctie afboeking', fmtEuro(g.correctie)], ['Prognose einde werk', fmtEuro(g.pew)]]),
+      groep('Budget en wijzigingen', [
+        ['Begroot (oorspronkelijk)', fmtEuro(begroot)], ['Goedgekeurde wijzigingen', fmtEuro(goedgekeurd)], ['Werkbudget (BAC)', fmtEuro(g.bac)],
+        ['Wijzigingen in pijplijn', fmtEuro(g.wijzigingen - goedgekeurd)], ['Gecorrigeerd budget', fmtEuro(g.gecorrigeerd)],
+        ['Delta einde werk', fmtEuro(g.deltaEinde)], ['Delta gecorrigeerd budget', fmtEuro(g.deltaGecorrigeerd)]]),
+      groep('Facturatie en prestatie', [
+        ['Gefactureerd', fmtEuro(g.gefactureerd)], ['Delta facturatie − kosten', fmtEuro(g.deltaFacturatie)],
+        ['CPI', fmtKpi(g.cpi)], ['SPI', fmtKpi(g.spi)], ['TCPI', fmtKpi(g.tcpi)],
+        ['EAC1 (BAC / CPI)', fmtEuro(g.eac1) || '–'], ['EAC3', fmtEuro(g.eac3) || '–']]),
+      groep('Kosten naar soort uren', SOORTEN_MET_ONBEKEND.filter((x) => x !== 'Onbekend' || g.soort[x])
+        .map((x) => [x, `${fmtEuro(g.soort[x])}${g.ac ? ` · ${fmtProcent(g.soort[x] / g.ac)}` : ''}`]))),
     meld.length ? h('p', { class: 'flag' }, `Controle: ${meld.join('; ')}`) : null,
     v.bevinding ? h('p', {}, h('b', {}, 'Bevinding: '), v.bevinding) : null,
     v.maatregel ? h('p', {}, h('b', {}, 'Maatregel: '), v.maatregel) : null,

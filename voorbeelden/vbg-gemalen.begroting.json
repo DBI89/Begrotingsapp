@@ -9,6 +9,7 @@
   "opdrachtgever": "",
   "contractvorm": "",
   "startdatum": "2025-12-29",
+  "einddatum": "2026-12-04",
   "periodelengte": 4,
   "aantalPeriodes": 26,
   "peilperiode": 12,
@@ -22316,6 +22317,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.75,
      "procentVorige": null,
      "ac": 11068.75,
@@ -22350,6 +22353,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.75,
      "procentVorige": null,
      "ac": 11352.5,
@@ -22384,6 +22389,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": null,
      "ac": 638,
@@ -22418,6 +22425,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": null,
      "ac": 0,
@@ -22452,6 +22461,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": null,
      "ac": 0,
@@ -22486,6 +22497,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": null,
      "ac": 0,
@@ -22520,6 +22533,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": null,
      "ac": 0,
@@ -22554,6 +22569,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": null,
      "ac": 0,
@@ -22588,6 +22605,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": null,
      "ac": 0,
@@ -22622,6 +22641,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": null,
      "ac": 0,
@@ -22656,6 +22677,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.08,
      "procentVorige": null,
      "ac": 3030.5,
@@ -22690,6 +22713,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -22724,6 +22749,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -22758,6 +22785,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -22792,6 +22821,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -22826,6 +22857,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -22860,6 +22893,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -22894,6 +22929,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -22928,6 +22965,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -22962,6 +23001,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -22998,6 +23039,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 26089.75,
      "acVorige": 0,
      "pv": 9895.71376146789,
@@ -23031,6 +23074,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 26089.75,
      "acVorige": 0,
      "pv": 9895.71376146789,
@@ -23064,6 +23109,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 11068.75,
      "acVorige": 0,
      "pv": 0,
@@ -23097,6 +23144,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 11990.5,
      "acVorige": 0,
      "pv": 8299.2,
@@ -23130,6 +23179,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -23163,6 +23214,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -23196,6 +23249,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 3030.5,
      "acVorige": 0,
      "pv": 1596.51376146789,
@@ -23229,6 +23284,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -23262,6 +23319,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -23295,6 +23354,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -23328,6 +23389,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -23361,6 +23424,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -23394,6 +23459,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -23427,6 +23494,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -23469,6 +23538,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.8,
      "procentVorige": 0.75,
      "ac": 26432.5,
@@ -23503,6 +23574,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.85,
      "procentVorige": 0.75,
      "ac": 24776.5,
@@ -23537,6 +23610,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.22,
      "procentVorige": 0,
      "ac": 8210,
@@ -23571,6 +23646,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -23605,6 +23682,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 3580.75,
@@ -23639,6 +23718,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -23673,6 +23754,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -23707,6 +23790,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -23741,6 +23826,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -23775,6 +23862,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -23809,6 +23898,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.16,
      "procentVorige": 0.08,
      "ac": 4785,
@@ -23843,6 +23934,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -23877,6 +23970,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -23911,6 +24006,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -23945,6 +24042,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -23979,6 +24078,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -24013,6 +24114,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -24047,6 +24150,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -24081,6 +24186,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -24115,6 +24222,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -24151,6 +24260,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 67784.75,
      "acVorige": 26089.75,
      "pv": 35564.665767049664,
@@ -24184,6 +24295,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 67784.75,
      "acVorige": 26089.75,
      "pv": 35564.665767049664,
@@ -24217,6 +24330,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 26432.5,
      "acVorige": 11068.75,
      "pv": 4559.4,
@@ -24250,6 +24365,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 32986.5,
      "acVorige": 11990.5,
      "pv": 27280.066990291263,
@@ -24283,6 +24400,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 3580.75,
      "acVorige": 0,
      "pv": 0,
@@ -24316,6 +24435,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -24349,6 +24470,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 4785,
      "acVorige": 3030.5,
      "pv": 3725.1987767584096,
@@ -24382,6 +24505,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -24415,6 +24540,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -24448,6 +24575,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -24481,6 +24610,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -24514,6 +24645,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -24547,6 +24680,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -24580,6 +24715,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -24622,6 +24759,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.8,
      "procentVorige": 0.8,
      "ac": 33885.75,
@@ -24656,6 +24795,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 0.85,
      "ac": 26399,
@@ -24690,6 +24831,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.45,
      "procentVorige": 0.22,
      "ac": 26079.5,
@@ -24724,6 +24867,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -24758,6 +24903,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.31,
      "procentVorige": 0,
      "ac": 18118.75,
@@ -24792,6 +24939,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -24826,6 +24975,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -24860,6 +25011,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -24894,6 +25047,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -24928,6 +25083,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -24962,6 +25119,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.24,
      "procentVorige": 0.16,
      "ac": 7656,
@@ -24996,6 +25155,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -25030,6 +25191,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -25064,6 +25227,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -25098,6 +25263,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -25132,6 +25299,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -25166,6 +25335,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -25200,6 +25371,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -25234,6 +25407,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -25268,6 +25443,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -25304,6 +25481,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 112139,
      "acVorige": 67784.75,
      "pv": 73438.89010272855,
@@ -25337,6 +25516,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 112139,
      "acVorige": 67784.75,
      "pv": 73438.89010272855,
@@ -25370,6 +25551,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 33885.75,
      "acVorige": 26432.5,
      "pv": 12069,
@@ -25403,6 +25586,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 52478.5,
      "acVorige": 32986.5,
      "pv": 48108.95631067961,
@@ -25436,6 +25621,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 18118.75,
      "acVorige": 3580.75,
      "pv": 7407.05,
@@ -25469,6 +25656,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -25502,6 +25691,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 7656,
      "acVorige": 4785,
      "pv": 5853.8837920489295,
@@ -25535,6 +25726,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -25568,6 +25761,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -25601,6 +25796,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -25634,6 +25831,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -25667,6 +25866,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -25700,6 +25901,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -25733,6 +25936,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -25775,6 +25980,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.85,
      "procentVorige": 0.8,
      "ac": 40057.75,
@@ -25809,6 +26016,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 26399,
@@ -25843,6 +26052,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.81,
      "procentVorige": 0.45,
      "ac": 36128,
@@ -25877,6 +26088,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 4419,
@@ -25911,6 +26124,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.66,
      "procentVorige": 0.31,
      "ac": 28817.25,
@@ -25945,6 +26160,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 558.25,
@@ -25979,6 +26196,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -26013,6 +26232,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.14,
      "procentVorige": 0,
      "ac": 4414,
@@ -26047,6 +26268,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -26081,6 +26304,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -26115,6 +26340,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.32,
      "procentVorige": 0.24,
      "ac": 10048.5,
@@ -26149,6 +26376,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -26183,6 +26412,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -26217,6 +26448,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -26251,6 +26484,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -26285,6 +26520,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -26319,6 +26556,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -26353,6 +26592,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -26387,6 +26628,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -26421,6 +26664,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -26457,6 +26702,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 150841.75,
      "acVorige": 112139,
      "pv": 103963.17149829853,
@@ -26490,6 +26737,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 150841.75,
      "acVorige": 112139,
      "pv": 103963.17149829853,
@@ -26523,6 +26772,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 40057.75,
      "acVorige": 33885.75,
      "pv": 19578.6,
@@ -26556,6 +26807,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 66946,
      "acVorige": 52478.5,
      "pv": 60424.43510475218,
@@ -26589,6 +26842,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 29375.5,
      "acVorige": 18118.75,
      "pv": 14814.1,
@@ -26622,6 +26877,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 4414,
      "acVorige": 0,
      "pv": 1163.4675862068966,
@@ -26655,6 +26912,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 10048.5,
      "acVorige": 7656,
      "pv": 7982.56880733945,
@@ -26688,6 +26947,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -26721,6 +26982,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -26754,6 +27017,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -26787,6 +27052,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -26820,6 +27087,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -26853,6 +27122,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -26886,6 +27157,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -26928,6 +27201,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.95,
      "procentVorige": 0.85,
      "ac": 44102.75,
@@ -26962,6 +27237,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 26399,
@@ -26996,6 +27273,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.98,
      "procentVorige": 0.81,
      "ac": 36768.5,
@@ -27030,6 +27309,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.75,
      "procentVorige": 0,
      "ac": 12330,
@@ -27064,6 +27345,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.95,
      "procentVorige": 0.66,
      "ac": 32552.25,
@@ -27098,6 +27381,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.02,
      "procentVorige": 0,
      "ac": 1036.75,
@@ -27132,6 +27417,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -27166,6 +27453,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.6,
      "procentVorige": 0.14,
      "ac": 14020.5,
@@ -27200,6 +27489,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -27234,6 +27525,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -27268,6 +27561,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.4,
      "procentVorige": 0.32,
      "ac": 12760,
@@ -27302,6 +27597,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -27336,6 +27633,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -27370,6 +27669,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 528,
@@ -27404,6 +27705,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -27438,6 +27741,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -27472,6 +27777,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -27506,6 +27813,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -27540,6 +27849,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -27574,6 +27885,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -27610,6 +27923,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 180497.75,
      "acVorige": 150841.75,
      "pv": 142474.99490754152,
@@ -27643,6 +27958,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 179969.75,
      "acVorige": 150841.75,
      "pv": 142474.99490754152,
@@ -27676,6 +27993,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 44102.75,
      "acVorige": 40057.75,
      "pv": 27088.2,
@@ -27709,6 +28028,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 75497.5,
      "acVorige": 66946,
      "pv": 73747.86842105263,
@@ -27742,6 +28063,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 33589,
      "acVorige": 29375.5,
      "pv": 25710.334732824424,
@@ -27775,6 +28098,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 14020.5,
      "acVorige": 4414,
      "pv": 5817.3379310344835,
@@ -27808,6 +28133,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 12760,
      "acVorige": 10048.5,
      "pv": 10111.25382262997,
@@ -27841,6 +28168,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 528,
      "acVorige": 0,
      "pv": 0,
@@ -27874,6 +28203,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -27907,6 +28238,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 528,
      "acVorige": 0,
      "pv": 0,
@@ -27940,6 +28273,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -27973,6 +28308,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -28006,6 +28343,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -28039,6 +28378,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -28081,6 +28422,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.98,
      "procentVorige": 0.95,
      "ac": 46702.75,
@@ -28115,6 +28458,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 26399,
@@ -28149,6 +28494,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 0.98,
      "ac": 38418.5,
@@ -28183,6 +28530,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.85,
      "procentVorige": 0.75,
      "ac": 17694,
@@ -28217,6 +28566,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.98,
      "procentVorige": 0.95,
      "ac": 33665.25,
@@ -28251,6 +28602,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.07,
      "procentVorige": 0.02,
      "ac": 2312.75,
@@ -28285,6 +28638,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -28319,6 +28674,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.8,
      "procentVorige": 0.6,
      "ac": 24138.5,
@@ -28353,6 +28710,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.15,
      "procentVorige": 0,
      "ac": 0,
@@ -28387,6 +28746,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -28421,6 +28782,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.48,
      "procentVorige": 0.4,
      "ac": 15950,
@@ -28455,6 +28818,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -28489,6 +28854,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -28523,6 +28890,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 528,
@@ -28557,6 +28926,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -28591,6 +28962,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -28625,6 +28998,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -28659,6 +29034,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -28693,6 +29070,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -28727,6 +29106,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -28763,6 +29144,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 205808.75,
      "acVorige": 180497.75,
      "pv": 170104.41319680592,
@@ -28796,6 +29179,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 205280.75,
      "acVorige": 179969.75,
      "pv": 170104.41319680592,
@@ -28829,6 +29214,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 46702.75,
      "acVorige": 44102.75,
      "pv": 32184,
@@ -28862,6 +29249,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 82511.5,
      "acVorige": 75497.5,
      "pv": 77271.44736842105,
@@ -28895,6 +29284,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 35978,
      "acVorige": 33589,
      "pv": 35863.154198473276,
@@ -28928,6 +29319,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 24138.5,
      "acVorige": 14020.5,
      "pv": 12545.872791991102,
@@ -28961,6 +29354,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 15950,
      "acVorige": 12760,
      "pv": 12239.93883792049,
@@ -28994,6 +29389,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 528,
      "acVorige": 528,
      "pv": 0,
@@ -29027,6 +29424,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -29060,6 +29459,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 528,
      "acVorige": 528,
      "pv": 0,
@@ -29093,6 +29494,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -29126,6 +29529,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -29159,6 +29564,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -29192,6 +29599,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -29234,6 +29643,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.99,
      "procentVorige": 0.98,
      "ac": 47733.75,
@@ -29268,6 +29679,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 26399,
@@ -29302,6 +29715,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 38858.5,
@@ -29336,6 +29751,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.95,
      "procentVorige": 0.85,
      "ac": 25335.75,
@@ -29370,6 +29787,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 0.98,
      "ac": 33929.25,
@@ -29404,6 +29823,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.1,
      "procentVorige": 0.07,
      "ac": 12437.25,
@@ -29438,6 +29859,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 704,
@@ -29472,6 +29895,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.85,
      "procentVorige": 0.8,
      "ac": 29826.75,
@@ -29506,6 +29931,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.15,
      "procentVorige": 0.15,
      "ac": 2113,
@@ -29540,6 +29967,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -29574,6 +30003,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.55,
      "procentVorige": 0.48,
      "ac": 18980.5,
@@ -29608,6 +30039,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 2862.25,
@@ -29642,6 +30075,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -29676,6 +30111,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 3244.5,
@@ -29710,6 +30147,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -29744,6 +30183,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -29778,6 +30219,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -29812,6 +30255,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -29846,6 +30291,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -29880,6 +30327,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -29916,6 +30365,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 242424.5,
      "acVorige": 205808.75,
      "pv": 199388.0406082279,
@@ -29949,6 +30400,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 236317.75,
      "acVorige": 205280.75,
      "pv": 195687.5750344574,
@@ -29982,6 +30435,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 47733.75,
      "acVorige": 46702.75,
      "pv": 32184,
@@ -30015,6 +30470,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 90593.25,
      "acVorige": 82511.5,
      "pv": 80795.02631578947,
@@ -30048,6 +30505,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 47070.5,
      "acVorige": 35978,
      "pv": 42841.523664122135,
@@ -30081,6 +30540,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 31939.75,
      "acVorige": 24138.5,
      "pv": 25498.40120133482,
@@ -30114,6 +30575,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 18980.5,
      "acVorige": 15950,
      "pv": 14368.62385321101,
@@ -30147,6 +30610,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 6106.75,
      "acVorige": 528,
      "pv": 3700.4655737704925,
@@ -30180,6 +30645,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 2862.25,
      "acVorige": 0,
      "pv": 3700.4655737704925,
@@ -30213,6 +30680,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 3244.5,
      "acVorige": 528,
      "pv": 0,
@@ -30246,6 +30715,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -30279,6 +30750,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -30312,6 +30785,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -30345,6 +30820,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -30387,6 +30864,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 0.99,
      "ac": 47733.75,
@@ -30421,6 +30900,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 26399,
@@ -30455,6 +30936,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 38858.5,
@@ -30489,6 +30972,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.99,
      "procentVorige": 0.95,
      "ac": 26613.75,
@@ -30523,6 +31008,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 33929.25,
@@ -30557,6 +31044,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.8,
      "procentVorige": 0.1,
      "ac": 22491.5,
@@ -30591,6 +31080,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.04,
      "procentVorige": 0,
      "ac": 704,
@@ -30625,6 +31116,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.95,
      "procentVorige": 0.85,
      "ac": 29826.75,
@@ -30659,6 +31152,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.59,
      "procentVorige": 0.15,
      "ac": 15045,
@@ -30693,6 +31188,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -30727,6 +31224,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.64,
      "procentVorige": 0.55,
      "ac": 19299.5,
@@ -30761,6 +31260,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 4961.5,
@@ -30795,6 +31296,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -30829,6 +31332,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 3907.5,
@@ -30863,6 +31368,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -30897,6 +31404,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -30931,6 +31440,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -30965,6 +31476,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -30999,6 +31512,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -31033,6 +31548,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -31069,6 +31586,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 269770,
      "acVorige": 242424.5,
      "pv": 229288.41228194503,
@@ -31102,6 +31621,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 260901,
      "acVorige": 236317.75,
      "pv": 221270.73687210897,
@@ -31135,6 +31656,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 47733.75,
      "acVorige": 47733.75,
      "pv": 32184,
@@ -31168,6 +31691,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 91871.25,
      "acVorige": 90593.25,
      "pv": 84318.6052631579,
@@ -31201,6 +31726,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 57124.75,
      "acVorige": 47070.5,
      "pv": 49819.89312977099,
@@ -31234,6 +31761,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 44871.75,
      "acVorige": 31939.75,
      "pv": 38450.92961067853,
@@ -31267,6 +31796,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 19299.5,
      "acVorige": 18980.5,
      "pv": 16497.308868501532,
@@ -31300,6 +31831,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 8869,
      "acVorige": 6106.75,
      "pv": 8017.675409836066,
@@ -31333,6 +31866,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 4961.5,
      "acVorige": 2862.25,
      "pv": 8017.675409836066,
@@ -31366,6 +31901,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 3907.5,
      "acVorige": 3244.5,
      "pv": 0,
@@ -31399,6 +31936,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -31432,6 +31971,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -31465,6 +32006,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -31498,6 +32041,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -31540,6 +32085,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 47733.75,
@@ -31574,6 +32121,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 26399,
@@ -31608,6 +32157,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 38858.5,
@@ -31642,6 +32193,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 0.99,
      "ac": 27713.75,
@@ -31676,6 +32229,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 33929.25,
@@ -31710,6 +32265,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.9,
      "procentVorige": 0.8,
      "ac": 26147.75,
@@ -31744,6 +32301,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.05,
      "procentVorige": 0.04,
      "ac": 1136,
@@ -31778,6 +32337,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 0.95,
      "ac": 30549.75,
@@ -31812,6 +32373,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.8,
      "procentVorige": 0.59,
      "ac": 36750,
@@ -31846,6 +32409,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -31880,6 +32445,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.78,
      "procentVorige": 0.64,
      "ac": 22170.5,
@@ -31914,6 +32481,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 12254,
@@ -31948,6 +32517,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -31982,6 +32553,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 4719,
@@ -32016,6 +32589,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -32050,6 +32625,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -32084,6 +32661,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -32118,6 +32697,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -32152,6 +32733,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -32186,6 +32769,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 6124.5,
@@ -32222,6 +32807,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 314485.75,
      "acVorige": 269770,
      "pv": 260278.8287493977,
@@ -32255,6 +32842,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 291388.25,
      "acVorige": 260901,
      "pv": 247943.94350349606,
@@ -32288,6 +32877,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 47733.75,
      "acVorige": 47733.75,
      "pv": 32184,
@@ -32321,6 +32912,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 92971.25,
      "acVorige": 91871.25,
      "pv": 87590.5,
@@ -32354,6 +32947,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 61213,
      "acVorige": 57124.75,
      "pv": 58472.410910026585,
@@ -32387,6 +32982,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 67299.75,
      "acVorige": 44871.75,
      "pv": 51071.03870967742,
@@ -32420,6 +33017,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 22170.5,
      "acVorige": 19299.5,
      "pv": 18625.99388379205,
@@ -32453,6 +33052,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 16973,
      "acVorige": 8869,
      "pv": 12334.88524590164,
@@ -32486,6 +33087,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 12254,
      "acVorige": 4961.5,
      "pv": 12334.88524590164,
@@ -32519,6 +33122,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 4719,
      "acVorige": 3907.5,
      "pv": 0,
@@ -32552,6 +33157,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -32585,6 +33192,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -32618,6 +33227,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 6124.5,
      "acVorige": 0,
      "pv": 0,
@@ -32651,6 +33262,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 6124.5,
      "acVorige": 0,
      "pv": 0,
@@ -32693,6 +33306,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 47733.75,
@@ -32727,6 +33342,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 26399,
@@ -32761,6 +33378,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 38858.5,
@@ -32795,6 +33414,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 27801.75,
@@ -32829,6 +33450,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 33929.25,
@@ -32863,6 +33486,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.95,
      "procentVorige": 0.9,
      "ac": 31912.5,
@@ -32897,6 +33522,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.45,
      "procentVorige": 0.05,
      "ac": 4162,
@@ -32931,6 +33558,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 30549.75,
@@ -32965,6 +33594,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.9,
      "procentVorige": 0.8,
      "ac": 50061.75,
@@ -32999,6 +33630,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -33033,6 +33666,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.85,
      "procentVorige": 0.78,
      "ac": 25041.5,
@@ -33067,6 +33702,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.78,
      "procentVorige": null,
      "ac": 21748.5,
@@ -33101,6 +33738,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -33135,6 +33774,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.02,
      "procentVorige": null,
      "ac": 4719,
@@ -33169,6 +33810,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -33203,6 +33846,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -33237,6 +33882,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -33271,6 +33918,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -33305,6 +33954,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -33339,6 +33990,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": null,
      "ac": 8507.5,
@@ -33375,6 +34028,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 351424.75,
      "acVorige": 314485.75,
      "pv": 282966.1123282771,
@@ -33408,6 +34063,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 316449.75,
      "acVorige": 291388.25,
      "pv": 266314.01724630984,
@@ -33441,6 +34098,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 47733.75,
      "acVorige": 47733.75,
      "pv": 32184,
@@ -33474,6 +34133,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 93059.25,
      "acVorige": 92971.25,
      "pv": 87590.5,
@@ -33507,6 +34168,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 70003.75,
      "acVorige": 61213,
      "pv": 66415.1415730337,
@@ -33540,6 +34203,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 80611.5,
      "acVorige": 67299.75,
      "pv": 59369.69677419355,
@@ -33573,6 +34238,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 25041.5,
      "acVorige": 22170.5,
      "pv": 20754.67889908257,
@@ -33606,6 +34273,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 26467.5,
      "acVorige": 16973,
      "pv": 16652.095081967214,
@@ -33639,6 +34308,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 21748.5,
      "acVorige": 12254,
      "pv": 16652.095081967214,
@@ -33672,6 +34343,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 4719,
      "acVorige": 4719,
      "pv": 0,
@@ -33705,6 +34378,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -33738,6 +34413,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -33771,6 +34448,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 8507.5,
      "acVorige": 6124.5,
      "pv": 0,
@@ -33804,6 +34483,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 8507.5,
      "acVorige": 6124.5,
      "pv": 0,
@@ -33846,6 +34527,8 @@
    "activiteiten": {
     "00000000-0000-4000-8000-000000000005": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 47733.75,
@@ -33880,6 +34563,8 @@
     },
     "00000000-0000-4000-8000-000000000007": {
      "bac": 29640,
+     "bacOorspronkelijk": 29640,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 26399,
@@ -33914,6 +34599,8 @@
     },
     "00000000-0000-4000-8000-000000000008": {
      "bac": 38822.5,
+     "bacOorspronkelijk": 38822.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 38858.5,
@@ -33948,6 +34635,8 @@
     },
     "00000000-0000-4000-8000-000000000009": {
      "bac": 19128,
+     "bacOorspronkelijk": 19128,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 27801.75,
@@ -33982,6 +34671,8 @@
     },
     "00000000-0000-4000-8000-000000000011": {
      "bac": 25395.6,
+     "bacOorspronkelijk": 25395.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 33929.25,
@@ -34016,6 +34707,8 @@
     },
     "00000000-0000-4000-8000-000000000012": {
      "bac": 32648.8,
+     "bacOorspronkelijk": 32648.8,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.95,
      "procentVorige": 0.95,
      "ac": 33127.25,
@@ -34050,6 +34743,8 @@
     },
     "00000000-0000-4000-8000-000000000013": {
      "bac": 21285.6,
+     "bacOorspronkelijk": 21285.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.45,
      "procentVorige": 0.45,
      "ac": 14466.375,
@@ -34084,6 +34779,8 @@
     },
     "00000000-0000-4000-8000-000000000015": {
      "bac": 24100.4,
+     "bacOorspronkelijk": 24100.4,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 30549.75,
@@ -34118,6 +34815,8 @@
     },
     "00000000-0000-4000-8000-000000000016": {
      "bac": 36751.2,
+     "bacOorspronkelijk": 36751.2,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.9,
      "procentVorige": 0.9,
      "ac": 66055,
@@ -34152,6 +34851,8 @@
     },
     "00000000-0000-4000-8000-000000000017": {
      "bac": 22684,
+     "bacOorspronkelijk": 22684,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0,
      "procentVorige": 0,
      "ac": 0,
@@ -34186,6 +34887,8 @@
     },
     "00000000-0000-4000-8000-000000000019": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.85,
      "procentVorige": 0.85,
      "ac": 27912.5,
@@ -34220,6 +34923,8 @@
     },
     "00000000-0000-4000-8000-000000000022": {
      "bac": 28216.050000000003,
+     "bacOorspronkelijk": 28216.050000000003,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.78,
      "procentVorige": 0.78,
      "ac": 24188.5,
@@ -34254,6 +34959,8 @@
     },
     "00000000-0000-4000-8000-000000000023": {
      "bac": 7486.799999999999,
+     "bacOorspronkelijk": 7486.799999999999,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -34288,6 +34995,8 @@
     },
     "00000000-0000-4000-8000-000000000025": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 0.02,
      "procentVorige": 0.02,
      "ac": 5570,
@@ -34322,6 +35031,8 @@
     },
     "00000000-0000-4000-8000-000000000026": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -34356,6 +35067,8 @@
     },
     "00000000-0000-4000-8000-000000000028": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -34390,6 +35103,8 @@
     },
     "00000000-0000-4000-8000-000000000029": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -34424,6 +35139,8 @@
     },
     "00000000-0000-4000-8000-000000000031": {
      "bac": 6879.6,
+     "bacOorspronkelijk": 6879.6,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -34458,6 +35175,8 @@
     },
     "00000000-0000-4000-8000-000000000032": {
      "bac": 7148.5,
+     "bacOorspronkelijk": 7148.5,
+     "wijzigingenGoedgekeurd": 0,
      "procent": null,
      "procentVorige": null,
      "ac": 0,
@@ -34492,6 +35211,8 @@
     },
     "00000000-0000-4000-8000-000000000035": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "procent": 1,
      "procentVorige": 1,
      "ac": 8507.5,
@@ -34528,6 +35249,8 @@
    "elementen": {
     "00000000-0000-4000-8000-000000000002": {
      "bac": 390787.2499999999,
+     "bacOorspronkelijk": 390787.2499999999,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 385099.125,
      "acVorige": 351424.75,
      "pv": 297819.82366386655,
@@ -34561,6 +35284,8 @@
     },
     "00000000-0000-4000-8000-000000000003": {
      "bac": 307500.1,
+     "bacOorspronkelijk": 307500.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 346833.125,
      "acVorige": 316449.75,
      "pv": 276621.19874583377,
@@ -34594,6 +35319,8 @@
     },
     "00000000-0000-4000-8000-000000000004": {
      "bac": 32184,
+     "bacOorspronkelijk": 32184,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 47733.75,
      "acVorige": 47733.75,
      "pv": 32184,
@@ -34627,6 +35354,8 @@
     },
     "00000000-0000-4000-8000-000000000006": {
      "bac": 87590.5,
+     "bacOorspronkelijk": 87590.5,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 93059.25,
      "acVorige": 93059.25,
      "pv": 87590.5,
@@ -34660,6 +35389,8 @@
     },
     "00000000-0000-4000-8000-000000000010": {
      "bac": 79330,
+     "bacOorspronkelijk": 79330,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 81522.875,
      "acVorige": 70003.75,
      "pv": 73111.73483146066,
@@ -34693,6 +35424,8 @@
     },
     "00000000-0000-4000-8000-000000000014": {
      "bac": 83535.6,
+     "bacOorspronkelijk": 83535.6,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 96604.75,
      "acVorige": 80611.5,
      "pv": 60851.6,
@@ -34726,6 +35459,8 @@
     },
     "00000000-0000-4000-8000-000000000018": {
      "bac": 24860,
+     "bacOorspronkelijk": 24860,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 27912.5,
      "acVorige": 25041.5,
      "pv": 22883.363914373087,
@@ -34759,6 +35494,8 @@
     },
     "00000000-0000-4000-8000-000000000020": {
      "bac": 77787.15000000001,
+     "bacOorspronkelijk": 77787.15000000001,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 29758.5,
      "acVorige": 26467.5,
      "pv": 21198.62491803279,
@@ -34792,6 +35529,8 @@
     },
     "00000000-0000-4000-8000-000000000021": {
      "bac": 35702.850000000006,
+     "bacOorspronkelijk": 35702.850000000006,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 24188.5,
      "acVorige": 21748.5,
      "pv": 20969.30491803279,
@@ -34825,6 +35564,8 @@
     },
     "00000000-0000-4000-8000-000000000024": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 5570,
      "acVorige": 4719,
      "pv": 229.32000000000002,
@@ -34858,6 +35599,8 @@
     },
     "00000000-0000-4000-8000-000000000027": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -34891,6 +35634,8 @@
     },
     "00000000-0000-4000-8000-000000000030": {
      "bac": 14028.1,
+     "bacOorspronkelijk": 14028.1,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 0,
      "acVorige": 0,
      "pv": 0,
@@ -34924,6 +35669,8 @@
     },
     "00000000-0000-4000-8000-000000000033": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 8507.5,
      "acVorige": 8507.5,
      "pv": 0,
@@ -34957,6 +35704,8 @@
     },
     "00000000-0000-4000-8000-000000000034": {
      "bac": 5500,
+     "bacOorspronkelijk": 5500,
+     "wijzigingenGoedgekeurd": 0,
      "ac": 8507.5,
      "acVorige": 8507.5,
      "pv": 0,

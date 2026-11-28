@@ -13,7 +13,7 @@ export function createProject(meta = {}) {
   if (!meta.projectnummer) throw new Error('Een project heeft een projectnummer nodig.');
   const m = {
     projectId: newId(), projectnummer: String(meta.projectnummer), naam: '', omschrijving: '', opdrachtgever: '',
-    contractvorm: '', startdatum: null, periodelengte: 4, aantalPeriodes: 26, peilperiode: 1, versie: '',
+    contractvorm: '', startdatum: null, einddatum: null, periodelengte: 4, aantalPeriodes: 26, peilperiode: 1, versie: '',
     versiedatum: null, tellers: {}, heropeningen: [], ...meta,
   };
   m.projectnummer = String(m.projectnummer);

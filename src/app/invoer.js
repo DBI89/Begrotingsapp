@@ -33,7 +33,7 @@ export function fmtGetal(n, dec = 0) {
 
 export function fmtEuro(n) {
   if (n == null || Number.isNaN(n)) return '';
-  const r = Math.round(n);
+  const r = Math.round(Math.round(n * 100) / 100); // eerst op centen, zodat x,4999999 als x,50 telt
   return `${r < 0 ? '−' : ''}€ ${nl(Math.abs(r), 0)}`;
 }
 

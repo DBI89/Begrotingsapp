@@ -35,3 +35,8 @@ test('weergave in nl-NL', () => {
   assert.equal(fmtKpi(14.5717), '14,57');
   assert.equal(fmtKpi(null), '–');
 });
+
+test('fmtEuro rondt ,50 af naar boven, ook bij kommagetal-onnauwkeurigheid', () => {
+  assert.equal(fmtEuro(390787.25 + 27023.25), '€ 417.811');
+  assert.equal(fmtEuro(0.1 + 0.2 + 1000.2), '€ 1.001');
+});

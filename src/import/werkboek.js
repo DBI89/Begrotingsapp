@@ -41,7 +41,7 @@ export function importWerkboek(XLSX, data, { projectnummer }) {
   const pi = lezer(XLSX, wb.Sheets['0.Projectinformatie']);
   const p = createProject({
     projectnummer: nr, naam: pi.tekst(5, 1), omschrijving: pi.tekst(6, 1), versie: pi.tekst(7, 1),
-    versiedatum: pi.datum(8, 1), startdatum: pi.datum(9, 1), periodelengte: pi.getal(13, 1) || 4,
+    versiedatum: pi.datum(8, 1), startdatum: pi.datum(9, 1), einddatum: pi.datum(10, 1), periodelengte: pi.getal(13, 1) || 4,
     peilperiode: pi.getal(14, 1) || 1,
   });
   if (!p.meta.startdatum) throw new WerkboekError('De startdatum van het project (0.Projectinformatie, B9) ontbreekt.');

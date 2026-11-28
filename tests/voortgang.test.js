@@ -66,3 +66,23 @@ test('omgekeerde planning en lege activiteit: geen deling door nul, KPI leeg', (
   assert.deepEqual([gl.cpi, gl.spi, gl.tcpi, gl.eac1, gl.eac3, gl.procentGepland], [null, null, null, null, null, null]);
   assert.equal(gl.status, 'Niet gestart');
 });
+
+test('goedgekeurde wijziging verhoogt het werkbudget (BAC) en daarmee EV, prognose en delta; pijplijn niet', () => {
+  const { project: q } = laadVbg();
+  const w = q.wijzigingen.find((x) => x.nr === 'W-005'); // 27.023,25 op 1.4.2
+  const id = elementByCode(q, '000996.1.4.2').id;
+  const voor = berekenStand(q, 12).activiteiten[id];
+  w.status = 'Goedgekeurd';
+  const na = berekenStand(q, 12).activiteiten[id];
+  bijna(na.bacOorspronkelijk, 36751.2, 'oorspronkelijk budget');
+  bijna(na.wijzigingenGoedgekeurd, 27023.25, 'goedgekeurd');
+  bijna(na.bac, 36751.2 + 27023.25, 'werkbudget');
+  bijna(na.ev, (36751.2 + 27023.25) * 0.95, 'EV op werkbudget');
+  bijna(na.pew, na.ac + na.bac - na.ev + na.correctie, 'prognose');
+  bijna(na.deltaEinde, na.bac - na.pew, 'delta op werkbudget');
+  bijna(na.gecorrigeerd, voor.gecorrigeerd, 'gecorrigeerd budget (werkbudget + pijplijn) blijft gelijk');
+  bijna(voor.bac, 36751.2, 'pijplijn telt niet in BAC');
+  const t = berekenStand(q, 12).elementen[q.elementen[0].id];
+  bijna(t.bac, 390787.25 + 27023.25, 'projecttotaal');
+  bijna(t.bacOorspronkelijk, 390787.25, 'oorspronkelijk projecttotaal');
+});

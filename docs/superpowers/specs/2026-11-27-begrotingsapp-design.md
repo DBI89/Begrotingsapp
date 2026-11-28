@@ -136,7 +136,7 @@ Opslag: **één bestand per project (optie A)**, met de opbouw van §4.3 zodat c
 
 | Onderdeel | Velden |
 |---|---|
-| `meta` | projectId, projectnummer (= code van niveau 1), naam, omschrijving, opdrachtgever, contractvorm (`regie`/`vaste prijs`), startdatum, periodelengte (weken, standaard 4), aantal periodes (standaard 26), peilperiode, versie, versiedatum |
+| `meta` | projectId, projectnummer (= code van niveau 1), einddatum (optioneel; grafieken lopen tot de periode van deze datum), naam, omschrijving, opdrachtgever, contractvorm (`regie`/`vaste prijs`), startdatum, periodelengte (weken, standaard 4), aantal periodes (standaard 26), peilperiode, versie, versiedatum |
 | `fasen` | code, naam, start en eind (handmatig, optioneel). Vaste lijst FO SO VO DO UO SE AB |
 | `functies` | id ("Functie 01"…"Functie 15"), naam, tarief €/u. 15 posities, lege toegestaan |
 | `scope` | elementen zoals in §5.3 (niveau 1–4), plus `scopeBron` (null of `{bestandsnaam, gekoppeldOp}`) |
@@ -166,7 +166,7 @@ Afgeleid en dus niet opgeslagen: de periodetabel, de peildatum, de vorige period
 
 | Grootheid | Regel |
 |---|---|
-| BAC | budget van de activiteit uit de begroting (zonder wijzigingen) |
+| BAC (werkbudget) | budget van de activiteit uit de begroting **plus goedgekeurde wijzigingen** (besluit 28-11-2026). Het oorspronkelijke budget blijft apart zichtbaar (`bacOorspronkelijk`); wijzigingen in de pijplijn tellen niet in BAC |
 | % gereed | de laatst ingevulde waarde t/m periode p (doorvullen). Leeg als er nooit iets is ingevuld |
 | % vorige periode | idem t/m p−1 |
 | AC | Σ Verkoop BV van urenregels met deze activiteit, periode ≤ p, Geacc. = 1 én Gereed = 1 |
@@ -180,7 +180,7 @@ Afgeleid en dus niet opgeslagen: de periodetabel, de peildatum, de vorige period
 | Prognose einde werk (PEW) | EAC2 + correctie |
 | Delta einde werk | BAC − PEW (negatief = overschrijding) |
 | Wijzigingen | Σ bedrag met status ≠ Afgewezen (dus Pijplijn, Goedgekeurd én leeg tellen mee, zoals werkboek kolom X; een lege status meldt controle 11) |
-| Gecorrigeerd budget | BAC + wijzigingen. Delta gecorrigeerd = gecorrigeerd budget − PEW |
+| Gecorrigeerd budget | oorspronkelijk budget + alle wijzigingen behalve afgewezen (= werkbudget + pijplijn). Delta gecorrigeerd = gecorrigeerd budget − PEW |
 | Gefactureerd | Σ facturen t/m periode p. Delta facturatie = gefactureerd − AC |
 | CPI | EV / AC, leeg als AC = 0 |
 | SPI | EV / PV, leeg als PV = 0 |
@@ -338,3 +338,13 @@ Niet expliciet besproken, door de ontwerper ingevuld:
 - Bestandsindeling, modulegrenzen en de UI-details binnen de beschreven schermen.
 - De keuze tussen A4 en A3 per PDF-pagina, als A4 liggend te krap blijkt voor het overzicht.
 - De precieze kleuren van de pillen, meters en grafieklijnen binnen de huisstijltokens.
+
+## 16. Aanpassingen na fase 3 (28-11-2026)
+
+1. Keuzecellen openen hun lijst direct bij aanklikken.
+2. Detailregel in het overzicht in logische groepen: planning en voortgang · kosten en prognose · budget en wijzigingen · facturatie en prestatie · kosten naar soort uren.
+3. Goedgekeurde wijzigingen verhogen het werkbudget (BAC) en daarmee EV, ETC, prognose en delta (zie §7.3).
+4. Grafieken op het dashboard lopen tot en met de periode van de einddatum van het project (of de peilperiode als die later valt).
+5. "Werkpakketten naast elkaar" toont ook de bestede kosten per soort uren.
+6. Tabvolgorde: Project · Scope · Begroting · Ontwerpbudget · Ontwerpbudget besteed · Uren · Voortgang · Facturatie · Wijzigingen · Overzicht · Dashboard · Controles.
+7. Nieuw tabblad "Ontwerpbudget besteed": per fase, werkdomein, vakgebied en specialisme het budget en de netto uren, de bestede uren en kosten regulier, en het aandeel issues en wijzigingen (intern + extern) in de bestede kosten, t/m de peilperiode. Uren staan in AFAS op de activiteit; voor vakgebied en specialisme wordt de besteding verdeeld naar het budgetaandeel van de begrotingsregels van die activiteit.

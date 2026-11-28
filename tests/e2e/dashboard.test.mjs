@@ -21,10 +21,10 @@ test('kerncijfers van het project', async () => {
   assert.equal((await tegel('ac').textContent()).trim(), '€ 385.099');
 });
 
-test('S-curve met vier reeksen; EV tot en met de peilperiode, PV tot het eind', async () => {
+test('S-curve met vier reeksen; EV tot en met de peilperiode, PV tot de periode van de einddatum (P13)', async () => {
   assert.equal(await page.locator('#scurve path.reeks').count(), 4);
   assert.equal(await page.locator('#scurve path.reeks[data-reeks=ev]').getAttribute('data-punten'), '12');
-  assert.equal(await page.locator('#scurve path.reeks[data-reeks=pv]').getAttribute('data-punten'), '26');
+  assert.equal(await page.locator('#scurve path.reeks[data-reeks=pv]').getAttribute('data-punten'), '13');
   assert.equal(await page.locator('#cpispi path.reeks').count(), 2);
 });
 
@@ -36,7 +36,7 @@ test('hover toont de waarden van de periode', async () => {
 
 test('CPI/SPI-tooltip toont de echte waarde, ook boven de afgekapte as', async () => {
   const box = await page.locator('#cpispi').boundingBox();
-  await page.mouse.move(box.x + box.width * 0.1, box.y + box.height / 2);
+  await page.locator('#cpispi rect').hover({ position: { x: 2, y: box.height * 0.4 } }); // linkerrand van het plotvlak = periode 1
   assert.match(await page.locator('#view-dashboard .grafiek:has(#cpispi) .tip').textContent(), /SPI: 4,89/);
 });
 

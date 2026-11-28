@@ -214,8 +214,14 @@ export function mountTabel(container, opt) {
     kies(+cel.dataset.r, +cel.dataset.c, { scroll: false });
     e.preventDefault();
     wrap.focus();
+    // Keuzelijst: direct openen bij aanklikken.
+    const k = kolommen[sel.c], rij = rijen[sel.r];
+    if (k?.soort === 'keuze' && rij && magBewerken(k, rij) && !store.isReadOnly()) {
+      startEdit();
+      try { editor?.input.showPicker?.(); } catch { /* niet ondersteund: de lijst staat open voor het toetsenbord */ }
+    }
   });
-  wrap.addEventListener('dblclick', (e) => { if (e.target.closest('td[data-r]')) startEdit(); });
+  wrap.addEventListener('dblclick', (e) => { if (!editor && e.target.closest('td[data-r]')) startEdit(); });
 
   wrap.addEventListener('keydown', (e) => {
     if (editor) {
