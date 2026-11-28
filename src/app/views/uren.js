@@ -9,6 +9,7 @@ import { korteCode, elementById, periodes } from '../../core/model.js';
 import { SOORT_UREN, SOORT_ONBEKEND } from '../../core/lijsten.js';
 import { fmtEuro, fmtGetal } from '../invoer.js';
 import { pickFileFallback } from '../fileIO.js';
+import { registreer } from '../navigatie.js';
 
 const vandaag = () => lokaleDatum();
 const FILTERS = [
@@ -106,4 +107,11 @@ export function mountUren(view, store) {
   });
   store.subscribe(render);
   render();
+  registreer('uren', ({ sleutel }) => {
+    filter = 'alle'; periode = '';
+    filterSel.value = 'alle'; periodeSel.value = '';
+    render();
+    const i = alle.findIndex((r) => r.sleutel === sleutel);
+    if (i >= 0) { tabel.kies(i, 0); tabel.wrap.focus(); }
+  });
 }

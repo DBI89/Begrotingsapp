@@ -4,6 +4,7 @@ import { mountTabel } from '../tabel.js';
 import { activiteiten, korteCode, newId, periodeVan } from '../../core/model.js';
 import { STATUS_WIJZIGING, SOORT_WIJZIGING } from '../../core/lijsten.js';
 import { lokaleDatum } from '../../core/dates.js';
+import { registreer } from '../navigatie.js';
 
 const actKeuzes = (p) => [{ waarde: '', label: '—' }, ...activiteiten(p).map((a) => ({ waarde: a.code, label: `${korteCode(p, a.code)} ${a.naam}` }))];
 const JA_NEE = [{ waarde: 'ja', label: 'Ja' }, { waarde: 'nee', label: 'Nee' }];
@@ -31,6 +32,11 @@ function mountRegister(view, store, { id, lijst, nieuw, kolommen, uitleg, naam }
   const render = whenVisible(view, () => tabel.teken());
   store.subscribe(render);
   render();
+  registreer(id, ({ factuurId, wijzigingId }) => {
+    render();
+    const i = lijst(store.get()).findIndex((x) => x.id === (factuurId || wijzigingId));
+    if (i >= 0) { tabel.kies(i, 0); tabel.wrap.focus(); }
+  });
 }
 
 export function mountFacturatie(view, store) {

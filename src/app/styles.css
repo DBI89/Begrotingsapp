@@ -407,3 +407,21 @@ dialog label.vink{flex-direction:row;align-items:center;gap:6px;font-weight:400;
   .print-page table.tb tr{break-inside:avoid}
   .print-page table.verantw td{white-space:normal;max-width:none}
 }
+/* Ontwerpbudget en controles */
+.ob-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:14px}
+table.ob{width:100%}
+table.ob tr.nul td{color:var(--ink-3)}
+table.ob tr.totaal td{font-weight:700;border-top:2px solid var(--ink-2)}
+table.ob th:nth-child(-n+2),table.ob td:nth-child(-n+2){position:static;box-shadow:none}
+.controle{border:1px solid var(--line);border-radius:8px;margin-bottom:6px;background:var(--surface)}
+.controle.actie{border-left:3px solid var(--warn)}
+.controle .kop-c{display:grid;grid-template-columns:28px minmax(0,1fr) 110px 64px minmax(0,220px);gap:10px;align-items:center;width:100%;border:0;background:transparent;padding:8px 12px;text-align:left}
+.controle .kop-c .nr{font-weight:700;color:var(--ink-3)}
+.controle .kop-c .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.controle .kop-c .waar{font-size:12px}
+.pill-s{display:inline-block;text-align:center;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.pill-s.actie{background:var(--warn-soft);color:var(--warn)}.pill-s.ok{background:color-mix(in srgb,var(--good) 15%,transparent);color:var(--good)}
+.controle .items{display:flex;flex-direction:column;padding:0 12px 10px 50px;gap:2px}
+.controle .item{border:0;background:transparent;text-align:left;padding:3px 6px;border-radius:5px;color:var(--accent);font-size:12.5px}
+.controle .item:hover{background:var(--accent-soft)}
+.controle .item:disabled{color:var(--ink-2);cursor:default;background:transparent}

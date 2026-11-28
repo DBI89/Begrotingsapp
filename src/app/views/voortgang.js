@@ -5,6 +5,7 @@ import { korteCode, elementById, periodes, MAX_NIVEAU_ELEMENT } from '../../core
 import { procentTot } from '../../core/voortgang.js';
 import { planningDatum } from '../../core/planning.js';
 import { fmtProcent } from '../invoer.js';
+import { registreer } from '../navigatie.js';
 
 export function mountVoortgang(view, store) {
   const wrapper = h('div', { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' } });
@@ -91,4 +92,10 @@ export function mountVoortgang(view, store) {
   });
   store.subscribe(render);
   render();
+  registreer('voortgang', ({ activiteitId }) => {
+    eersteKeer = false;
+    render();
+    const i = rijen().findIndex((r) => !r.groep && r.x.id === activiteitId);
+    if (i >= 0) { tabel.kies(i, 1); tabel.wrap.focus(); }
+  });
 }

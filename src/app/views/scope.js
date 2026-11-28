@@ -7,6 +7,7 @@ import { exporteerScope, importeerScope } from '../../core/scope.js';
 import { FASE_CODES, NIVEAUS } from '../../core/lijsten.js';
 import { gekoppeldeUren } from '../../core/uren.js';
 import { download, pickFileFallback } from '../fileIO.js';
+import { registreer } from '../navigatie.js';
 
 const vandaag = () => lokaleDatum();
 const inspring = (e) => ' '.repeat(Math.max(0, e.niveau - 1));
@@ -105,4 +106,9 @@ export function mountScope(view, store) {
   });
   store.subscribe(render);
   render();
+  registreer('scope', ({ activiteitId, elementId }) => {
+    render();
+    const i = store.get().elementen.findIndex((e) => e.id === (activiteitId || elementId));
+    if (i >= 0) { tabel.kies(i, 1); tabel.wrap.focus(); }
+  });
 }
