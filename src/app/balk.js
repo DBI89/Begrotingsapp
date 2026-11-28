@@ -1,10 +1,11 @@
 // Balk: projectnaam, keuze peilperiode, status van de periode en afsluiten/heropenen (ontwerp §7.5, §8).
+import { lokaleDatum } from '../core/dates.js';
 import { h, dialog, toast, fmtDate } from './ui.js';
 import { periodes } from '../core/model.js';
 import { sluitPeriode, heropenPeriode } from '../core/periodes.js';
 import { userName } from './fileIO.js';
 
-const vandaag = () => new Date().toISOString().slice(0, 10);
+const vandaag = () => lokaleDatum();
 
 export function mountBalk(store) {
   const el = document.getElementById('peil');

@@ -3,6 +3,7 @@ import { h, whenVisible, toast, confirmDialog } from '../ui.js';
 import { mountTabel } from '../tabel.js';
 import { activiteiten, korteCode, newId, periodeVan } from '../../core/model.js';
 import { STATUS_WIJZIGING, SOORT_WIJZIGING } from '../../core/lijsten.js';
+import { lokaleDatum } from '../../core/dates.js';
 
 const actKeuzes = (p) => [{ waarde: '', label: '—' }, ...activiteiten(p).map((a) => ({ waarde: a.code, label: `${korteCode(p, a.code)} ${a.naam}` }))];
 const JA_NEE = [{ waarde: 'ja', label: 'Ja' }, { waarde: 'nee', label: 'Nee' }];
@@ -12,13 +13,15 @@ function mountRegister(view, store, { id, lijst, nieuw, kolommen, uitleg, naam }
   let tabel;
   const toolbar = h('div', { class: 'toolbar' },
     h('button', { class: 'btn sm', 'data-register': 'nieuw', onclick: () => {
+      if (store.isReadOnly()) { toast('Dit bestand is alleen-lezen geopend.'); return; }
       if (wijzig(`+ ${naam}`, (p) => lijst(p).push(nieuw(p)))) { tabel.kies(lijst(store.get()).length - 1, 1); tabel.wrap.focus(); }
     } }, `+ ${naam[0].toUpperCase()}${naam.slice(1)}`),
     h('button', { class: 'btn sm', 'data-register': 'verwijderen', onclick: async () => {
+      if (store.isReadOnly()) { toast('Dit bestand is alleen-lezen geopend.'); return; }
       const x = tabel.selectie();
       if (!x) return;
       if (await confirmDialog(`${naam[0].toUpperCase()}${naam.slice(1)} verwijderen`, 'De geselecteerde regel wordt verwijderd.', 'Verwijderen')) {
-        wijzig('verwijderen', (p) => { const l = lijst(p); l.splice(l.findIndex((y) => y.id === x.id), 1); });
+        wijzig('verwijderen', (p) => { const l = lijst(p); const i = l.findIndex((y) => y.id === x.id); if (i < 0) throw new Error('Deze regel bestaat niet meer.'); l.splice(i, 1); });
       }
     } }, '✕ Verwijderen'),
     h('span', { class: 'hint' }, uitleg));
@@ -62,7 +65,7 @@ export function mountWijzigingen(view, store) {
     uitleg: 'Wijzigingen worden niet bij de begroting opgeteld. Alles behalve "Afgewezen" telt mee in het gecorrigeerde budget.',
     nieuw: (p) => {
       const max = Math.max(0, ...p.wijzigingen.map((w) => parseInt(String(w.nr).replace(/\D/g, ''), 10) || 0));
-      return { id: newId(), nr: `W-${String(max + 1).padStart(3, '0')}`, datum: new Date().toISOString().slice(0, 10), activiteitCode: '', omschrijving: '', soort: '', status: 'Pijplijn', bedrag: 0, opmerking: '' };
+      return { id: newId(), nr: `W-${String(max + 1).padStart(3, '0')}`, datum: lokaleDatum(), activiteitCode: '', omschrijving: '', soort: '', status: 'Pijplijn', bedrag: 0, opmerking: '' };
     },
     kolommen: (p) => [
       { key: 'nr', label: 'Nr', soort: 'tekst', waarde: (w) => w.nr, zet: (w, v) => { w.nr = v; } },

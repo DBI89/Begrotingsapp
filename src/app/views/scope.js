@@ -1,4 +1,5 @@
 // Tabblad Scope: de boom project – werkdomein – werkpakket – activiteit (niveau 1–4), exporteren en bijwerken uit een scopebestand.
+import { lokaleDatum } from '../../core/dates.js';
 import { h, whenVisible, toast, dialog, confirmDialog } from '../ui.js';
 import { mountTabel } from '../tabel.js';
 import { addElement, removeElement, korteCode, elementById, regelsVan } from '../../core/model.js';
@@ -7,7 +8,7 @@ import { FASE_CODES, NIVEAUS } from '../../core/lijsten.js';
 import { gekoppeldeUren } from '../../core/uren.js';
 import { download, pickFileFallback } from '../fileIO.js';
 
-const vandaag = () => new Date().toISOString().slice(0, 10);
+const vandaag = () => lokaleDatum();
 const inspring = (e) => ' '.repeat(Math.max(0, e.niveau - 1));
 
 export function mountScope(view, store) {
@@ -18,6 +19,7 @@ export function mountScope(view, store) {
   let tabel;
 
   function voegToe(niveau) {
+    if (store.isReadOnly()) { toast('Dit bestand is alleen-lezen geopend.'); return; }
     if (vast()) { toast('De scope komt uit een gekoppeld scopebestand en is hier alleen-lezen.'); return; }
     const p = store.get();
     let ouder = tabel.selectie() || p.elementen[0];
@@ -32,6 +34,7 @@ export function mountScope(view, store) {
   }
 
   async function verwijder() {
+    if (store.isReadOnly()) { toast('Dit bestand is alleen-lezen geopend.'); return; }
     if (vast()) { toast('De scope komt uit een gekoppeld scopebestand en is hier alleen-lezen.'); return; }
     const p = store.get();
     const el = tabel.selectie();

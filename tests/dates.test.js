@@ -40,3 +40,9 @@ test('parseNlDatum leest Nederlandse en ISO-datums', () => {
   assert.equal(parseNlDatum(''), null);
   assert.equal(parseNlDatum('morgen'), null);
 });
+
+test('lokaleDatum gebruikt de lokale kalenderdag, niet UTC', async () => {
+  const { lokaleDatum } = await import('../src/core/dates.js');
+  assert.equal(lokaleDatum(new Date(2026, 10, 28, 0, 30)), '2026-11-28');
+  assert.equal(lokaleDatum(new Date(2026, 0, 1, 23, 59)), '2026-01-01');
+});

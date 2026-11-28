@@ -32,3 +32,10 @@ test('het voorbeeld wordt geladen en de begroting toont het totaal', async () =>
   assert.equal((await page.textContent('#peil .pill')).trim(), 'open');
   assert.deepEqual(errors, []);
 });
+
+test('na herladen wordt het voorbeeld niet als "laatste werk" aangeboden', async () => {
+  await page.reload();
+  await page.waitForTimeout(800);
+  assert.equal(await page.locator('dialog[open]').count(), 0);
+  assert.equal(await page.evaluate(() => window.__begrotingsapp.store.get().meta.projectnummer), '000996');
+});

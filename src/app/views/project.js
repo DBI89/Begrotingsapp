@@ -2,11 +2,11 @@
 import { h, whenVisible, toast, dialog, fmtDate, parseDateInput } from '../ui.js';
 import { mountTabel } from '../tabel.js';
 import { periodes, activiteiten } from '../../core/model.js';
-import { toMs, addDays, weekday } from '../../core/dates.js';
+import { toMs, addDays, weekday, lokaleDatum } from '../../core/dates.js';
 import { leesPlanning, ontkoppelPlanning } from '../../core/planning.js';
 import { pickFileFallback } from '../fileIO.js';
 
-const vandaag = () => new Date().toISOString().slice(0, 10);
+const vandaag = () => lokaleDatum();
 
 /** Werkdagen (ma–vr) tussen twee datums, inclusief; zoals NETWORKDAYS in het werkboek. */
 function werkdagen(van, tot) {
@@ -38,17 +38,31 @@ export function mountProject(view, store) {
 
   const wijzig = (label, fn) => { try { store.mutate(label, fn); } catch (e) { toast(e.message, 5000); } };
 
+  // Velden worden één keer gemaakt en daarna alleen bijgewerkt, zodat Tab naar het volgende veld de focus houdt.
+  const velden = new Map();
   function veld(label, waarde, opslaan, { soort = 'tekst', keuzes, vast, titel } = {}) {
-    let el;
-    if (keuzes) el = h('select', { disabled: vast }, keuzes.map(([v, l]) => h('option', { value: v, selected: v === waarde }, l)));
-    else el = h('input', { value: soort === 'datum' ? fmtDate(waarde) : (waarde ?? ''), disabled: vast, title: titel, placeholder: soort === 'datum' ? 'dd-mm-jjjj' : '' });
-    el.addEventListener('change', () => {
-      let v = el.value.trim();
-      if (soort === 'datum') { v = parseDateInput(v); if (!v) { toast('Vul een geldige datum in (dd-mm-jjjj).'); render(); return; } }
-      if (soort === 'getal') { v = parseInt(v, 10); if (!(v > 0)) { toast('Vul een positief geheel getal in.'); render(); return; } }
-      wijzig(label, (p) => opslaan(p, v));
-    });
-    return h('label', { title: titel }, label, el);
+    let v = velden.get(label);
+    if (!v) {
+      const el = keuzes ? h('select', {}, keuzes.map(([w, l]) => h('option', { value: w }, l)))
+        : h('input', { placeholder: soort === 'datum' ? 'dd-mm-jjjj' : '' });
+      v = { el, label: h('label', {}, label, el), opslaan, soort };
+      el.addEventListener('change', () => {
+        let w = el.value.trim();
+        if (v.soort === 'datum') { w = parseDateInput(w); if (!w) { toast('Vul een geldige datum in (dd-mm-jjjj).'); render(); return; } }
+        if (v.soort === 'getal') {
+          if (!/^\d+$/.test(w) || +w <= 0) { toast('Vul een positief geheel getal in.'); render(); return; }
+          w = +w;
+        }
+        wijzig(label, (p) => v.opslaan(p, w));
+      });
+      velden.set(label, v);
+    }
+    v.opslaan = opslaan;
+    const tekst = v.soort === 'datum' ? fmtDate(waarde) : String(waarde ?? '');
+    if (document.activeElement !== v.el) v.el.value = tekst;
+    v.el.disabled = !!vast || store.isReadOnly();
+    v.label.title = titel || '';
+    return v.label;
   }
 
   function tekenGegevens() {
@@ -56,7 +70,7 @@ export function mountProject(view, store) {
     const m = p.meta;
     const dicht = p.periodestanden.length > 0;
     const vastTitel = 'Vast zodra er een periode is afgesloten.';
-    gegevens.replaceChildren(
+    const lijst = [
       veld('Projectnummer', m.projectnummer, () => {}, { vast: true, titel: 'Het projectnummer staat in alle codes en is daarom vast.' }),
       veld('Projectnaam', m.naam, (q, v) => { q.meta.naam = v; q.elementen[0].naam = v; }),
       veld('Omschrijving', m.omschrijving, (q, v) => { q.meta.omschrijving = v; }),
@@ -69,7 +83,8 @@ export function mountProject(view, store) {
         q.meta.aantalPeriodes = v;
       }, { soort: 'getal' }),
       veld('Versie', m.versie, (q, v) => { q.meta.versie = v; }),
-    );
+    ];
+    if (gegevens.children.length !== lijst.length) gegevens.replaceChildren(...lijst);
     const t = periodes(p);
     periodesEl.textContent = `Periodetabel: ${t.length} periodes van ${m.periodelengte} weken, van ${fmtDate(t[0].start)} t/m ${fmtDate(t.at(-1).einde)}. `
       + `Peilperiode ${m.peilperiode}: ${fmtDate(t[m.peilperiode - 1].start)} t/m ${fmtDate(t[m.peilperiode - 1].einde)}.`;

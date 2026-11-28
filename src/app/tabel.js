@@ -178,7 +178,7 @@ export function mountTabel(container, opt) {
       input.addEventListener('change', () => { if (!toetsenbord) stopEdit(true); });
     } else {
       const huidig = k.waarde(rij);
-      const start = begin ?? (huidig == null ? '' : k.soort === 'procent' ? fmtGetal(huidig * 100, 2).replace(/,00$/, '')
+      const start = begin ?? (huidig == null ? '' : k.soort === 'procent' ? `${fmtGetal(huidig * 100, 2).replace(/0+$/, '').replace(/,$/, '')}%`
         : k.soort === 'datum' ? fmtDate(huidig) : NUM.has(k.soort) ? String(huidig).replace('.', ',') : String(huidig));
       input = h('input', { value: start });
     }

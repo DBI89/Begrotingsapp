@@ -1,7 +1,7 @@
 // Centrale toestand: het project, mutaties met terugdraaien bij fouten, undo/redo en de berekende stand (gememoriseerd).
 import { berekenStand } from '../core/voortgang.js';
 
-const MAX_UNDO = 100;
+const MAX_UNDO = 30; // elke stap is een volledige kopie van het project
 
 export function createStore(initial) {
   let project = initial;

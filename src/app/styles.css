@@ -323,3 +323,4 @@ table.tb tr.n1 td:nth-child(-n+2),table.tb tr.groep td:nth-child(-n+2){backgroun
 .blok .tabel-wrap{max-height:460px}
 table.tb tr.conflict td{background:var(--bad-soft)}
 table.tb tr.vul-rij td{border:0;padding:0}
+#banner{padding:6px 16px;background:var(--warn-soft);color:var(--warn);font-weight:600;font-size:12.5px;border-bottom:1px solid var(--line)}

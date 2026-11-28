@@ -31,6 +31,7 @@ export function mountBegroting(view, store) {
   }
 
   function nieuweRegel() {
+    if (store.isReadOnly()) { toast('Dit bestand is alleen-lezen geopend.'); return; }
     const p = store.get();
     const sel = tabel.selectie();
     let act = sel && (sel.soort === 'regel' ? elementById(p, sel.x.activiteitId) : sel.x);
@@ -44,6 +45,7 @@ export function mountBegroting(view, store) {
   }
 
   async function verwijder() {
+    if (store.isReadOnly()) { toast('Dit bestand is alleen-lezen geopend.'); return; }
     const sel = tabel.selectie();
     if (!sel || sel.soort !== 'regel') { toast('Selecteer een begrotingsregel. Werkdomeinen, werkpakketten en activiteiten verwijder je op het tabblad Scope.'); return; }
     if (await confirmDialog('Begrotingsregel verwijderen', `${korteCode(store.get(), sel.x.code)} ${sel.x.naam} verwijderen? Het nummer wordt niet opnieuw gebruikt.`, 'Verwijderen')) {

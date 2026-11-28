@@ -1,4 +1,5 @@
 // Tabblad Uren (AFAS): export inlezen (vervangt de vorige), koppelresultaat, filters en soort uren aanvullen (ontwerp §8.4, §10.2).
+import { lokaleDatum } from '../../core/dates.js';
 import * as XLSX from 'xlsx';
 import { h, whenVisible, toast, dialog } from '../ui.js';
 import { mountTabel } from '../tabel.js';
@@ -9,7 +10,7 @@ import { SOORT_UREN, SOORT_ONBEKEND } from '../../core/lijsten.js';
 import { fmtEuro, fmtGetal } from '../invoer.js';
 import { pickFileFallback } from '../fileIO.js';
 
-const vandaag = () => new Date().toISOString().slice(0, 10);
+const vandaag = () => lokaleDatum();
 const FILTERS = [
   ['alle', 'Alle regels', () => true],
   ['los', 'Niet gekoppeld', (r) => !r.activiteitId],
@@ -79,7 +80,7 @@ export function mountUren(view, store) {
         { key: 'telt', label: 'Telt mee', soort: 'tekst', waarde: (r) => (r.teltMee ? 'ja' : 'nee') },
         { key: 'soort', label: 'Soort uren', soort: 'keuze', keuzes: ['', ...SOORT_UREN], breedte: 130,
           tekst: (r) => (r.soort === SOORT_ONBEKEND ? '—' : r.soort), waarde: (r) => (r.soort === SOORT_ONBEKEND ? '' : r.soort),
-          zet: (r, v, q) => zetAanvulling(q, r.sleutel, { soortUren: v, toelichting: aanvulling(r).toelichting || '' }) },
+          zet: (r, v, q) => zetAanvulling(q, r.sleutel, { soortUren: v, toelichting: aanvulling(r).toelichting }) },
         { key: 'toelichting', label: 'Toelichting', soort: 'tekst', breedte: 220, waarde: (r) => r.toelichting,
           zet: (r, v, q) => zetAanvulling(q, r.sleutel, { soortUren: aanvulling(r).soortUren || '', toelichting: v }) },
       ];

@@ -43,7 +43,7 @@ export function gekoppeldeUren(p) {
       periode: periodeVan(p, r.datum),
       teltMee: r.geacc === 1 && r.gereed === 1,
       soort: (SOORT_UREN.includes(aanv.soortUren) ? aanv.soortUren : null) || eigen || SOORT_ONBEKEND,
-      toelichting: aanv.toelichting || r.toelichting || '',
+      toelichting: 'toelichting' in aanv ? aanv.toelichting : (r.toelichting || ''),
     };
   });
 }
@@ -57,14 +57,15 @@ export function vervangUren(p, regels, bestandsnaam, datum) {
     urenSleutels(oud).forEach((k, i) => {
       const r = oud[i];
       if (!p.urenAanvullingen[k] && (r.soortUren || r.toelichting)) {
-        p.urenAanvullingen[k] = { soortUren: r.soortUren || '', toelichting: r.toelichting || '' };
+        // alleen ingevulde velden: een lege toelichting mag een nieuwe uit AFAS niet verbergen
+        p.urenAanvullingen[k] = { soortUren: r.soortUren || '', ...(r.toelichting ? { toelichting: r.toelichting } : {}) };
       }
     });
   }
   p.uren = { bestandsnaam, geimporteerdOp: datum, regels };
 }
 
-export function zetAanvulling(p, sleutel, { soortUren = '', toelichting = '' }) {
-  if (!soortUren && !toelichting) delete p.urenAanvullingen[sleutel];
-  else p.urenAanvullingen[sleutel] = { soortUren, toelichting };
+/** Handmatige aanvulling; een lege toelichting wordt bewaard, zodat een toelichting uit AFAS leeg te maken is. */
+export function zetAanvulling(p, sleutel, { soortUren = '', toelichting }) {
+  p.urenAanvullingen[sleutel] = { soortUren, ...(toelichting !== undefined ? { toelichting } : {}) };
 }

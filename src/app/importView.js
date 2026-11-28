@@ -1,4 +1,5 @@
 // Importeren: VBG-werkboek (nieuw project) of scopebestand (nieuw project uit de scope).
+import { lokaleDatum } from '../core/dates.js';
 import * as XLSX from 'xlsx';
 import { h, dialog, toast } from './ui.js';
 import { pickFileFallback, confirmVervangen, adoptNew, vraagProjectgegevens } from './fileIO.js';
@@ -6,7 +7,7 @@ import { importWerkboek } from '../import/werkboek.js';
 import { sluitImportPeriodes } from '../core/periodes.js';
 import { nieuwProjectUitScope } from '../core/scope.js';
 
-const vandaag = () => new Date().toISOString().slice(0, 10);
+const vandaag = () => lokaleDatum();
 
 async function vraagProjectnummer() {
   const nr = h('input', { name: 'projectnummer', placeholder: 'bijv. 000996' });

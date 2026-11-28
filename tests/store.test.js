@@ -54,3 +54,11 @@ test('review 2: peilperiode bekijken mag ook in alleen-lezen, zonder undo-stap',
   assert.equal(s.stand().nr, 11);
   assert.equal(s.canUndo(), false);
 });
+
+test('ongedaan maken bewaart hooguit 30 stappen', () => {
+  const s = createStore(laadVbg().project);
+  for (let i = 0; i < 40; i++) s.mutate('x', (p) => { p.meta.versie = String(i); });
+  let n = 0;
+  while (s.undo()) n++;
+  assert.equal(n, 30);
+});

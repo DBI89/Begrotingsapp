@@ -201,9 +201,12 @@ export async function adoptNew(project, name = '') {
 
 async function releaseCurrent() {
   if (handle && !store.isReadOnly()) {
+    clearTimeout(saveTimer);
     mijnLock = null;
     releaseLock(store.get());
-    await writeHandle().catch(() => {});
+    // via de opslagketen, zodat een lopende automatische opslag niet ná het vrijgeven schrijft
+    saving = saving.catch(() => {}).then(writeHandle);
+    await saving.catch(() => {});
   }
   mijnLock = null;
 }
@@ -220,6 +223,7 @@ export async function offerRestore() {
   let data;
   try { data = JSON.parse(raw); } catch { return false; }
   if (!data?.project || !heeftInhoud(data.project)) return false;
+  if (/^Voorbeeld/.test(data.fileName || '')) return false; // proefversie: het voorbeeld laadt vanzelf opnieuw
   let project;
   try { project = parseProject(JSON.stringify(data.project)); } catch { return false; }
   const when = new Date(data.savedAt).toLocaleString('nl-NL');
