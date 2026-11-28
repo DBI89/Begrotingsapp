@@ -271,16 +271,8 @@ dialog pre{font-size:11.5px;background:var(--surface-2);padding:8px;border-radiu
 .rp-preview{flex:1;min-width:0;overflow:auto}
 .rp-paper{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);aspect-ratio:1587/1123;max-width:100%}
 .rp-paper svg{display:block;width:100%;height:auto}
-#print-area{display:none}
 /* Alleen tijdens "PDF maken…": de rest van de app verdwijnt, elke deltachart op een eigen A3-pagina.
    Een gewone Ctrl+P in een ander tabblad drukt gewoon dat tabblad af. */
-@media print{
-  body.printing-dc>*:not(#print-area){display:none !important}
-  body.printing-dc #print-area{display:block}
-  .print-page{width:420mm;height:297mm;overflow:hidden;break-after:page;page-break-after:always}
-  .print-page:last-child{break-after:auto;page-break-after:auto}
-  .print-page svg{width:420mm;height:297mm;display:block}
-}
 .rp-stand{display:inline-flex;align-items:center;gap:6px;font-size:13px}
 .rp-stand select.sm{max-width:none}
 
@@ -390,3 +382,28 @@ table.tb td.neg{color:var(--bad)}
 .btrack b{display:block;height:100%;border-radius:3px}
 #dash-onderdelen tr.klik{cursor:pointer}
 #dash-onderdelen tr.klik:hover td{background:var(--accent-soft)}
+/* PDF-rapportage: A4 liggend */
+#print-area{display:none}
+dialog .vinkjes{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+dialog label.vink{flex-direction:row;align-items:center;gap:6px;font-weight:400;color:var(--ink)}
+@media print{
+  @page{size:A4 landscape;margin:9mm}
+  body.printing>*:not(#print-area){display:none !important}
+  body.printing #print-area{display:block}
+  body.printing{background:#fff;color:#10283B}
+  .print-page{break-after:page;page-break-after:always}
+  .print-page:last-child{break-after:auto;page-break-after:auto}
+  .print-page.vast{height:186mm;overflow:hidden}
+  .print-page.vast .print-inhoud{zoom:.62}
+  .print-kop{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #004168;padding-bottom:4px;margin-bottom:8px;font-size:11px}
+  .print-kop b{display:block;font-size:13px;color:#004168}
+  .print-kop .r{text-align:right;color:#454D59}
+  .concept{position:fixed;top:45%;left:0;right:0;text-align:center;font-size:90px;font-weight:800;color:rgba(192,58,47,.12);transform:rotate(-18deg);pointer-events:none}
+  .print-page .dash-grid{display:grid}
+  .print-page .dash h2{font-size:15px}
+  .print-page .dash-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px}
+  .print-page .kaart{padding:10px}
+  .print-page table.tb th,.print-page table.tb td{height:auto;padding:1px 5px;font-size:9px;line-height:1.25;position:static !important;box-shadow:none !important}
+  .print-page table.tb tr{break-inside:avoid}
+  .print-page table.verantw td{white-space:normal;max-width:none}
+}

@@ -14,6 +14,7 @@ import { mountVoortgang } from './views/voortgang.js';
 import { mountFacturatie, mountWijzigingen } from './views/registers.js';
 import { mountOverzicht } from './views/overzicht.js';
 import { mountDashboard } from './views/dashboard.js';
+import { maakRapportage, mountRapport } from './rapport.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: lokaleDatum() }));
 window.__begrotingsapp = { store };
@@ -25,7 +26,7 @@ function showTab(name) {
 }
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
 
-const actions = { new: newProject, open: openProject, save: () => saveProject(), import: startImport };
+const actions = { new: newProject, open: openProject, save: () => saveProject(), import: startImport, rapport: () => maakRapportage(store) };
 document.querySelectorAll('[data-action]').forEach((b) => b.addEventListener('click', () => actions[b.dataset.action]()));
 
 document.addEventListener('keydown', (e) => {
@@ -48,6 +49,7 @@ function renderBanner() {
 store.subscribe(renderBanner);
 renderBanner();
 mountFileIO(store);
+mountRapport();
 mountBalk(store);
 mountProject(document.getElementById('view-project'), store);
 mountScope(document.getElementById('view-scope'), store);
