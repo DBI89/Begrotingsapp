@@ -29,7 +29,8 @@ export function lijnGrafiek(o) {
   const W = 640, H = o.hoogte || 240, L = 54, R = 64, T = 12, B = 26;
   const alle = o.reeksen.flatMap((r) => r.waarden).filter((v) => v != null);
   const yMin = o.yMin ?? 0;
-  const as = nietteAs(Math.max(o.yMax ?? 0, ...alle, ...(o.referenties || []).map((r) => r.y)) - yMin);
+  // yVast: de as eindigt precies op yMax (afgekapte reeksen); anders een ronde bovengrens.
+  const as = o.yVast ? { max: o.yMax - yMin, stap: o.stap } : nietteAs(Math.max(o.yMax ?? 0, ...alle, ...(o.referenties || []).map((r) => r.y)) - yMin);
   const yMax = yMin + as.max;
   const n = o.perioden.length;
   const x = (i) => L + ((W - L - R) * i) / Math.max(1, n - 1);
@@ -41,13 +42,14 @@ export function lijnGrafiek(o) {
   const elk = Math.max(1, Math.ceil(n / 13));
   o.perioden.forEach((p, i) => { if (i % elk === 0) svg.append(s('text', { x: x(i), y: H - 8, 'text-anchor': 'middle', class: 'as' }, `P${p}`)); });
   for (const r of o.referenties || []) {
-    svg.append(s('line', { x1: L, x2: W - R, y1: y(r.y), y2: y(r.y), class: 'referentie' }), r.label ? s('text', { x: L + 4, y: y(r.y) - 4, class: 'as' }, r.label) : null);
+    svg.append(s('line', { x1: L, x2: W - R, y1: y(r.y), y2: y(r.y), class: 'referentie' }), r.label ? s('text', { x: r.rechts ? W - R : L + 4, y: y(r.y) - 4, 'text-anchor': r.rechts ? 'end' : 'start', class: 'as' }, r.label) : null);
   }
   const labels = [];
   for (const r of o.reeksen) {
     const pts = r.waarden.map((v, i) => (v == null ? null : [x(i), y(v), i])).filter(Boolean);
     const vast = pts.filter((pt) => r.stippelVanaf == null || pt[2] <= r.stippelVanaf);
-    const pad = (lijst) => lijst.map((pt, i) => `${i ? 'L' : 'M'}${pt[0].toFixed(1)} ${pt[1].toFixed(1)}`).join(' ');
+    // Nieuw M-commando na een ontbrekende waarde, zodat een gat niet met een rechte lijn wordt overbrugd.
+    const pad = (lijst) => lijst.map((pt, i) => `${i && pt[2] === lijst[i - 1][2] + 1 ? 'L' : 'M'}${pt[0].toFixed(1)} ${pt[1].toFixed(1)}`).join(' ');
     svg.append(s('path', { d: pad(vast), class: 'reeks', 'data-reeks': r.key, 'data-punten': pts.length, stroke: r.kleur }));
     if (r.stippelVanaf != null) {
       const los = pts.filter((pt) => pt[2] >= r.stippelVanaf);

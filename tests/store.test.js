@@ -62,3 +62,16 @@ test('ongedaan maken bewaart hooguit 30 stappen', () => {
   while (s.undo()) n++;
   assert.equal(n, 30);
 });
+
+test('review 5/7: controles en de stand van de peilperiode worden één keer per wijziging berekend, bevroren als de periode dicht is', async () => {
+  const { sluitImportPeriodes } = await import('../src/core/periodes.js');
+  const p = laadVbg().project;
+  sluitImportPeriodes(p, { datum: 'x' });
+  const s = createStore(p);
+  const c = s.controles();
+  assert.equal(s.controles(), c);
+  s.bekijkPeriode(11);
+  assert.equal(s.standPeil().bevroren, true);
+  assert.equal(s.standPeil().stand, s.get().periodestanden.find((x) => x.nr === 11));
+  assert.notEqual(s.controles(), c);
+});

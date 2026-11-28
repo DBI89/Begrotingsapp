@@ -390,18 +390,31 @@ dialog label.vink{flex-direction:row;align-items:center;gap:6px;font-weight:400;
   @page{size:A4 landscape;margin:9mm}
   body.printing>*:not(#print-area){display:none !important}
   body.printing #print-area{display:block}
-  body.printing{background:#fff;color:#10283B}
+  /* Afdruk altijd licht, ook als het systeem in donkere modus staat */
+  body.printing{--bg:#F6F6FB; --surface:#fff; --surface-2:#F0F3F8; --line:#DCE2EB; --line-2:#E9EDF4;
+  --ink:#10283B; --ink-2:#454D59; --ink-3:#7A8492; --head:#004168;
+  --accent:#0077BC; --accent-ink:#fff; --accent-soft:#E2F0F9; --mint:#38D6B2;
+  --good:#118C70; --warn:#A8690B; --warn-soft:#FBF0DC; --bad:#C03A2F; --bad-soft:#FBE5E2;
+  --weekend:#EEF1F6; --today:#C03A2F; --baseline:#AEB7C4; --summary:#10283B;
+  --ph-FO:#7A8492; --ph-SO:#7B5EA7; --ph-VO:#1A9E8F; --ph-DO:#0077BC; --ph-UO:#004168; --ph-SE:#D9822B; --ph-AB:#118C70; --ph-:#5B8DB8;
+  --f-ui:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:ui-monospace,Menlo,Consolas,monospace;
+  --row:28px; --r-pv:#7B5EA7;--r-ev:#1A9E8F;--r-ac:#C26A12;--r-fac:#0077BC; color-scheme:light;background:#fff;color:#10283B}
+  .print-kop-cel,.print-page thead tr.kop-rij th{background:#fff;text-transform:none;letter-spacing:0;font-weight:400;color:#10283B;padding:0 0 4px;border:0}
   .print-page{break-after:page;page-break-after:always}
   .print-page:last-child{break-after:auto;page-break-after:auto}
   .print-page.vast{height:186mm;overflow:hidden}
-  .print-page.vast .print-inhoud{zoom:.62}
+  .print-page.vast .print-inhoud{zoom:.66}
   .print-kop{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #004168;padding-bottom:4px;margin-bottom:8px;font-size:11px}
   .print-kop b{display:block;font-size:13px;color:#004168}
   .print-kop .r{text-align:right;color:#454D59}
   .concept{position:fixed;top:45%;left:0;right:0;text-align:center;font-size:90px;font-weight:800;color:rgba(192,58,47,.12);transform:rotate(-18deg);pointer-events:none}
   .print-page .dash-grid{display:grid}
   .print-page .dash h2{font-size:15px}
-  .print-page .dash-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:10px}
+  .print-page .dash-grid{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-areas:'s p' 'k t';gap:8px}
+  .print-page .k-s{grid-area:s}.print-page .k-k{grid-area:k}.print-page .k-p{grid-area:p}.print-page .k-t{grid-area:t}
+  .print-page .kaart p.klein{display:none}
+  .print-page .kaart p.callout{display:block}
   .print-page .kaart{padding:10px}
   .print-page table.tb th,.print-page table.tb td{height:auto;padding:1px 5px;font-size:9px;line-height:1.25;position:static !important;box-shadow:none !important}
   .print-page table.tb tr{break-inside:avoid}
@@ -425,3 +438,11 @@ table.ob th:nth-child(-n+2),table.ob td:nth-child(-n+2){position:static;box-shad
 .controle .item{border:0;background:transparent;text-align:left;padding:3px 6px;border-radius:5px;color:var(--accent);font-size:12.5px}
 .controle .item:hover{background:var(--accent-soft)}
 .controle .item:disabled{color:var(--ink-2);cursor:default;background:transparent}
+table.overzicht .klap{cursor:pointer;color:var(--ink-3);display:inline-block;width:14px}
+table.overzicht .klap:hover{color:var(--accent)}
+#print-area thead tr.kop-rij{display:none}
+@media print{
+  #print-area thead tr.kop-rij{display:table-row}
+  #print-area thead tr.kop-rij th{position:static !important;font-size:11px}
+  #print-area thead tr.kop-rij .print-kop{margin-bottom:4px}
+}

@@ -1,6 +1,5 @@
 // Tabblad Controles: lijst met aantallen en status; uitklappen toont de regels; klik = naar die regel (ontwerp §8.11, §9).
 import { h, whenVisible } from '../ui.js';
-import { berekenControles } from '../../core/controles.js';
 import { gaNaar } from '../navigatie.js';
 
 /** Waar een activiteit-melding heen gaat, per controle. */
@@ -20,7 +19,7 @@ export function mountControles(view, store) {
   view.append(lijst);
   const tabLabel = document.querySelector('.tab[data-tab=controles]');
   const render = whenVisible(view, () => {
-    const c = berekenControles(store.get(), store.stand());
+    const c = store.controles();
     lijst.replaceChildren(h('p', { class: 'muted' }, 'Loop deze lijst na voordat je rapporteert. Klap een controle open en klik op een regel om er direct naartoe te gaan.'),
       ...c.map((x) => h('div', { class: `controle${x.aantal ? ' actie' : ''}`, 'data-nr': x.nr },
         h('button', { class: 'kop-c', onclick: () => { if (open.has(x.nr)) open.delete(x.nr); else open.add(x.nr); render(); } },
@@ -33,10 +32,12 @@ export function mountControles(view, store) {
         }), x.items.length > 200 ? h('p', { class: 'muted' }, `… en ${x.items.length - 200} meer`) : null) : null)));
   });
   const telAantal = () => {
-    const n = berekenControles(store.get(), store.stand()).filter((x) => x.aantal).length;
+    const n = store.controles().filter((x) => x.aantal).length;
     tabLabel.textContent = `Controles (${n})`;
   };
-  store.subscribe(() => { render(); telAantal(); });
+  // De telling in het tabblad mag even achterlopen: niet bij elke toetsaanslag rekenen.
+  let timer = null;
+  store.subscribe(() => { render(); clearTimeout(timer); timer = setTimeout(telAantal, 300); });
   render();
   telAantal();
 }

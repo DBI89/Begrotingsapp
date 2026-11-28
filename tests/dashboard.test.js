@@ -46,3 +46,10 @@ test('normkleuren', () => {
   assert.equal(normKleur(14.6, 'tcpi'), 'rood');
   assert.equal(normKleur(1.05, 'tcpi'), 'groen');
 });
+
+test('review 1: onderdelen slaat elementen over die niet in de (bevroren) stand voorkomen', async () => {
+  const { addElement } = await import('../src/core/model.js');
+  const q = structuredClone(p);
+  addElement(q, elementByCode(q, '000996.1').id, { naam: 'Nieuw' });
+  assert.equal(onderdelen(q, stand, q.elementen[0].id).length, 10);
+});

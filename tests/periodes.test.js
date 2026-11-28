@@ -63,3 +63,14 @@ test('afwijking tussen bevroren stand en herberekening wordt gevonden', () => {
   assert.ok(a.length >= 1);
   assert.ok(a.some((x) => x.nr === 3 && x.veld === 'ac' && Math.abs(x.actueel - x.bevroren - 100) < 0.005));
 });
+
+test('review 1: historie voor een element dat na het afsluiten is toegevoegd geeft lege waarden, geen fout', async () => {
+  const { addElement } = await import('../src/core/model.js');
+  const p = geimporteerd();
+  const wd = p.elementen.find((e) => e.code === '000996.1');
+  const nieuw = addElement(p, wd.id, { naam: 'Nieuw werkpakket' });
+  const h = historie(p, nieuw.id);
+  assert.equal(h[0].ev, null);
+  assert.equal(h[0].pv, null);
+  assert.equal(h[11].ev, 0, 'open peilperiode: herberekend, zonder activiteiten 0');
+});

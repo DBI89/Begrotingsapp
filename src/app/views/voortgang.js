@@ -54,7 +54,7 @@ export function mountVoortgang(view, store) {
       datum('eg', 'Eind gepland', 'eindGepland', true),
       datum('sw', 'Werkelijke start', 'startWerkelijk', false),
       datum('ev', 'Verwacht einde', 'eindVerwacht', false),
-      { key: 'plan', label: '% volgens planning', titel: 'Gewogen gemiddelde % gereed van de taken in de gekoppelde planning (laatste voortgangsronde vóór de peildatum). Alleen ter informatie.',
+      { key: 'plan', label: '% volgens planning', titel: 'Gewogen gemiddelde % gereed van de taken in de gekoppelde planning (laatste voortgangsronde vóór de peildatum, ook als die ronde nog niet is afgesloten). Alleen ter informatie. Leeg na koppelen in een oudere versie: gebruik "Planning bijwerken…" op het tabblad Project.',
         soort: 'procent', waarde: (r) => (r.groep ? null : voorspeldeVoortgang(p, r.x, p.meta.peilperiode)) },
       ...periodes(p).map(({ nr }) => ({
         key: `p${nr}`, label: `P${nr}`, titel: `Periode ${nr}${dicht.has(nr) ? ' (afgesloten)' : ''}`, soort: 'procent',
@@ -98,6 +98,6 @@ export function mountVoortgang(view, store) {
     eersteKeer = false;
     render();
     const i = rijen().findIndex((r) => !r.groep && r.x.id === activiteitId);
-    if (i >= 0) { tabel.kies(i, 1); tabel.wrap.focus(); }
+    if (i >= 0) { tabel.kies(i, 8 + Math.max(0, store.get().meta.peilperiode - 1)); tabel.wrap.focus(); }
   });
 }

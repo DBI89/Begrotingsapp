@@ -1,5 +1,7 @@
 // Centrale toestand: het project, mutaties met terugdraaien bij fouten, undo/redo en de berekende stand (gememoriseerd).
 import { berekenStand } from '../core/voortgang.js';
+import { standVoor } from '../core/periodes.js';
+import { berekenControles } from '../core/controles.js';
 
 const MAX_UNDO = 30; // elke stap is een volledige kopie van het project
 
@@ -8,9 +10,9 @@ export function createStore(initial) {
   let undoStack = [];
   let redoStack = [];
   let readOnly = false;
-  let cache = null;
+  let cache = null, cachePeil = null, cacheControles = null;
   const listeners = new Set();
-  const notify = (label) => { cache = null; listeners.forEach((fn) => fn(label)); };
+  const notify = (label) => { cache = null; cachePeil = null; cacheControles = null; listeners.forEach((fn) => fn(label)); };
 
   return {
     get: () => project,
@@ -52,6 +54,16 @@ export function createStore(initial) {
     canUndo: () => undoStack.length > 0,
     canRedo: () => redoStack.length > 0,
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    /** Stand zoals getoond: bevroren als de peilperiode is afgesloten, anders herberekend. Eén keer per wijziging. */
+    standPeil() {
+      if (!cachePeil) cachePeil = standVoor(project, project.meta.peilperiode);
+      return cachePeil;
+    },
+    /** Controles op de getoonde stand; één keer per wijziging berekend. */
+    controles() {
+      if (!cacheControles) cacheControles = berekenControles(project, this.standPeil().stand);
+      return cacheControles;
+    },
     /** Stand op de peilperiode; dezelfde tot de volgende wijziging. */
     stand() {
       if (!cache) cache = berekenStand(project, project.meta.peilperiode);

@@ -16,11 +16,15 @@ function tegel(k, label, waarde, sub, subKlasse = '') {
 }
 
 /** Dashboard-inhoud voor één element. */
-export function renderDashboard(p, elementId, { interactief = true, onKies } = {}) {
+export function renderDashboard(p, elementId, { interactief = true, onKies, metOnderdelen = true } = {}) {
   const nr = p.meta.peilperiode;
   const { stand, bevroren } = standVoor(p, nr);
   const el = elementById(p, elementId) || p.elementen[0];
   const g = selectieStand(p, stand, el.id);
+  if (!g) {
+    return h('div', { class: 'dash' }, h('h2', { id: 'dash-titel' }, `${korteCode(p, el.code)} ${el.naam}`),
+      h('p', { class: 'muted' }, `Dit onderdeel bestond nog niet in de afgesloten periode ${nr}. Kies een latere peilperiode om het te bekijken.`));
+  }
   const hist = historie(p, el.id);
   const tabel = periodes(p);
   const perioden = tabel.map((t) => t.nr);
@@ -41,15 +45,15 @@ export function renderDashboard(p, elementId, { interactief = true, onKies } = {
     { key: 'ac', label: 'Kosten (AC)', kort: 'AC', kleur: KLEUR.ac, waarden: tot('ac'), stippelVanaf: stippel },
     { key: 'fac', label: 'Gefactureerd', kort: 'Fact.', kleur: KLEUR.fac, waarden: tot('gefactureerd'), stippelVanaf: stippel },
   ];
-  const sCurve = lijnGrafiek({ id: 'scurve', perioden, reeksen: sReeksen, fmtY: fmtEuro, fmtAs: kEuro, referenties: [{ y: g.bac, label: 'Budget' }], hover: interactief });
+  const sCurve = lijnGrafiek({ id: 'scurve', perioden, reeksen: sReeksen, fmtY: fmtEuro, fmtAs: kEuro, referenties: [{ y: g.bac, label: 'Budget', rechts: true }], hover: interactief });
   const kpiPer = perioden.filter((x) => x <= nr);
   const kReeksen = [
     { key: 'cpi', label: 'CPI', kleur: KLEUR.cpi, waarden: hist.filter((r) => r.nr <= nr).map((r) => r.cpi), stippelVanaf: stippel },
     { key: 'spi', label: 'SPI', kleur: KLEUR.spi, waarden: hist.filter((r) => r.nr <= nr).map((r) => r.spi), stippelVanaf: stippel },
   ];
-  const kpiMax = Math.min(1.6, Math.max(1.2, ...kReeksen.flatMap((r) => r.waarden).filter((v) => v != null)));
+  const kpiMax = Math.min(1.6, Math.max(1.2, 1.2, ...kReeksen.flatMap((r) => r.waarden).filter((v) => v != null)));
   const cpiSpi = lijnGrafiek({ id: 'cpispi', perioden: kpiPer, reeksen: kReeksen.map((r) => ({ ...r, echt: r.waarden, waarden: r.waarden.map((v) => (v == null ? null : Math.min(v, kpiMax))) })),
-    fmtY: fmtKpi, fmtAs: (v) => fmtKpi(v), referenties: [{ y: 0.95, label: 'norm 0,90–0,95' }, { y: 0.9, label: '' }], yMax: kpiMax, hoogte: 180, hover: interactief });
+    fmtY: fmtKpi, fmtAs: (v) => fmtKpi(v), referenties: [{ y: 0.95, label: 'norm 0,90–0,95' }, { y: 0.9, label: '' }], yMax: kpiMax, yVast: true, stap: 0.4, hoogte: 180, hover: interactief });
 
   const tcpiNiet = g.tcpi != null && g.tcpi > 1.1;
   const meters = h('div', { class: 'meters' },
@@ -68,32 +72,38 @@ export function renderDashboard(p, elementId, { interactief = true, onKies } = {
   const soortEl = h('div', { id: 'dash-soort', class: 'bars' }, balken(soorten.map((x) => ({
     label: `${x}${g.ac ? ` · ${fmtProcent(g.soort[x] / g.ac)}` : ''}`, waarde: g.soort[x] })), { fmt: fmtEuro, kleur: 'var(--r-pv)' }));
 
-  let onderdeelEl = null;
-  if (el.niveau <= 2) {
-    const rijen = onderdelen(p, stand, el.id);
-    onderdeelEl = h('div', {}, h('h3', {}, el.niveau === 1 ? 'Werkpakketten naast elkaar' : 'Werkpakketten in dit werkdomein'),
-      h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb', id: 'dash-onderdelen' },
-        h('thead', {}, h('tr', {}, ['Code', 'Werkpakket', 'Budget', 'Prognose einde', 'Delta', 'CPI', 'SPI'].map((t, i) => h('th', { class: i >= 2 ? 'num' : '' }, t)))),
-        h('tbody', {}, rijen.map((r) => h('tr', { class: interactief ? 'klik' : '', 'data-id': r.id, onclick: interactief && onKies ? () => onKies(r.id) : null },
-          h('td', { class: 'code' }, korteCode(p, r.code)), h('td', {}, r.naam),
-          h('td', { class: 'num' }, fmtEuro(r.g.bac)), h('td', { class: 'num' }, fmtEuro(r.g.pew)),
-          h('td', { class: `num${r.g.deltaEinde < -0.5 ? ' neg' : ''}` }, fmtEuro(r.g.deltaEinde)),
-          h('td', { class: `num k-${normKleur(r.g.cpi, 'cpi') || 'leeg'}` }, fmtKpi(r.g.cpi)),
-          h('td', { class: `num k-${normKleur(r.g.spi, 'spi') || 'leeg'}` }, fmtKpi(r.g.spi))))))));
-  }
+  const onderdeelEl = metOnderdelen ? renderOnderdelen(p, el.id, { interactief, onKies }) : null;
 
   return h('div', { class: 'dash' },
     h('h2', { id: 'dash-titel' }, `${korteCode(p, el.code) ? `${korteCode(p, el.code)} ` : ''}${el.naam}`,
       h('span', { class: 'muted klein' }, ` · peilperiode ${nr} (t/m ${tabel[nr - 1].einde.split('-').reverse().join('-')}) · ${bevroren ? 'afgesloten' : 'herberekend'}`)),
     tegels,
     h('div', { class: 'dash-grid' },
-      h('div', { class: 'kaart breed' }, h('h3', {}, 'Verloop per periode'), legenda(sReeksen), sCurve,
+      h('div', { class: 'kaart breed k-s' }, h('h3', {}, 'Verloop per periode'), legenda(sReeksen), sCurve,
         h('p', { class: 'muted klein' }, 'Afgesloten periodes: bevroren stand. Gestippeld: herberekend. Na de peilperiode alleen de geplande waarde.')),
-      h('div', { class: 'kaart' }, h('h3', {}, 'Prestatie (gewogen)'), meters, tcpiUitleg),
-      h('div', { class: 'kaart breed' }, h('h3', {}, 'CPI en SPI per periode'), legenda(kReeksen), cpiSpi,
+      h('div', { class: 'kaart k-p' }, h('h3', {}, 'Prestatie (gewogen)'), meters, tcpiUitleg),
+      h('div', { class: 'kaart breed k-k' }, h('h3', {}, 'CPI en SPI per periode'), legenda(kReeksen), cpiSpi,
         h('p', { class: 'muted klein' }, 'Norm: onder 0,90 rood, 0,90–0,95 oranje, vanaf 0,95 groen.')),
-      h('div', { class: 'kaart' }, h('h3', {}, 'Top 5 overschrijdingen'), topEl, h('h3', {}, 'Kosten naar soort uren'), soortEl)),
+      h('div', { class: 'kaart k-t' }, h('h3', {}, 'Top 5 overschrijdingen'), topEl, h('h3', {}, 'Kosten naar soort uren'), soortEl)),
     onderdeelEl);
+}
+
+/** Tabel "werkpakketten naast elkaar" (bij project en werkdomein); los te gebruiken in de PDF. */
+export function renderOnderdelen(p, elementId, { interactief = true, onKies, kopRij = null } = {}) {
+  const el = elementById(p, elementId) || p.elementen[0];
+  if (el.niveau > 2) return null;
+  const { stand } = standVoor(p, p.meta.peilperiode);
+  const rijen = onderdelen(p, stand, el.id);
+  return h('div', {}, kopRij ? null : h('h3', {}, el.niveau === 1 ? 'Werkpakketten naast elkaar' : 'Werkpakketten in dit werkdomein'),
+      h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb', id: 'dash-onderdelen' },
+        h('thead', {}, kopRij ? kopRij(7) : null, h('tr', {}, ['Code', 'Werkpakket', 'Budget', 'Prognose einde', 'Delta', 'CPI', 'SPI'].map((t, i) => h('th', { class: i >= 2 ? 'num' : '' }, t)))),
+        h('tbody', {}, rijen.map((r) => h('tr', { class: interactief ? 'klik' : '', 'data-id': r.id, onclick: interactief && onKies ? () => onKies(r.id) : null },
+          h('td', { class: 'code' }, korteCode(p, r.code)), h('td', {}, r.naam),
+          h('td', { class: 'num' }, fmtEuro(r.g.bac)), h('td', { class: 'num' }, fmtEuro(r.g.pew)),
+          h('td', { class: `num${r.g.deltaEinde < -0.5 ? ' neg' : ''}` }, fmtEuro(r.g.deltaEinde)),
+          h('td', { class: `num k-${normKleur(r.g.cpi, 'cpi') || 'leeg'}` }, fmtKpi(r.g.cpi)),
+          h('td', { class: `num k-${normKleur(r.g.spi, 'spi') || 'leeg'}` }, fmtKpi(r.g.spi))))))));
+
 }
 
 export function mountDashboard(view, store) {

@@ -44,19 +44,23 @@ function detail(p, stand, a, g) {
 }
 
 /** Overzichtstabel; ook gebruikt door de PDF-rapportage (dan zonder uitklappen). */
-export function renderOverzicht(p, stand, { alleenWerkpakketten = false, open = new Set(), interactief = true } = {}) {
+export function renderOverzicht(p, stand, { alleenWerkpakketten = false, open = new Set(), dicht = new Set(), interactief = true, kopRij = null } = {}) {
   const kop = h('tr', {}, ['Code', 'Activiteit', 'Status', '% gereed', 'Budget (BAC)', 'Kosten (AC)', 'Verdiend (EV)', 'Prognose einde', 'Delta', 'CPI', 'SPI', 'Controle']
     .map((t, i) => h('th', { class: i >= 3 && i <= 10 ? 'num' : '' }, t)));
   const body = h('tbody');
+  const verborgenDoor = new Set(); // ids onder een dichtgeklapt werkdomein of werkpakket
+  for (const e of p.elementen) if (dicht.has(e.ouderId) || verborgenDoor.has(e.ouderId)) verborgenDoor.add(e.id);
   for (const e of p.elementen) {
     const isAct = e.niveau === MAX_NIVEAU_ELEMENT;
     const g = isAct ? stand.activiteiten[e.id] : stand.elementen[e.id];
     if (!g) continue;
     const meld = isAct ? meldingenActiviteit(p, stand, e.id) : [];
-    const verborgen = alleenWerkpakketten && isAct;
+    const verborgen = (alleenWerkpakketten && isAct) || verborgenDoor.has(e.id);
+    const klapbaar = interactief && (e.niveau === 2 || e.niveau === 3);
     const tr = h('tr', { class: `r n${e.niveau}${isAct && interactief ? ' klik' : ''}`, 'data-id': e.id, 'data-niveau': e.niveau, hidden: verborgen },
       h('td', { class: 'code', 'data-k': 'code' }, korteCode(p, e.code) || e.code),
-      h('td', { 'data-k': 'naam' }, inspring(e.niveau), isAct && interactief ? (open.has(e.id) ? '▾ ' : '▸ ') : '', e.naam, isAct && e.fase ? h('span', { class: 'fase' }, e.fase) : null),
+      h('td', { 'data-k': 'naam' }, inspring(e.niveau), isAct && interactief ? (open.has(e.id) ? '▾ ' : '▸ ') : '',
+        klapbaar ? h('span', { class: 'klap', title: dicht.has(e.id) ? 'Uitklappen' : 'Inklappen' }, dicht.has(e.id) ? '▸ ' : '▾ ') : '', e.naam, isAct && e.fase ? h('span', { class: 'fase' }, e.fase) : null),
       h('td', { 'data-k': 'status' }, isAct ? h('span', { class: `pil ${STATUS[g.status]}` }, g.status) : ''),
       h('td', { class: 'num', 'data-k': 'procent' }, fmtProcent(g.procent)),
       h('td', { class: 'num', 'data-k': 'bac' }, fmtEuro(g.bac)),
@@ -69,18 +73,26 @@ export function renderOverzicht(p, stand, { alleenWerkpakketten = false, open = 
     body.append(tr);
     if (isAct && interactief && open.has(e.id) && !verborgen) body.append(h('tr', { class: 'detail', 'data-voor': e.id }, h('td', {}), h('td', { colspan: 11 }, detail(p, stand, e, g))));
   }
-  return h('table', { class: 'tb overzicht' }, h('thead', {}, kop), body);
+  return h('table', { class: 'tb overzicht' }, h('thead', {}, kopRij ? kopRij(12) : null, kop), body);
 }
 
 export function mountOverzicht(view, store) {
   let alleenWp = false;
   const open = new Set();
+  const dicht = new Set();
   const label = h('span', { id: 'overzicht-stand', class: 'muted' });
   const wpKnop = h('button', { class: 'btn sm', 'data-overzicht': 'werkpakketten', onclick: () => { alleenWp = !alleenWp; render(); } }, 'Alleen werkpakketten');
   const wrap = h('div', { class: 'tabel-wrap', id: 'overzicht' });
   view.append(h('div', { class: 'toolbar' }, wpKnop, h('span', { class: 'sep' }), label,
     h('span', { class: 'hint' }, 'Klik op een activiteit voor alle cijfers en de verantwoording. Totalen zijn gewogen.')), wrap);
   wrap.addEventListener('click', (e) => {
+    const klap = e.target.closest('.klap');
+    if (klap) {
+      const id = klap.closest('tr').dataset.id;
+      if (dicht.has(id)) dicht.delete(id); else dicht.add(id);
+      render();
+      return;
+    }
     const tr = e.target.closest('tr.r.klik');
     if (!tr) return;
     const id = tr.dataset.id;
@@ -89,16 +101,16 @@ export function mountOverzicht(view, store) {
   });
   const render = whenVisible(view, () => {
     const p = store.get();
-    const { stand } = standVoor(p, p.meta.peilperiode);
-    label.textContent = standLabel(p);
+    const { stand, bevroren } = store.standPeil();
+    label.textContent = `Peilperiode ${p.meta.peilperiode} · ${bevroren ? 'afgesloten' : 'herberekend'}`;
     wpKnop.classList.toggle('primary', alleenWp);
     const top = wrap.scrollTop;
-    wrap.replaceChildren(renderOverzicht(p, stand, { alleenWerkpakketten: alleenWp, open }));
+    wrap.replaceChildren(renderOverzicht(p, stand, { alleenWerkpakketten: alleenWp, open, dicht }));
     wrap.scrollTop = top;
     const eerste = wrap.querySelector('tbody td:nth-child(1)');
     if (eerste) wrap.style.setProperty('--k1', `${eerste.offsetWidth}px`);
   });
   store.subscribe(render);
   render();
-  return { openActiviteit(id) { open.add(id); alleenWp = false; render(); wrap.querySelector(`tr[data-id="${id}"]`)?.scrollIntoView({ block: 'center' }); } };
+  return { openActiviteit(id) { open.add(id); alleenWp = false; dicht.clear(); render(); wrap.querySelector(`tr[data-id="${id}"]`)?.scrollIntoView({ block: 'center' }); } };
 }

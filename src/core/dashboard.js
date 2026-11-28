@@ -28,7 +28,8 @@ export function onderdelen(p, stand, elementId) {
   const el = elementById(p, elementId);
   if (!el) return [];
   const lijst = el.niveau === 1 ? p.elementen.filter((e) => e.niveau === 3) : kinderen(p, elementId);
-  return lijst.map((e) => ({ id: e.id, code: e.code, naam: e.naam, g: selectieStand(p, stand, e.id) }));
+  // Elementen die in een bevroren stand nog niet bestonden, worden overgeslagen.
+  return lijst.map((e) => ({ id: e.id, code: e.code, naam: e.naam, g: selectieStand(p, stand, e.id) })).filter((x) => x.g);
 }
 
 /** Normkleur: CPI/SPI rood < 0,90, oranje 0,90–0,95, groen ≥ 0,95; TCPI > 1,10 niet haalbaar (rood). */
