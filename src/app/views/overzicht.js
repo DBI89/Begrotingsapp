@@ -4,6 +4,7 @@ import { korteCode, MAX_NIVEAU_ELEMENT } from '../../core/model.js';
 import { standVoor } from '../../core/periodes.js';
 import { meldingenActiviteit } from '../../core/controles.js';
 import { normKleur } from '../../core/dashboard.js';
+import { voorspeldeVoortgang } from '../../core/planning.js';
 import { SOORTEN_MET_ONBEKEND } from '../../core/lijsten.js';
 import { fmtEuro, fmtProcent, fmtKpi } from '../invoer.js';
 
@@ -24,6 +25,7 @@ function detail(p, stand, a, g) {
     ['Planning', v.startGepland ? `${fmtDate(v.startGepland)} → ${fmtDate(v.eindGepland)}` : '—'],
     ['Werkelijke start', fmtDate(v.startWerkelijk) || '—'], ['Verwacht einde', fmtDate(v.eindVerwacht) || '—'],
     ['% vorige periode', fmtProcent(g.procentVorige) || '—'], ['% gepland', fmtProcent(g.procentGepland) || '—'],
+    ['% volgens planning', fmtProcent(voorspeldeVoortgang(p, a, stand.nr)) || '—'],
     ['Kosten t/m vorige periode', fmtEuro(g.acVorige)], ['Kosten deze periode', fmtEuro(g.acDeze)],
     ['Geplande waarde (PV)', fmtEuro(g.pv)], ['Kosten te gaan (ETC)', fmtEuro(g.etc)], ['Prognose (AC + ETC)', fmtEuro(g.eac2)],
     ['Correctie afboeking', fmtEuro(g.correctie)], ['Wijzigingen', fmtEuro(g.wijzigingen)],

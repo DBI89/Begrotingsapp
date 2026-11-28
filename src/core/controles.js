@@ -4,6 +4,9 @@ import { berekenStand } from './voortgang.js';
 import { gekoppeldeUren } from './uren.js';
 import { afwijkingen } from './periodes.js';
 import { SOORT_ONBEKEND } from './lijsten.js';
+import { voorspeldeVoortgang } from './planning.js';
+import { procentTot } from './voortgang.js';
+import { fmtPct } from './opmaak.js';
 
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 
@@ -86,5 +89,9 @@ export function berekenControles(p, stand = berekenStand(p, p.meta.peilperiode))
       uren.filter((r) => r.soort === SOORT_ONBEKEND).map((r) => ({ sleutel: r.sleutel, tekst: `${r.datum} ${r.naam} ${r.uren} u` }))),
     controle(14, 'Meetellende uren zonder verkoopbedrag (Verkoop BV = 0)', 'AFAS: tarief op de urenregel',
       uren.filter((r) => r.teltMee && r.uren > 0 && !r.verkoopBV).map((r) => ({ sleutel: r.sleutel, tekst: `${r.datum} ${r.naam} ${r.uren} u` }))),
+    controle(15, 'Voortgang wijkt meer dan 10 procentpunt af van de planning', 'Voortgang invoeren (kolom % volgens planning)',
+      acts.map((a) => ({ a, plan: voorspeldeVoortgang(p, a, stand.nr), eigen: procentTot(p, a.id, stand.nr) ?? 0 }))
+        .filter((x) => x.plan != null && Math.abs(x.eigen - x.plan) > 0.1 + 1e-9)
+        .map((x) => ({ activiteitId: x.a.id, tekst: `${kort(x.a)}: ingevuld ${fmtPct(x.eigen)}, volgens planning ${fmtPct(x.plan)}` }))),
   ];
 }

@@ -3,7 +3,7 @@ import { h, whenVisible, toast } from '../ui.js';
 import { mountTabel } from '../tabel.js';
 import { korteCode, elementById, periodes, MAX_NIVEAU_ELEMENT } from '../../core/model.js';
 import { procentTot } from '../../core/voortgang.js';
-import { planningDatum } from '../../core/planning.js';
+import { planningDatum, voorspeldeVoortgang } from '../../core/planning.js';
 import { fmtProcent } from '../invoer.js';
 import { registreer } from '../navigatie.js';
 
@@ -54,6 +54,8 @@ export function mountVoortgang(view, store) {
       datum('eg', 'Eind gepland', 'eindGepland', true),
       datum('sw', 'Werkelijke start', 'startWerkelijk', false),
       datum('ev', 'Verwacht einde', 'eindVerwacht', false),
+      { key: 'plan', label: '% volgens planning', titel: 'Gewogen gemiddelde % gereed van de taken in de gekoppelde planning (laatste voortgangsronde vóór de peildatum). Alleen ter informatie.',
+        soort: 'procent', waarde: (r) => (r.groep ? null : voorspeldeVoortgang(p, r.x, p.meta.peilperiode)) },
       ...periodes(p).map(({ nr }) => ({
         key: `p${nr}`, label: `P${nr}`, titel: `Periode ${nr}${dicht.has(nr) ? ' (afgesloten)' : ''}`, soort: 'procent',
         waarde: (r) => (r.groep ? null : lees(r).procent?.[nr] ?? null),
@@ -86,7 +88,7 @@ export function mountVoortgang(view, store) {
     if (eersteKeer) {
       eersteKeer = false;
       const p = store.get();
-      const kol = 7 + Math.max(0, p.meta.peilperiode - 1);
+      const kol = 8 + Math.max(0, p.meta.peilperiode - 1);
       tabel.kies(1, kol);
     }
   });
