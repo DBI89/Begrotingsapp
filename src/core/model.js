@@ -1,6 +1,6 @@
 // Gegevensmodel: project met een geordende, platte lijst elementen (niveau 1–4) en begrotingsregels (niveau 5).
 // De code van een element wordt bij aanmaken vastgelegd en verschuift nooit (ontwerp §5.2, §7.1).
-import { addDays } from './dates.js';
+import { addDays, toMs } from './dates.js';
 import { FASEN, AANTAL_FUNCTIES } from './lijsten.js';
 
 export const MAX_NIVEAU_ELEMENT = 4;
@@ -46,10 +46,11 @@ export function periodes(p) {
 
 /** Periodenummer van een datum, of null als de datum buiten de periodetabel valt. */
 export function periodeVan(p, iso) {
-  if (!iso) return null;
-  const t = periodes(p);
-  if (!t.length || iso < t[0].start || iso > t[t.length - 1].einde) return null;
-  return t.find((x) => iso >= x.start && iso <= x.einde).nr;
+  if (!iso || !p.meta.startdatum) return null;
+  const dagen = Math.round((toMs(iso) - toMs(p.meta.startdatum)) / 86400000);
+  if (dagen < 0) return null;
+  const nr = Math.floor(dagen / (p.meta.periodelengte * 7)) + 1;
+  return nr <= p.meta.aantalPeriodes ? nr : null;
 }
 
 export function peildatum(p, nr = p.meta.peilperiode) {

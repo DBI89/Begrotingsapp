@@ -73,3 +73,21 @@ test('handmatige soort uren blijft bewaard bij een nieuwe import; identieke rege
   assert.equal(g[1].toelichting, 'herstel');
   assert.equal(p.uren.bestandsnaam, 'week2.csv');
 });
+
+test('een toelichting uit de AFAS-export is leeg te maken; aanvulling bewaart alleen ingevulde velden', () => {
+  const { project: p } = laadVbg();
+  const r = { ...p.uren.regels[0], soortUren: 'Regulier', toelichting: 'uit AFAS' };
+  p.uren = null;
+  vervangUren(p, [r], 'a.csv', '2026-11-28');
+  const [k] = urenSleutels(p.uren.regels);
+  zetAanvulling(p, k, { soortUren: '', toelichting: '' });
+  assert.equal(gekoppeldeUren(p)[0].toelichting, '');
+  assert.equal(gekoppeldeUren(p)[0].soort, 'Regulier', 'lege soort valt terug op de soort uit AFAS');
+  vervangUren(p, [{ ...r, toelichting: '' }], 'b.csv', '2026-11-29');
+  const p2 = laadVbg().project;
+  p2.uren = null;
+  vervangUren(p2, [{ ...r, toelichting: '' }], 'a.csv', '2026-11-28');
+  vervangUren(p2, [{ ...r, toelichting: 'nieuw uit AFAS', soortUren: '' }], 'b.csv', '2026-11-29');
+  assert.equal(gekoppeldeUren(p2)[0].toelichting, 'nieuw uit AFAS', 'een overgenomen lege toelichting verbergt geen nieuwe');
+  assert.equal(gekoppeldeUren(p2)[0].soort, 'Regulier');
+});

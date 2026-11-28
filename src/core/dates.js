@@ -76,3 +76,8 @@ export function parseNlDatum(s) {
   const iso = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
   return isIsoDate(iso) ? iso : null;
 }
+
+/** Kalenderdag van een moment in de lokale tijd (NL), als ISO-datum. Voor "vandaag" bij vastleggen, nooit in berekeningen. */
+export function lokaleDatum(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}

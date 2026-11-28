@@ -55,3 +55,20 @@ function vindProbleem(d) {
   if (d.uren != null && !Array.isArray(d.uren.regels)) return 'de urenregels zijn ongeldig';
   return null;
 }
+
+// "Wie heeft het open"-markering, zoals in de Planningsapp (verloopt na 12 uur).
+const STALE_MS = 12 * 3600 * 1000;
+
+export function lockStatus(p, me, nowIso) {
+  if (!p.lock) return 'free';
+  if (p.lock.by === me) return 'mine';
+  return Date.parse(nowIso) - Date.parse(p.lock.at) > STALE_MS ? 'stale' : 'other';
+}
+
+export function takeLock(p, me, nowIso) {
+  p.lock = { by: me, at: nowIso };
+}
+
+export function releaseLock(p) {
+  p.lock = null;
+}
