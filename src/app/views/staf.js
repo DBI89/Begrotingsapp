@@ -1,0 +1,64 @@
+// Tabblad Staf (niveau 2): medewerkers met rol, functie (tarief), bedrijf, vakgebied en specialisme, en geplande inzet per week (FTE).
+// Vakgebied en specialisme bepalen de budgetbesteding per vakgebied/specialisme.
+import { h, whenVisible, toast, confirmDialog, fmtDate } from '../ui.js';
+import { mountTabel } from '../tabel.js';
+import { weken, stafPlanning, nieuwStaflid } from '../../core/staf.js';
+import { VAKGEBIEDEN, SPECIALISMEN } from '../../core/lijsten.js';
+import { fmtEuro, fmtGetal } from '../invoer.js';
+
+export function mountStaf(view, store) {
+  const kop = h('div', { class: 'kop' });
+  const wijzig = (label, fn) => { try { store.mutate(label, fn); return true; } catch (e) { toast(e.message, 5000); return false; } };
+  let tabel;
+  const toolbar = h('div', { class: 'toolbar' },
+    h('button', { class: 'btn sm', 'data-staf': 'nieuw', onclick: () => {
+      if (store.isReadOnly()) { toast('Dit bestand is alleen-lezen geopend.'); return; }
+      if (wijzig('+ medewerker', (p) => p.staf.push(nieuwStaflid()))) { tabel.kies(store.get().staf.length - 1, 0); tabel.wrap.focus(); }
+    } }, '+ Medewerker'),
+    h('button', { class: 'btn sm', 'data-staf': 'verwijderen', onclick: async () => {
+      if (store.isReadOnly()) { toast('Dit bestand is alleen-lezen geopend.'); return; }
+      const lid = tabel.selectie();
+      if (!lid) return;
+      if (await confirmDialog('Medewerker verwijderen', `${lid.naam || 'Deze medewerker'} uit de staflijst verwijderen? Zijn uren tellen daarna onder "Overig" in de budgetbesteding.`, 'Verwijderen')) {
+        wijzig('medewerker verwijderen', (p) => { const i = p.staf.findIndex((s) => s.id === lid.id); if (i < 0) throw new Error('Deze medewerker bestaat niet meer.'); p.staf.splice(i, 1); });
+      }
+    } }, '✕ Verwijderen'),
+    h('span', { class: 'hint' }, 'De naam moet gelijk zijn aan de naam in de AFAS-uren (hoofdletters maken niet uit). Inzet per week in FTE (1 = 40 uur).'));
+  const wrapper = h('div', { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' } });
+  view.append(toolbar, kop, wrapper);
+
+  tabel = mountTabel(wrapper, {
+    store, id: 'staf', leeg: 'Nog geen medewerkers. Voeg ze toe met "+ Medewerker" of importeer het werkboek.',
+    rijen: () => store.get().staf,
+    kolommen: () => {
+      const p = store.get();
+      const tekst = (key, label, veld, breedte) => ({ key, label, soort: 'tekst', breedte, waarde: (s) => s[veld], zet: (s, v) => { s[veld] = v; } });
+      return [
+        tekst('naam', 'Naam', 'naam', 170),
+        tekst('rol', 'Rol', 'rol', 170),
+        { key: 'functie', label: 'Functie', soort: 'keuze', breedte: 200, keuzes: () => [{ waarde: '', label: '—' }, ...p.functies.filter((f) => f.naam).map((f) => ({ waarde: f.id, label: f.naam }))],
+          waarde: (s) => s.functieId, zet: (s, v) => { s.functieId = v; } },
+        tekst('bedrijf', 'Bedrijf', 'bedrijf', 100),
+        { key: 'vakgebied', label: 'Vakgebied', soort: 'keuze', breedte: 150, keuzes: ['', ...VAKGEBIEDEN.map((v) => v.naam)], waarde: (s) => s.vakgebied, zet: (s, v) => { s.vakgebied = v; } },
+        { key: 'specialisme', label: 'Specialisme', soort: 'keuze', breedte: 150, keuzes: ['', ...SPECIALISMEN.map((v) => v.naam)], waarde: (s) => s.specialisme, zet: (s, v) => { s.specialisme = v; } },
+        { key: 'tarief', label: 'Tarief', soort: 'getal', dec: 2, waarde: (s) => stafPlanning(p, s).tarief },
+        { key: 'uren', label: 'Uren gepland', soort: 'getal', waarde: (s) => stafPlanning(p, s).uren },
+        { key: 'budget', label: 'Budget', soort: 'euro', waarde: (s) => stafPlanning(p, s).budget },
+        ...weken(p).map((w) => ({
+          key: `w${w.nr}`, label: `wk ${w.isoWeek}`, titel: `Week ${w.nr} vanaf ${fmtDate(w.maandag)} (ISO-week ${w.isoWeek})`, soort: 'getal', dec: 1,
+          waarde: (s) => s.inzet?.[w.nr] ?? null, zet: (s, v) => { s.inzet = s.inzet || {}; if (v) s.inzet[w.nr] = v; else delete s.inzet[w.nr]; },
+        })),
+      ];
+    },
+  });
+
+  const render = whenVisible(view, () => {
+    const p = store.get();
+    const tot = p.staf.reduce((a, s) => { const x = stafPlanning(p, s); return { uren: a.uren + x.uren, budget: a.budget + x.budget }; }, { uren: 0, budget: 0 });
+    kop.replaceChildren(h('span', {}, h('b', {}, `${p.staf.length} medewerkers`)), h('span', {}, 'gepland ', h('b', {}, `${fmtGetal(tot.uren)} uur`)),
+      h('span', {}, 'stafbudget ', h('b', {}, fmtEuro(tot.budget))));
+    tabel.teken();
+  });
+  store.subscribe(render);
+  render();
+}

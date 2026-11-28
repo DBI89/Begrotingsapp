@@ -7,9 +7,9 @@ const errors = [];
 before(async () => { browser = await chromium.launch(); page = await openApp(browser, errors); await importeerVbg(page); });
 after(async () => browser?.close());
 
-test('6: Ontwerpbudget staat direct na Begroting, Ontwerpbudget besteed daarna', async () => {
+test('6: Ontwerpbudget staat direct na Begroting', async () => {
   const tabs = await page.$$eval('.tab', (t) => t.map((x) => x.dataset.tab));
-  assert.deepEqual(tabs.slice(0, 5), ['project', 'scope', 'begroting', 'ontwerpbudget', 'besteed']);
+  assert.deepEqual(tabs.slice(0, 4), ['project', 'scope', 'begroting', 'ontwerpbudget']);
 });
 
 test('1: een keuzecel opent direct bij aanklikken', async () => {
@@ -55,13 +55,13 @@ test('5: werkpakketten naast elkaar tonen de kostenverdeling', async () => {
   assert.match(rid, /€ 28\.851/); // bestede kosten wijziging extern (1.4.1 + 1.4.2), zoals het werkboek
 });
 
-test('7: ontwerpbudget besteed: budget, uren, besteed regulier en percentages', async () => {
-  await tab(page, 'besteed');
+test('7: budgetbesteding: budget, uren, besteed regulier en percentages', async () => {
+  await tab(page, 'budgetbesteding');
   const kop = await page.$$eval('#obb-fase thead th', (t) => t.map((x) => x.textContent));
   assert.deepEqual(kop, ['Code', 'Omschrijving', 'Budget', 'Netto uren', 'Uren regulier', 'Kosten regulier', 'Issue', 'Wijzigingen']);
   assert.equal((await page.textContent('#obb-fase tr.totaal td.kostenRegulier')).trim(), '€ 280.011');
   assert.match(await page.textContent('#obb-fase tr:has-text("Definitief ontwerp") td.pctWijziging'), /^\d+%$/);
-  assert.equal(await page.locator('#obb-vakgebied tbody tr:not(.totaal)').count(), 16);
+  assert.equal(await page.locator('#obb-vakgebied tbody tr:not(.totaal)').count(), 17, '16 vakgebieden + Overig');
 });
 
 
