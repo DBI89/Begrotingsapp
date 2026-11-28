@@ -32,7 +32,8 @@ function kpis(g) {
   g.eac2 = g.ac + g.etc;
   g.pew = g.eac2 + g.correctie;
   g.deltaEinde = g.bac - g.pew;
-  g.gecorrigeerd = g.bac + g.wijzigingen;
+  // Gecorrigeerd budget = oorspronkelijk budget + alle wijzigingen behalve afgewezen (goedgekeurd zit al in BAC).
+  g.gecorrigeerd = g.bacOorspronkelijk + g.wijzigingen;
   g.deltaGecorrigeerd = g.gecorrigeerd - g.pew;
   g.deltaFacturatie = g.gefactureerd - g.ac;
   g.acDeze = g.ac - g.acVorige;
@@ -45,7 +46,7 @@ function kpis(g) {
   return g;
 }
 
-const OPTELBAAR = ['bac', 'ac', 'acVorige', 'pv', 'ev', 'correctie', 'wijzigingen', 'gefactureerd'];
+const OPTELBAAR = ['bac', 'bacOorspronkelijk', 'wijzigingenGoedgekeurd', 'ac', 'acVorige', 'pv', 'ev', 'correctie', 'wijzigingen', 'gefactureerd'];
 
 /** Gewogen optelling van grootheden: bedragen optellen, KPI's en percentages daarna uit de totalen. */
 export function optellen(lijst) {
@@ -77,7 +78,11 @@ export function berekenStand(p, nr = p.meta.peilperiode) {
 
   for (const a of acts) {
     const v = p.voortgang[a.id] || {};
-    const bac = budget.get(a.id).budget;
+    // Werkbudget (BAC) = begroting + goedgekeurde wijzigingen; pijplijn telt alleen in het gecorrigeerde budget.
+    const bacOorspronkelijk = budget.get(a.id).budget;
+    const eigenWijz = p.wijzigingen.filter((w) => w.activiteitCode === a.code && w.status !== 'Afgewezen');
+    const wijzigingenGoedgekeurd = eigenWijz.filter((w) => w.status === 'Goedgekeurd').reduce((s, w) => s + (Number(w.bedrag) || 0), 0);
+    const bac = bacOorspronkelijk + wijzigingenGoedgekeurd;
     const procent = procentTot(p, a.id, nr);
     const procentVorige = nr > 1 ? procentTot(p, a.id, nr - 1) : null;
     const eigenUren = urenPer.get(a.id) || [];
@@ -90,12 +95,11 @@ export function berekenStand(p, nr = p.meta.peilperiode) {
     }
     const facturen = p.facturen.filter((f) => f.activiteitCode === a.code);
     const g = {
-      bac, procent, procentVorige, ac, acVorige, soort,
+      bac, bacOorspronkelijk, wijzigingenGoedgekeurd, procent, procentVorige, ac, acVorige, soort,
       pv: geplandeWaarde(bac, v.startGepland, v.eindGepland, d),
       ev: bac * (procent || 0),
       correctie: facturen.filter((f) => f.afboekingAlsCorrectie).reduce((s, f) => s + f.gefactureerd - f.afasBedrag, 0),
-      wijzigingen: p.wijzigingen.filter((w) => w.activiteitCode === a.code && w.status !== 'Afgewezen')
-        .reduce((s, w) => s + (Number(w.bedrag) || 0), 0),
+      wijzigingen: eigenWijz.reduce((s, w) => s + (Number(w.bedrag) || 0), 0),
       gefactureerd: facturen.filter((f) => { const n = periodeVan(p, f.factuurdatum); return n !== null && n <= nr; })
         .reduce((s, f) => s + f.gefactureerd, 0),
     };

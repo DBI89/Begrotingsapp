@@ -77,3 +77,7 @@ test('na de import krijgt een nieuw element het volgende vrije nummer', () => {
   assert.equal(addElement(kopie, wd.id, { naam: 'nieuw' }).code, '000996.1.6');
   assert.equal(activiteiten(kopie).length, 20);
 });
+
+test('einddatum project wordt ingelezen (0.Projectinformatie B10)', () => {
+  assert.equal(p.meta.einddatum, '2026-12-04');
+});
