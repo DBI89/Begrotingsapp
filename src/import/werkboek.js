@@ -6,7 +6,7 @@ import { FASE_HISTORIE, AANTAL_FUNCTIES } from '../core/lijsten.js';
 
 export class WerkboekError extends Error {}
 
-const BLADEN = ['Begroting - Staf', '0.Projectinformatie', '1.Begroting - Activiteit', 'Voortgang - Invoer', 'Voortgang - Registratie', 'Facturatie', 'Wijzigingen'];
+const BLADEN = ['Begroting - Producten', 'Begroting - Staf', '0.Projectinformatie', '1.Begroting - Activiteit', 'Voortgang - Invoer', 'Voortgang - Registratie', 'Facturatie', 'Wijzigingen'];
 
 function lezer(XLSX, ws) {
   const val = (r, c) => {
@@ -132,6 +132,22 @@ export function importWerkboek(XLSX, data, { projectnummer }) {
     if (functie && !functieOpNaam.has(functie.toLowerCase())) rapport.waarschuwingen.push(`Staf rij ${r}: functie "${functie}" niet gevonden.`);
     p.staf.push({ id: newId(), naam, rol: sf.tekst(r, 2), functieId: functieOpNaam.get(functie.toLowerCase()) || '', bedrijf: sf.tekst(r, 4),
       vakgebied: sf.tekst(r, 5), specialisme: sf.tekst(r, 6), inzet });
+  }
+
+  // Begroting - Producten: rij 9–200
+  const pd = lezer(XLSX, wb.Sheets['Begroting - Producten']);
+  const actOpNaam = new Map(p.elementen.filter((e) => e.niveau === 4).flatMap((e) => [[e.naam.trim().toLowerCase(), e.id], [e.code, e.id]]));
+  const fid = (naam) => (naam ? functieOpNaam.get(naam.toLowerCase()) || '' : '');
+  for (let r = 9; r <= 200; r++) {
+    const titel = pd.tekst(r, 2);
+    if (!titel && !pd.tekst(r, 1)) continue;
+    const act = pd.tekst(r, 6);
+    p.producten.push({
+      id: newId(), documentnummer: pd.tekst(r, 1), titel, vakgebied: pd.tekst(r, 3), specialisme: pd.tekst(r, 4), fase: fase(pd.tekst(r, 5)),
+      activiteitId: act ? actOpNaam.get(omzetten(act)) || actOpNaam.get(act.toLowerCase()) || null : null,
+      aantal: pd.getal(r, 7), inzet: pd.getal(r, 8), opsteller: { functieId: fid(pd.tekst(r, 9)), fte: pd.getal(r, 10) },
+      controleur: { functieId: fid(pd.tekst(r, 14)), fte: pd.getal(r, 15) }, factorRedo: pd.getal(r, 20),
+    });
   }
 
   // Facturatie

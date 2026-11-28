@@ -20,6 +20,7 @@ export function parseProject(text) {
   const probleem = vindProbleem(d);
   if (probleem) throw new ProjectFileError(`Dit bestand is beschadigd: ${probleem}.`);
   if (!Array.isArray(d.staf)) d.staf = []; // bestanden van vóór niveau 2
+  if (!Array.isArray(d.producten)) d.producten = [];
   return d;
 }
 
