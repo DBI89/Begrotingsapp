@@ -13,6 +13,7 @@ import { mountUren } from './views/uren.js';
 import { mountVoortgang } from './views/voortgang.js';
 import { mountFacturatie, mountWijzigingen } from './views/registers.js';
 import { mountOverzicht } from './views/overzicht.js';
+import { mountDashboard } from './views/dashboard.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: lokaleDatum() }));
 window.__begrotingsapp = { store };
@@ -56,4 +57,5 @@ mountVoortgang(document.getElementById('view-voortgang'), store);
 mountFacturatie(document.getElementById('view-facturatie'), store);
 mountWijzigingen(document.getElementById('view-wijzigingen'), store);
 const overzicht = mountOverzicht(document.getElementById('view-overzicht'), store);
+const dashboard = mountDashboard(document.getElementById('view-dashboard'), store);
 offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });

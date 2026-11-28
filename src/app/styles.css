@@ -340,3 +340,53 @@ table.tb td.neg{color:var(--bad)}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 24px}
 .dgrid div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--line)}
 .dgrid div span:first-child{color:var(--ink-2)}
+/* Dashboard en grafieken (reekskleuren gevalideerd voor licht en donker) */
+:root{--r-pv:#7B5EA7;--r-ev:#1A9E8F;--r-ac:#C26A12;--r-fac:#0077BC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--r-pv:#9D82CC;--r-ev:#26A98C;--r-ac:#C97E2E;--r-fac:#3A9BD6}}
+:root[data-theme="dark"]{--r-pv:#9D82CC;--r-ev:#26A98C;--r-ac:#C97E2E;--r-fac:#3A9BD6}
+.dash{display:flex;flex-direction:column;gap:14px}
+.dash h2{margin:0}
+.dash h3{font-size:13px;margin:0 0 6px;color:var(--head)}
+.klein{font-size:12px}
+.tegels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tegel{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tegel .l{font-size:12px;color:var(--ink-2)}
+.tegel .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.tegel .s{font-size:12px;color:var(--ink-3)}
+.tegel .s.neg{color:var(--bad)}
+.dash-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}
+@media (max-width:900px){.dash-grid{grid-template-columns:minmax(0,1fr)}}
+.kaart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.grafiek{position:relative}
+.grafiek-svg{width:100%;height:auto;display:block;overflow:visible}
+.grafiek-svg text{font-family:var(--f-ui);fill:var(--ink-3)}
+.grafiek-svg text.as{font-size:10.5px}
+.grafiek-svg text.eindlabel{font-size:11px;fill:var(--ink-2);font-weight:600}
+.grafiek-svg line.raster{stroke:var(--line-2);stroke-width:1}
+.grafiek-svg line.referentie{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 4}
+.grafiek-svg path.reeks{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.grafiek-svg path.reeks-stippel{fill:none;stroke-width:2;stroke-dasharray:3 4;stroke-linecap:round}
+.grafiek-svg circle.eindpunt{stroke:var(--surface);stroke-width:2}
+.grafiek-svg line.crosshair{stroke:var(--ink-3);stroke-width:1}
+.grafiek .tip{position:absolute;top:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,30,50,.15);pointer-events:none;z-index:2;min-width:150px}
+.grafiek .tip div{display:flex;align-items:center;gap:6px}
+.grafiek .tip div span{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+.grafiek .tip i,.legenda i{display:inline-block;width:12px;height:3px;border-radius:2px}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink-2)}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.meter-svg{width:100%;max-width:130px;height:auto}
+.meter-svg path{fill:none;stroke-width:10;stroke-linecap:round}
+.meter-svg .meter-bg{stroke:var(--surface-2)}
+.meter-svg .meter-w.k-rood{stroke:var(--bad)}.meter-svg .meter-w.k-oranje{stroke:var(--warn)}.meter-svg .meter-w.k-groen{stroke:var(--good)}
+.meter-svg .meter-1{stroke:var(--ink-3);stroke-width:2}
+.meter .w{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.meter .l{font-size:12px;color:var(--ink-2)}
+.callout{border-left:3px solid var(--warn);padding:6px 10px;background:var(--warn-soft);border-radius:0 6px 6px 0}
+.bars{display:flex;flex-direction:column;gap:7px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:12.5px}
+.brow .bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btrack{grid-column:1/-1;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.btrack b{display:block;height:100%;border-radius:3px}
+#dash-onderdelen tr.klik{cursor:pointer}
+#dash-onderdelen tr.klik:hover td{background:var(--accent-soft)}
