@@ -11,7 +11,7 @@ export const FASEN = [
 ];
 export const FASE_CODES = FASEN.map((f) => f.code);
 /** Historische fasecodes in oude werkboeken. */
-export const FASE_HISTORIE = { AF: 'FO', OF: 'SO' };
+export const FASE_HISTORIE = { AF: 'FO', OF: 'FO' }; // zoals de Planningsapp (leidend voor de fase-indeling)
 
 const lijst = (prefix, namen) => namen.map((naam, i) => ({ code: `${prefix}.${String(i + 1).padStart(2, '0')}`, naam }));
 

@@ -95,3 +95,8 @@ test('review 8: periodeVan rekent zonder de hele periodetabel te bouwen en blijf
   for (let i = 0; i < 20000; i++) periodeVan(p, '2026-11-15');
   assert.ok(performance.now() - start < 60, 'snel genoeg voor 20.000 regels');
 });
+
+test('historische fasecodes volgen de Planningsapp: AF en OF worden FO', async () => {
+  const { FASE_HISTORIE } = await import('../src/core/lijsten.js');
+  assert.deepEqual(FASE_HISTORIE, { AF: 'FO', OF: 'FO' });
+});
