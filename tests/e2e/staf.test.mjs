@@ -7,14 +7,14 @@ const errors = [];
 before(async () => { browser = await chromium.launch(); page = await openApp(browser, errors); await importeerVbg(page); });
 after(async () => browser?.close());
 
-test('tabvolgorde: Staf na Ontwerpbudget, Budgetbesteding na Dashboard', async () => {
+test('tabvolgorde: Budgetbesteding na Dashboard; Staf is een subtab van Begroting', async () => {
   const tabs = await page.$$eval('.tab', (t) => t.map((x) => x.dataset.tab));
-  assert.deepEqual(tabs, ['project', 'scope', 'begroting', 'ontwerpbudget', 'staf', 'uren', 'voortgang', 'facturatie', 'wijzigingen', 'overzicht', 'dashboard', 'budgetbesteding', 'controles']);
+  assert.deepEqual(tabs, ['project', 'scope', 'begroting', 'ontwerpbudget', 'uren', 'voortgang', 'facturatie', 'wijzigingen', 'overzicht', 'dashboard', 'budgetbesteding', 'controles']);
   assert.match(await page.textContent('.tab[data-tab=budgetbesteding]'), /^Budgetbesteding$/);
 });
 
 test('staf: 13 medewerkers met functie, tarief, geplande uren en budget', async () => {
-  await tab(page, 'staf');
+  await tab(page, 'begroting'); await page.click('#view-begroting .subtab[data-sub=staf]');
   assert.equal(await page.locator('#staf tbody tr').count(), 13);
   const davy = page.locator('#staf tbody tr').filter({ hasText: 'Davy Bijleveld' });
   assert.equal((await davy.locator('td[data-k=tarief]').textContent()).trim(), '170,00');
@@ -34,7 +34,7 @@ test('budgetbesteding: werkpakketten, vakgebied met Overig, activiteiten onderaa
 
 test('medewerker toevoegen aan de staflijst verplaatst zijn uren van Overig naar zijn vakgebied', async () => {
   const overigVoor = await page.textContent('#obb-vakgebied tr:has-text("Overig") td.kostenRegulier');
-  await tab(page, 'staf');
+  await tab(page, 'begroting'); await page.click('#view-begroting .subtab[data-sub=staf]');
   await page.click('[data-staf=nieuw]');
   await page.keyboard.type('Toon Hollanders');
   await page.keyboard.press('Enter');

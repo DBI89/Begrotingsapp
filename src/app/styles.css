@@ -454,3 +454,10 @@ table.overzicht .klap:hover{color:var(--accent)}
 table.tb th.scheid,table.tb td.scheid{border-left:2px solid var(--line)}
 .ob-grid.breed{grid-template-columns:repeat(auto-fit,minmax(780px,1fr))}
 table.tb.geen-sticky th,table.tb.geen-sticky td{position:static;box-shadow:none}
+/* Subtabbladen */
+.subtabs{display:flex;gap:2px;padding:6px 12px 0;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.subtab{border:1px solid transparent;border-bottom:0;background:transparent;padding:6px 14px;border-radius:7px 7px 0 0;color:var(--ink-2);font-weight:600}
+.subtab:hover{color:var(--ink)}
+.subtab.on{background:var(--surface);border-color:var(--line);color:var(--head);margin-bottom:-1px}
+.view.sub{flex:1;min-height:0;height:auto}
+table.tb td.pos{color:var(--good)}

@@ -3,7 +3,7 @@ const doelen = new Map();
 
 export function toonTab(naam) {
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === naam));
-  document.querySelectorAll('.view').forEach((v) => v.classList.toggle('on', v.id === `view-${naam}`));
+  document.querySelectorAll('main > .view').forEach((v) => v.classList.toggle('on', v.id === `view-${naam}`)); // alleen hoofdtabbladen, subtabbladen houden hun stand
   document.dispatchEvent(new Event('viewshown'));
 }
 

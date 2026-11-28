@@ -23,7 +23,11 @@ export function h(tag, attrs = {}, ...children) {
  */
 export function whenVisible(el, render) {
   let dirty = false;
-  const visible = () => el.closest('.view')?.classList.contains('on') ?? true;
+  // Zichtbaar als alle omringende (sub)weergaven open staan.
+  const visible = () => {
+    for (let v = el.closest('.view'); v; v = v.parentElement?.closest('.view')) if (!v.classList.contains('on')) return false;
+    return true;
+  };
   const run = () => { if (visible()) { dirty = false; render(); } else dirty = true; };
   document.addEventListener('viewshown', () => { if (dirty && visible()) run(); });
   return run;

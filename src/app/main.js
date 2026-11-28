@@ -19,6 +19,9 @@ import { toonTab, registreer } from './navigatie.js';
 import { mountOntwerpbudget } from './views/ontwerpbudget.js';
 import { mountBesteed } from './views/besteed.js';
 import { mountStaf } from './views/staf.js';
+import { mountProducten } from './views/producten.js';
+import { mountVergelijking } from './views/vergelijking.js';
+import { mountSubtabs } from './subtabs.js';
 import { mountControles } from './views/controles.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: lokaleDatum() }));
@@ -53,7 +56,13 @@ mountRapport();
 mountBalk(store);
 mountProject(document.getElementById('view-project'), store);
 mountScope(document.getElementById('view-scope'), store);
-mountBegroting(document.getElementById('view-begroting'), store);
+// Begroting met subtabbladen: activiteit (leidend), product, staf en vergelijking.
+const sub = mountSubtabs(document.getElementById('view-begroting'), [
+  ['activiteit', 'Activiteitbegroting'], ['product', 'Productbegroting'], ['staf', 'Stafbegroting'], ['vergelijking', 'Vergelijking'],
+]);
+mountBegroting(sub.activiteit, store);
+mountProducten(sub.product, store);
+mountVergelijking(sub.vergelijking, store);
 mountUren(document.getElementById('view-uren'), store);
 mountVoortgang(document.getElementById('view-voortgang'), store);
 mountFacturatie(document.getElementById('view-facturatie'), store);
@@ -62,7 +71,7 @@ const overzicht = mountOverzicht(document.getElementById('view-overzicht'), stor
 const dashboard = mountDashboard(document.getElementById('view-dashboard'), store);
 mountOntwerpbudget(document.getElementById('view-ontwerpbudget'), store);
 mountBesteed(document.getElementById('view-budgetbesteding'), store);
-mountStaf(document.getElementById('view-staf'), store);
+mountStaf(sub.staf, store);
 mountControles(document.getElementById('view-controles'), store);
 registreer('overzicht', ({ activiteitId }) => activiteitId && overzicht.openActiviteit(activiteitId));
 offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });

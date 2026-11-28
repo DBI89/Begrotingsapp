@@ -2580,7 +2580,7 @@
  ],
  "staf": [
   {
-   "id": "7162b160-65cb-4809-81d5-d8f877a8eed2",
+   "id": "99eb4e5c-e81e-4f93-9869-0e478ca40e19",
    "naam": "Davy Bijleveld",
    "rol": "Integraal ontwerpleider",
    "functieId": "Functie 12",
@@ -2612,7 +2612,7 @@
    }
   },
   {
-   "id": "e4f45ee4-3086-40ed-a785-be76927d7194",
+   "id": "420b165c-dce6-43b4-b796-de5ee69c1dd9",
    "naam": "Ruud Steenbrink",
    "rol": "Specialist geotechniek",
    "functieId": "Functie 11",
@@ -2622,7 +2622,7 @@
    "inzet": {}
   },
   {
-   "id": "fe593789-ed4c-4005-aee2-fcd014414d13",
+   "id": "ae40999f-bc9b-4a89-aa24-be02e232bae6",
    "naam": "Koen van Dijken",
    "rol": "Geotechneut",
    "functieId": "Functie 01",
@@ -2632,7 +2632,7 @@
    "inzet": {}
   },
   {
-   "id": "3aab258d-abef-4d51-a714-5d5835a9e8b5",
+   "id": "377c721d-111d-4b75-a263-d29ffd1fa810",
    "naam": "Guido Hogendoorn",
    "rol": "Specialist constructies",
    "functieId": "Functie 06",
@@ -2642,7 +2642,7 @@
    "inzet": {}
   },
   {
-   "id": "c04ff889-d10b-4723-899a-927e1a8ef3b7",
+   "id": "2f6265d1-9ccb-4df9-b7ba-c11007f95314",
    "naam": "Lars de Vries",
    "rol": "Constructeur gemalen",
    "functieId": "Functie 03",
@@ -2652,7 +2652,7 @@
    "inzet": {}
   },
   {
-   "id": "f3ca830c-9d7f-443d-95f8-22b82f726f0a",
+   "id": "9c54e67b-cece-4bca-a3ea-d788d42c206b",
    "naam": "Kevin Mikkers",
    "rol": "Hoofdontwerper",
    "functieId": "Functie 07",
@@ -2662,7 +2662,7 @@
    "inzet": {}
   },
   {
-   "id": "faedaa2a-1a48-4405-a23a-31a29aeffe6a",
+   "id": "b8cf8e29-d92a-4a0a-95d9-c14eb75672fe",
    "naam": "Sharon Veldman",
    "rol": "Ontwerper gemalen",
    "functieId": "Functie 02",
@@ -2672,7 +2672,7 @@
    "inzet": {}
   },
   {
-   "id": "aaa6cdfc-b902-4158-af36-6c60244800f5",
+   "id": "6656ca22-7008-4429-9a7e-74508cdf4453",
    "naam": "Roderik van der Kamp",
    "rol": "Specialist geotechniek",
    "functieId": "Functie 11",
@@ -2682,7 +2682,7 @@
    "inzet": {}
   },
   {
-   "id": "ac747125-b31d-4d21-9af1-ab620c79ee84",
+   "id": "cf4f3180-7e6c-4514-a655-f7fa4c3f0289",
    "naam": "Thomas Terwolbeck",
    "rol": "Ontwerper gemalen",
    "functieId": "Functie 01",
@@ -2692,7 +2692,7 @@
    "inzet": {}
   },
   {
-   "id": "3c9e0d1c-1149-4d77-8666-03e7ce4853e7",
+   "id": "bd1fc7c8-76fa-4d8f-a55f-107a4cb3734d",
    "naam": "Steven Hu",
    "rol": "Ontwerper gemalen",
    "functieId": "Functie 01",
@@ -2702,7 +2702,7 @@
    "inzet": {}
   },
   {
-   "id": "b98b3dd5-fe7b-471a-889c-a299cf555694",
+   "id": "696766ae-2f4f-4e72-a700-5e574a1b845f",
    "naam": "Rick Bol",
    "rol": "Ontwerper bouwplaatsen",
    "functieId": "Functie 04",
@@ -2712,7 +2712,7 @@
    "inzet": {}
   },
   {
-   "id": "03630eb1-c455-451b-b1a9-b4c6f70e745a",
+   "id": "30dc3a64-fe79-49a2-bbcf-9ee8e42494bd",
    "naam": "Nikolas Babis",
    "rol": "Ontwerper gemalen",
    "functieId": "Functie 04",
@@ -2722,7 +2722,7 @@
    "inzet": {}
   },
   {
-   "id": "e3e5bddc-b980-49e0-9550-771b4eaeaa35",
+   "id": "afc4d22b-a498-4ca4-b1e6-80a6a0751d6b",
    "naam": "Pedro da Silva Campos",
    "rol": "Specialist geotechniek",
    "functieId": "Functie 06",
@@ -2730,6 +2730,168 @@
    "vakgebied": "Funderingswerk",
    "specialisme": "Geotechnisch ontwerp",
    "inzet": {}
+  }
+ ],
+ "producten": [
+  {
+   "id": "e126ccd8-ad00-47e2-9043-c8c34e5f3aa9",
+   "documentnummer": "",
+   "titel": "VO Ontwerpnota gemaal Zwetterpolder",
+   "vakgebied": "Management/Coördinatie",
+   "specialisme": "Integraal ontwerp",
+   "fase": "VO",
+   "activiteitId": null,
+   "aantal": 1,
+   "inzet": 24,
+   "opsteller": {
+    "functieId": "Functie 05",
+    "fte": 1
+   },
+   "controleur": {
+    "functieId": "",
+    "fte": 0.1
+   },
+   "factorRedo": 1.2
+  },
+  {
+   "id": "0231b05a-7a99-4b65-9715-f386cb8acfda",
+   "documentnummer": "",
+   "titel": "VO Geotechnisch advies gemaal Zwetterpolder",
+   "vakgebied": "Funderingswerk",
+   "specialisme": "Geotechnisch ontwerp",
+   "fase": "VO",
+   "activiteitId": null,
+   "aantal": 0,
+   "inzet": 0,
+   "opsteller": {
+    "functieId": "",
+    "fte": 0
+   },
+   "controleur": {
+    "functieId": "",
+    "fte": 0
+   },
+   "factorRedo": 0
+  },
+  {
+   "id": "30058f06-f769-4832-9122-e082afe410e9",
+   "documentnummer": "",
+   "titel": "VO Constructieve uitgangspunten gemaal Zwetterpolder",
+   "vakgebied": "Betonwerk",
+   "specialisme": "Constructief ontwerp",
+   "fase": "VO",
+   "activiteitId": null,
+   "aantal": 0,
+   "inzet": 0,
+   "opsteller": {
+    "functieId": "",
+    "fte": 0
+   },
+   "controleur": {
+    "functieId": "",
+    "fte": 0
+   },
+   "factorRedo": 0
+  },
+  {
+   "id": "241eed3f-1819-42fa-9d11-3c545161f179",
+   "documentnummer": "",
+   "titel": "VO Situatie tekening gemaal Zwetterpolder",
+   "vakgebied": "Betonwerk",
+   "specialisme": "Constructief ontwerp",
+   "fase": "VO",
+   "activiteitId": null,
+   "aantal": 0,
+   "inzet": 0,
+   "opsteller": {
+    "functieId": "",
+    "fte": 0
+   },
+   "controleur": {
+    "functieId": "",
+    "fte": 0
+   },
+   "factorRedo": 0
+  },
+  {
+   "id": "7c340480-6b38-4947-a4d8-87414fe0d624",
+   "documentnummer": "",
+   "titel": "VO Bovenaanzicht en doorsnedes gemaal Zwetterpolder",
+   "vakgebied": "Betonwerk",
+   "specialisme": "Constructief ontwerp",
+   "fase": "VO",
+   "activiteitId": null,
+   "aantal": 0,
+   "inzet": 0,
+   "opsteller": {
+    "functieId": "",
+    "fte": 0
+   },
+   "controleur": {
+    "functieId": "",
+    "fte": 0
+   },
+   "factorRedo": 0
+  },
+  {
+   "id": "b5427edf-202b-446d-bc77-fbadbcffd5b4",
+   "documentnummer": "",
+   "titel": "VO Palenplan en bouwkuip gemaal Zwetterpolder",
+   "vakgebied": "Funderingswerk",
+   "specialisme": "Constructief ontwerp",
+   "fase": "VO",
+   "activiteitId": null,
+   "aantal": 0,
+   "inzet": 0,
+   "opsteller": {
+    "functieId": "",
+    "fte": 0
+   },
+   "controleur": {
+    "functieId": "",
+    "fte": 0
+   },
+   "factorRedo": 0
+  },
+  {
+   "id": "ca0df7c1-b247-41a7-ba2e-921292c70095",
+   "documentnummer": "",
+   "titel": "DO Ontwerpnota gemaal Zwetterpolder",
+   "vakgebied": "",
+   "specialisme": "",
+   "fase": "",
+   "activiteitId": null,
+   "aantal": 0,
+   "inzet": 0,
+   "opsteller": {
+    "functieId": "",
+    "fte": 0
+   },
+   "controleur": {
+    "functieId": "",
+    "fte": 0
+   },
+   "factorRedo": 0
+  },
+  {
+   "id": "b4ccb278-27e5-4897-b05d-d413cdf3f8b7",
+   "documentnummer": "",
+   "titel": "DO Berekeningsnota constructief gemaal Zwetterpolder",
+   "vakgebied": "",
+   "specialisme": "",
+   "fase": "",
+   "activiteitId": null,
+   "aantal": 0,
+   "inzet": 0,
+   "opsteller": {
+    "functieId": "",
+    "fte": 0
+   },
+   "controleur": {
+    "functieId": "",
+    "fte": 0
+   },
+   "factorRedo": 0
   }
  ],
  "voortgang": {
