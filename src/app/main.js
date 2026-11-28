@@ -12,6 +12,7 @@ import { mountBegroting } from './views/begroting.js';
 import { mountUren } from './views/uren.js';
 import { mountVoortgang } from './views/voortgang.js';
 import { mountFacturatie, mountWijzigingen } from './views/registers.js';
+import { mountOverzicht } from './views/overzicht.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: lokaleDatum() }));
 window.__begrotingsapp = { store };
@@ -54,4 +55,5 @@ mountUren(document.getElementById('view-uren'), store);
 mountVoortgang(document.getElementById('view-voortgang'), store);
 mountFacturatie(document.getElementById('view-facturatie'), store);
 mountWijzigingen(document.getElementById('view-wijzigingen'), store);
+const overzicht = mountOverzicht(document.getElementById('view-overzicht'), store);
 offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });

@@ -324,3 +324,19 @@ table.tb tr.n1 td:nth-child(-n+2),table.tb tr.groep td:nth-child(-n+2){backgroun
 table.tb tr.conflict td{background:var(--bad-soft)}
 table.tb tr.vul-rij td{border:0;padding:0}
 #banner{padding:6px 16px;background:var(--warn-soft);color:var(--warn);font-weight:600;font-size:12.5px;border-bottom:1px solid var(--line)}
+/* Overzicht */
+table.overzicht tr.klik{cursor:pointer}
+table.overzicht tr.klik:hover td{background:var(--accent-soft)}
+table.overzicht td .fase{margin-left:8px;font-size:10.5px;color:var(--ink-3);font-family:var(--f-mono)}
+table.overzicht tr.detail td{background:color-mix(in srgb,var(--accent) 5%,var(--surface));white-space:normal;max-width:none;height:auto;padding:8px 10px}
+table.overzicht tr.detail p{margin:6px 0 0;max-width:110ch}
+table.tb td.neg{color:var(--bad)}
+.pil{display:inline-block;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600}
+.pil.af{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.pil.ip{background:var(--accent-soft);color:var(--accent)}
+.pil.ng{background:var(--surface-2);color:var(--ink-3)}
+.k-rood,table.tb tr td.k-rood{color:var(--bad);font-weight:700}.k-oranje,table.tb tr td.k-oranje{color:var(--warn);font-weight:700}.k-groen,table.tb tr td.k-groen{color:var(--good);font-weight:700}
+.flag{color:var(--warn);font-size:12px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 24px}
+.dgrid div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--line)}
+.dgrid div span:first-child{color:var(--ink-2)}
