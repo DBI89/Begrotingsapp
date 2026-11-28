@@ -24,7 +24,7 @@ export function createProject(meta = {}) {
     format: 'begroting', schemaVersion: 1, meta: m,
     fasen: FASEN.map((f) => ({ code: f.code, naam: f.naam, start: null, eind: null })),
     functies: Array.from({ length: AANTAL_FUNCTIES }, (_, i) => ({ id: functieId(i + 1), naam: '', tarief: 0 })),
-    elementen: [project], begrotingsregels: [], voortgang: {}, uren: null, urenAanvullingen: {},
+    elementen: [project], begrotingsregels: [], staf: [], voortgang: {}, uren: null, urenAanvullingen: {},
     facturen: [], wijzigingen: [], periodestanden: [], scopeBron: null, planningBron: null, lock: null,
   };
 }

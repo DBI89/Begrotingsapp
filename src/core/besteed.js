@@ -1,19 +1,29 @@
-// Bestede uren en kosten naast het ontwerpbudget: regulier in uren en euro's, issues en wijzigingen als aandeel (%).
-import { activiteiten, elementById } from './model.js';
+// Budgetbesteding: naast het ontwerpbudget de bestede uren en kosten regulier, en het aandeel issues en wijzigingen (%).
+// Fase, werkpakket en activiteit volgen de activiteit van de urenregel; vakgebied en specialisme volgen de medewerker
+// in de staflijst (zoals werkboek Voortgang - Registratie kolom V/W). Onbekende medewerkers: "Overig (niet in staflijst)".
+import { activiteiten, elementById, korteCode } from './model.js';
 import { gekoppeldeUren } from './uren.js';
-import { ontwerpbudget, regelBudget } from './begroting.js';
+import { ontwerpbudget, begrotingPerElement } from './begroting.js';
+import { stafVoorNaam } from './staf.js';
 import { SOORTEN_MET_ONBEKEND } from './lijsten.js';
 
+export const OVERIG = 'Overig (niet in staflijst)';
 const leeg = () => Object.fromEntries(SOORTEN_MET_ONBEKEND.map((s) => [s, 0]));
+const leegB = () => ({ uren: leeg(), kosten: leeg() });
+
+function meetellend(p, nr) {
+  return gekoppeldeUren(p).filter((r) => r.teltMee && r.activiteitId && r.periode !== null && r.periode <= nr);
+}
+
+function tel(b, r) {
+  b.uren[r.soort] += r.uren;
+  b.kosten[r.soort] += r.verkoopBV;
+}
 
 /** Per activiteit de meetellende uren en kosten per soort uren t/m periode nr. */
 export function besteedPerActiviteit(p, nr) {
-  const uit = Object.fromEntries(activiteiten(p).map((a) => [a.id, { uren: leeg(), kosten: leeg() }]));
-  for (const r of gekoppeldeUren(p)) {
-    if (!r.teltMee || !r.activiteitId || r.periode === null || r.periode > nr || !uit[r.activiteitId]) continue;
-    uit[r.activiteitId].uren[r.soort] += r.uren;
-    uit[r.activiteitId].kosten[r.soort] += r.verkoopBV;
-  }
+  const uit = Object.fromEntries(activiteiten(p).map((a) => [a.id, leegB()]));
+  for (const r of meetellend(p, nr)) if (uit[r.activiteitId]) tel(uit[r.activiteitId], r);
   return uit;
 }
 
@@ -26,47 +36,44 @@ function rij(basis, b) {
   };
 }
 
-function optel(doel, bron, factor = 1) {
-  for (const k of ['uren', 'kosten']) for (const s of SOORTEN_MET_ONBEKEND) doel[k][s] += bron[k][s] * factor;
+function optel(doel, bron) {
+  for (const k of ['uren', 'kosten']) for (const s of SOORTEN_MET_ONBEKEND) doel[k][s] += bron[k][s];
 }
 
-/**
- * Ontwerpbudget met besteding. Fase en werkdomein volgen de activiteit. Vakgebied en specialisme staan op de begrotingsregels:
- * de besteding van een activiteit wordt daarover verdeeld naar het budgetaandeel van haar regels.
- */
 export function ontwerpbudgetBesteed(p, nr) {
   const ob = ontwerpbudget(p);
+  const perEl = begrotingPerElement(p);
   const per = besteedPerActiviteit(p, nr);
   const acts = activiteiten(p);
-  const leegB = () => ({ uren: leeg(), kosten: leeg() });
 
   const perFase = new Map(ob.fase.map((r) => [r.code, leegB()]));
   for (const a of acts) if (perFase.has(a.fase)) optel(perFase.get(a.fase), per[a.id]);
 
-  const perWd = new Map(ob.werkdomein.map((r) => [r.code, leegB()]));
-  for (const a of acts) {
-    let e = a;
-    while (e && e.niveau > 2) e = elementById(p, e.ouderId);
-    if (e && perWd.has(e.code)) optel(perWd.get(e.code), per[a.id]);
-  }
+  const wps = p.elementen.filter((e) => e.niveau === 3);
+  const perWp = new Map(wps.map((e) => [e.id, leegB()]));
+  for (const a of acts) { const wp = elementById(p, a.ouderId); if (wp && perWp.has(wp.id)) optel(perWp.get(wp.id), per[a.id]); }
+  const elRij = (e) => ({ code: e.code, kort: korteCode(p, e.code), naam: e.naam, budget: perEl.get(e.id).budget, nettoUren: perEl.get(e.id).nettoUren, aandeel: null });
 
-  const verdeel = (veld, lijst) => {
+  // Vakgebied en specialisme via de medewerker.
+  const viaStaf = (veld, lijst) => {
     const m = new Map(lijst.map((r) => [r.naam, leegB()]));
-    for (const a of acts) {
-      const regels = p.begrotingsregels.filter((r) => r.activiteitId === a.id);
-      const totaal = regels.reduce((s, r) => s + regelBudget(p, r), 0);
-      if (!totaal) continue;
-      for (const r of regels) if (m.has(r[veld])) optel(m.get(r[veld]), per[a.id], regelBudget(p, r) / totaal);
+    const overig = leegB();
+    let heeftOverig = false;
+    for (const r of meetellend(p, nr)) {
+      const lid = stafVoorNaam(p, r.naam);
+      const doel = lid && m.get(lid[veld]);
+      if (doel) tel(doel, r); else { tel(overig, r); heeftOverig = true; }
     }
-    return m;
+    const rijen = lijst.map((x) => rij(x, m.get(x.naam)));
+    if (heeftOverig) rijen.push(rij({ code: '', naam: OVERIG, budget: 0, nettoUren: 0, aandeel: null }, overig));
+    return rijen;
   };
-  const perVak = verdeel('vakgebied', ob.vakgebied);
-  const perSpec = verdeel('specialisme', ob.specialisme);
 
   return {
     fase: ob.fase.map((r) => rij(r, perFase.get(r.code))),
-    werkdomein: ob.werkdomein.map((r) => rij(r, perWd.get(r.code))),
-    vakgebied: ob.vakgebied.map((r) => rij(r, perVak.get(r.naam))),
-    specialisme: ob.specialisme.map((r) => rij(r, perSpec.get(r.naam))),
+    werkpakket: wps.map((e) => rij(elRij(e), perWp.get(e.id))),
+    vakgebied: viaStaf('vakgebied', ob.vakgebied),
+    specialisme: viaStaf('specialisme', ob.specialisme),
+    activiteit: acts.map((a) => rij(elRij(a), per[a.id])),
   };
 }

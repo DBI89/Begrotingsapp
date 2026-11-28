@@ -6,7 +6,7 @@ import { FASE_HISTORIE, AANTAL_FUNCTIES } from '../core/lijsten.js';
 
 export class WerkboekError extends Error {}
 
-const BLADEN = ['0.Projectinformatie', '1.Begroting - Activiteit', 'Voortgang - Invoer', 'Voortgang - Registratie', 'Facturatie', 'Wijzigingen'];
+const BLADEN = ['Begroting - Staf', '0.Projectinformatie', '1.Begroting - Activiteit', 'Voortgang - Invoer', 'Voortgang - Registratie', 'Facturatie', 'Wijzigingen'];
 
 function lezer(XLSX, ws) {
   const val = (r, c) => {
@@ -119,6 +119,20 @@ export function importWerkboek(XLSX, data, { projectnummer }) {
     });
   }
   p.uren = { bestandsnaam: 'VBG-Kostenvoortgang v2.2 (Voortgang - Registratie)', geimporteerdOp: null, regels };
+
+  // Begroting - Staf: rij 14–53; week 1 = kolom K (index 10)
+  const sf = lezer(XLSX, wb.Sheets['Begroting - Staf']);
+  const functieOpNaam = new Map(p.functies.filter((f) => f.naam).map((f) => [f.naam.trim().toLowerCase(), f.id]));
+  for (let r = 14; r <= 53; r++) {
+    const naam = sf.tekst(r, 1);
+    if (!naam) continue;
+    const functie = sf.tekst(r, 3);
+    const inzet = {};
+    for (let c = 10; c < 10 + 78; c++) { const v = sf.val(r, c); if (typeof v === 'number' && v) inzet[c - 9] = v; }
+    if (functie && !functieOpNaam.has(functie.toLowerCase())) rapport.waarschuwingen.push(`Staf rij ${r}: functie "${functie}" niet gevonden.`);
+    p.staf.push({ id: newId(), naam, rol: sf.tekst(r, 2), functieId: functieOpNaam.get(functie.toLowerCase()) || '', bedrijf: sf.tekst(r, 4),
+      vakgebied: sf.tekst(r, 5), specialisme: sf.tekst(r, 6), inzet });
+  }
 
   // Facturatie
   const fz = lezer(XLSX, wb.Sheets.Facturatie);
