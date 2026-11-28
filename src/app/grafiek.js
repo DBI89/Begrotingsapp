@@ -79,7 +79,7 @@ export function lijnGrafiek(o) {
       lijn.setAttribute('x1', x(i)); lijn.setAttribute('x2', x(i)); lijn.setAttribute('visibility', 'visible');
       tip.hidden = false;
       tip.replaceChildren(h('b', {}, `Periode ${o.perioden[i]}`), ...o.reeksen.map((rk) => h('div', {},
-        h('i', { style: { background: rk.kleur } }), `${rk.label}: `, h('span', {}, rk.waarden[i] == null ? '–' : o.fmtY(rk.waarden[i])))));
+        h('i', { style: { background: rk.kleur } }), `${rk.label}: `, h('span', {}, (rk.echt || rk.waarden)[i] == null ? '–' : o.fmtY((rk.echt || rk.waarden)[i])))));
       const px = (x(i) / W) * r.width;
       tip.style.left = `${px > r.width * 0.6 ? px - tip.offsetWidth - 12 : px + 12}px`;
     });

@@ -34,6 +34,12 @@ test('hover toont de waarden van de periode', async () => {
   assert.match(await page.textContent('#view-dashboard .tip'), /Periode \d+/);
 });
 
+test('CPI/SPI-tooltip toont de echte waarde, ook boven de afgekapte as', async () => {
+  const box = await page.locator('#cpispi').boundingBox();
+  await page.mouse.move(box.x + box.width * 0.1, box.y + box.height / 2);
+  assert.match(await page.locator('#view-dashboard .grafiek:has(#cpispi) .tip').textContent(), /SPI: 4,89/);
+});
+
 test('top 5 en kosten naar soort uren', async () => {
   const t = await page.textContent('#dash-top');
   assert.match(t, /1\.4\.2.*−€ 20\.901/s);

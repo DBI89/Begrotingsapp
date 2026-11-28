@@ -48,7 +48,7 @@ export function renderDashboard(p, elementId, { interactief = true, onKies } = {
     { key: 'spi', label: 'SPI', kleur: KLEUR.spi, waarden: hist.filter((r) => r.nr <= nr).map((r) => r.spi), stippelVanaf: stippel },
   ];
   const kpiMax = Math.min(1.6, Math.max(1.2, ...kReeksen.flatMap((r) => r.waarden).filter((v) => v != null)));
-  const cpiSpi = lijnGrafiek({ id: 'cpispi', perioden: kpiPer, reeksen: kReeksen.map((r) => ({ ...r, waarden: r.waarden.map((v) => (v == null ? null : Math.min(v, kpiMax))) })),
+  const cpiSpi = lijnGrafiek({ id: 'cpispi', perioden: kpiPer, reeksen: kReeksen.map((r) => ({ ...r, echt: r.waarden, waarden: r.waarden.map((v) => (v == null ? null : Math.min(v, kpiMax))) })),
     fmtY: fmtKpi, fmtAs: (v) => fmtKpi(v), referenties: [{ y: 0.95, label: 'norm 0,90–0,95' }, { y: 0.9, label: '' }], yMax: kpiMax, hoogte: 180, hover: interactief });
 
   const tcpiNiet = g.tcpi != null && g.tcpi > 1.1;
