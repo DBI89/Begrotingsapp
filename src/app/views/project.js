@@ -40,15 +40,18 @@ export function mountProject(view, store) {
 
   // Velden worden één keer gemaakt en daarna alleen bijgewerkt, zodat Tab naar het volgende veld de focus houdt.
   const velden = new Map();
-  function veld(label, waarde, opslaan, { soort = 'tekst', keuzes, vast, titel } = {}) {
+  function veld(label, waarde, opslaan, { soort = 'tekst', keuzes, vast, titel, leegMag = false } = {}) {
     let v = velden.get(label);
     if (!v) {
       const el = keuzes ? h('select', {}, keuzes.map(([w, l]) => h('option', { value: w }, l)))
         : h('input', { placeholder: soort === 'datum' ? 'dd-mm-jjjj' : '' });
-      v = { el, label: h('label', {}, label, el), opslaan, soort };
+      v = { el, label: h('label', {}, label, el), opslaan, soort, leegMag };
       el.addEventListener('change', () => {
         let w = el.value.trim();
-        if (v.soort === 'datum') { w = parseDateInput(w); if (!w) { toast('Vul een geldige datum in (dd-mm-jjjj).'); render(); return; } }
+        if (v.soort === 'datum') {
+          if (!w && v.leegMag) w = null;
+          else { w = parseDateInput(w); if (!w) { toast('Vul een geldige datum in (dd-mm-jjjj).'); render(); return; } }
+        }
         if (v.soort === 'getal') {
           if (!/^\d+$/.test(w) || +w <= 0) { toast('Vul een positief geheel getal in.'); render(); return; }
           w = +w;
@@ -77,6 +80,7 @@ export function mountProject(view, store) {
       veld('Opdrachtgever', m.opdrachtgever, (q, v) => { q.meta.opdrachtgever = v; }),
       veld('Contractvorm', m.contractvorm, (q, v) => { q.meta.contractvorm = v; }, { keuzes: [['', '—'], ['regie', 'Regie'], ['vaste prijs', 'Vaste prijs']] }),
       veld('Startdatum project', m.startdatum, (q, v) => { q.meta.startdatum = v; }, { soort: 'datum', vast: dicht, titel: dicht ? vastTitel : null }),
+      veld('Einddatum project', m.einddatum, (q, v) => { q.meta.einddatum = v; }, { soort: 'datum', leegMag: true, titel: 'De grafieken op het dashboard lopen tot en met de periode van deze datum.' }),
       veld('Periodelengte (weken)', m.periodelengte, (q, v) => { q.meta.periodelengte = v; }, { soort: 'getal', vast: dicht, titel: dicht ? vastTitel : null }),
       veld('Aantal periodes', m.aantalPeriodes, (q, v) => {
         if (v < Math.max(q.meta.peilperiode, ...q.periodestanden.map((s) => s.nr))) throw new Error('Het aantal periodes kan niet kleiner zijn dan de peilperiode of een afgesloten periode.');

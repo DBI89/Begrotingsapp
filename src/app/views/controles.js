@@ -37,7 +37,12 @@ export function mountControles(view, store) {
   };
   // De telling in het tabblad mag even achterlopen: niet bij elke toetsaanslag rekenen.
   let timer = null;
-  store.subscribe(() => { render(); clearTimeout(timer); timer = setTimeout(telAantal, 300); });
+  const direct = new Set(['project', 'rollback', 'undo', 'redo', 'peil', 'readonly']);
+  store.subscribe((label) => {
+    render();
+    clearTimeout(timer);
+    if (direct.has(label)) telAantal(); else timer = setTimeout(telAantal, 300);
+  });
   render();
   telAantal();
 }

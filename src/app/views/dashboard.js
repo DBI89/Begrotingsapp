@@ -1,7 +1,7 @@
 // Tabblad Dashboard: kerncijfers, S-curve, CPI/SPI-verloop, meters, top 5, soort uren en onderdelen naast elkaar,
 // voor het project, een werkdomein of een werkpakket (ontwerp §8.7). Ook gebruikt door de PDF-rapportage.
 import { h, whenVisible } from '../ui.js';
-import { korteCode, elementById, periodes } from '../../core/model.js';
+import { korteCode, elementById, periodes, periodeVan } from '../../core/model.js';
 import { standVoor, historie } from '../../core/periodes.js';
 import { selectieStand, topOverschrijdingen, onderdelen, normKleur } from '../../core/dashboard.js';
 import { SOORTEN_MET_ONBEKEND } from '../../core/lijsten.js';
@@ -10,6 +10,15 @@ import { lijnGrafiek, legenda, meter, balken } from '../grafiek.js';
 
 const KLEUR = { pv: 'var(--r-pv)', ev: 'var(--r-ev)', ac: 'var(--r-ac)', fac: 'var(--r-fac)', cpi: 'var(--r-ev)', spi: 'var(--r-fac)' };
 const kEuro = (n) => (Math.abs(n) >= 1000 ? `${fmtGetal(n / 1000, 0)}k` : fmtGetal(n, 0));
+
+/** Toelichting onder het budget: begroot + goedgekeurde wijzigingen, en wat nog in de pijplijn zit. */
+function budgetSub(g) {
+  const goed = g.wijzigingenGoedgekeurd ?? 0;
+  const pijp = g.wijzigingen - goed;
+  const delen = [goed ? `${fmtEuro(g.bacOorspronkelijk ?? g.bac)} begroot + ${fmtEuro(goed)} goedgekeurd` : 'begroot, geen goedgekeurde wijzigingen'];
+  if (pijp > 0.5) delen.push(`${fmtEuro(pijp)} in pijplijn`);
+  return delen.join(' · ');
+}
 
 function tegel(k, label, waarde, sub, subKlasse = '') {
   return h('div', { class: 'tegel', 'data-kpi': k }, h('span', { class: 'l' }, label), h('span', { class: 'v' }, waarde), h('span', { class: `s ${subKlasse}` }, sub));
@@ -25,15 +34,17 @@ export function renderDashboard(p, elementId, { interactief = true, onKies, metO
     return h('div', { class: 'dash' }, h('h2', { id: 'dash-titel' }, `${korteCode(p, el.code)} ${el.naam}`),
       h('p', { class: 'muted' }, `Dit onderdeel bestond nog niet in de afgesloten periode ${nr}. Kies een latere peilperiode om het te bekijken.`));
   }
-  const hist = historie(p, el.id);
   const tabel = periodes(p);
-  const perioden = tabel.map((t) => t.nr);
+  // Grafiek tot en met de periode van de einddatum van het project (of de peilperiode als die later valt).
+  const eindNr = Math.max(nr, (p.meta.einddatum && periodeVan(p, p.meta.einddatum)) || tabel.length);
+  const hist = historie(p, el.id).filter((r) => r.nr <= eindNr);
+  const perioden = tabel.filter((t) => t.nr <= eindNr).map((t) => t.nr);
   const laatsteBevroren = Math.max(0, ...p.periodestanden.map((x) => x.nr).filter((x) => x <= nr));
   const stippel = bevroren ? null : Math.max(0, laatsteBevroren - 1);
   const tot = (k) => hist.map((r) => (r.nr <= nr ? r[k] : null));
 
   const tegels = h('div', { class: 'tegels' },
-    tegel('bac', 'Budget (BAC)', fmtEuro(g.bac), g.wijzigingen ? `+ ${fmtEuro(g.wijzigingen)} wijzigingen` : 'geen wijzigingen'),
+    tegel('bac', 'Werkbudget (BAC)', fmtEuro(g.bac), budgetSub(g)),
     tegel('ac', 'Actuele kosten (AC)', fmtEuro(g.ac), g.bac ? `${fmtProcent(g.ac / g.bac)} van budget` : ''),
     tegel('ev', 'Verdiende waarde (EV)', fmtEuro(g.ev), g.procent == null ? '' : `${fmtProcent(g.procent)} gereed`),
     tegel('pew', 'Prognose einde werk', fmtEuro(g.pew), `${fmtEuro(g.deltaEinde)} t.o.v. budget`, g.deltaEinde < -0.5 ? 'neg' : ''),
@@ -95,14 +106,16 @@ export function renderOnderdelen(p, elementId, { interactief = true, onKies, kop
   const { stand } = standVoor(p, p.meta.peilperiode);
   const rijen = onderdelen(p, stand, el.id);
   return h('div', {}, kopRij ? null : h('h3', {}, el.niveau === 1 ? 'Werkpakketten naast elkaar' : 'Werkpakketten in dit werkdomein'),
-      h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb', id: 'dash-onderdelen' },
-        h('thead', {}, kopRij ? kopRij(7) : null, h('tr', {}, ['Code', 'Werkpakket', 'Budget', 'Prognose einde', 'Delta', 'CPI', 'SPI'].map((t, i) => h('th', { class: i >= 2 ? 'num' : '' }, t)))),
+      h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb geen-sticky', id: 'dash-onderdelen' },
+        h('thead', {}, kopRij ? kopRij(11) : null, h('tr', {}, ['Code', 'Werkpakket', 'Budget', 'Prognose einde', 'Delta', 'CPI', 'SPI', 'Regulier', 'Issue', 'Wijz. intern', 'Wijz. extern']
+          .map((t, i) => h('th', { class: `${i >= 2 ? 'num' : ''}${i === 7 ? ' scheid' : ''}`, title: i >= 7 ? 'Bestede kosten naar soort uren' : null }, t)))),
         h('tbody', {}, rijen.map((r) => h('tr', { class: interactief ? 'klik' : '', 'data-id': r.id, onclick: interactief && onKies ? () => onKies(r.id) : null },
           h('td', { class: 'code' }, korteCode(p, r.code)), h('td', {}, r.naam),
           h('td', { class: 'num' }, fmtEuro(r.g.bac)), h('td', { class: 'num' }, fmtEuro(r.g.pew)),
           h('td', { class: `num${r.g.deltaEinde < -0.5 ? ' neg' : ''}` }, fmtEuro(r.g.deltaEinde)),
           h('td', { class: `num k-${normKleur(r.g.cpi, 'cpi') || 'leeg'}` }, fmtKpi(r.g.cpi)),
-          h('td', { class: `num k-${normKleur(r.g.spi, 'spi') || 'leeg'}` }, fmtKpi(r.g.spi))))))));
+          h('td', { class: `num k-${normKleur(r.g.spi, 'spi') || 'leeg'}` }, fmtKpi(r.g.spi)),
+          ['Regulier', 'Issue', 'Wijziging intern', 'Wijziging extern'].map((x, i) => h('td', { class: `num${i === 0 ? ' scheid' : ''}` }, fmtEuro(r.g.soort[x])))))))));
 
 }
 

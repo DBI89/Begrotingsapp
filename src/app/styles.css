@@ -446,3 +446,11 @@ table.overzicht .klap:hover{color:var(--accent)}
   #print-area thead tr.kop-rij th{position:static !important;font-size:11px}
   #print-area thead tr.kop-rij .print-kop{margin-bottom:4px}
 }
+/* Detailregel overzicht: logische groepen naast elkaar, regels onder elkaar */
+.dgroepen{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 22px}
+.dgroep h4{margin:0 0 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--head)}
+.dgroep div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted var(--line);padding:1px 0}
+.dgroep div span:first-child{color:var(--ink-2)}
+table.tb th.scheid,table.tb td.scheid{border-left:2px solid var(--line)}
+.ob-grid.breed{grid-template-columns:repeat(auto-fit,minmax(700px,1fr))}
+table.tb.geen-sticky th,table.tb.geen-sticky td{position:static;box-shadow:none}
