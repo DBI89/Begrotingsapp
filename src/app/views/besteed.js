@@ -1,6 +1,7 @@
 // Tabblad Budgetbesteding: het ontwerpbudget met daarnaast de bestede uren en kosten (regulier),
 // en het aandeel van issues en wijzigingen in de bestede kosten, t/m de peilperiode.
 import { h, whenVisible } from '../ui.js';
+import { vasteKolommen } from '../kolommen.js';
 import { ontwerpbudgetBesteed, OVERIG } from '../../core/besteed.js';
 import { korteCode } from '../../core/model.js';
 import { fmtEuro, fmtGetal, fmtProcent } from '../invoer.js';
@@ -10,7 +11,7 @@ function blok(id, titel, rijen, codeKort, uitleg) {
   const totaal = som('kostenTotaal');
   const cel = (k, w) => h('td', { class: `num ${k}` }, w);
   return h('div', { class: 'kaart' }, h('h3', {}, titel), uitleg ? h('p', { class: 'muted klein' }, uitleg) : null,
-    h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb ob', id },
+    h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb ob vast', id }, vasteKolommen(8),
       h('thead', {}, h('tr', {}, ['Code', 'Omschrijving', 'Budget', 'Netto uren', 'Uren regulier', 'Kosten regulier', 'Issue', 'Wijzigingen']
         .map((t, i) => h('th', { class: `${i >= 2 ? 'num' : ''}${i === 4 ? ' scheid' : ''}`, title: i >= 6 ? 'Aandeel in de bestede kosten' : null }, t)))),
       h('tbody', {}, rijen.map((r) => h('tr', { class: r.budget || r.kostenTotaal ? '' : 'nul' },

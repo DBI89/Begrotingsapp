@@ -14,7 +14,7 @@ test('ontwerpbudget: vier tabellen met volledige lijsten en totalen', async () =
   assert.equal(await page.locator('#ob-vakgebied tbody tr:not(.totaal)').count(), 16);
   assert.equal(await page.locator('#ob-fase tbody tr:not(.totaal)').count(), 7);
   assert.equal((await page.textContent('#ob-fase tr.totaal td.budget')).trim(), '€ 390.787');
-  assert.equal(await page.locator('#ob-werkdomein tbody tr:not(.totaal)').count(), 3);
+  assert.equal(await page.locator('#ob-werkpakket tbody tr:not(.totaal)').count(), 10);
 });
 
 test('tabblad Controles toont het aantal controles met actie', async () => {

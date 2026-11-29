@@ -1,6 +1,7 @@
 // Subtab Vergelijking: per fase, werkpakket, vakgebied en specialisme de activiteitbegroting (leidend) naast de
 // product- en stafbegroting, om het activiteitbudget te challengen en zo nodig bij te stellen.
 import { h, whenVisible } from '../ui.js';
+import { vasteKolommen } from '../kolommen.js';
 import { vergelijkBegrotingen } from '../../core/producten.js';
 import { korteCode } from '../../core/model.js';
 import { fmtEuro } from '../invoer.js';
@@ -15,7 +16,7 @@ function blok(id, titel, rijen, codeKort, totaal, uitleg) {
   const somOf = (k) => (rijen.every((r) => r[k] == null) ? null : rijen.reduce((s, r) => s + (r[k] || 0), 0));
   const t = { activiteit: somOf('activiteit'), product: somOf('product'), staf: somOf('staf') };
   return h('div', { class: 'kaart' }, h('h3', {}, titel), uitleg ? h('p', { class: 'muted klein' }, uitleg) : null,
-    h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb ob geen-sticky', id },
+    h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb ob geen-sticky vast', id }, vasteKolommen(7),
       h('thead', {}, h('tr', {}, KOP.map((k, i) => h('th', { class: `${i >= 2 ? 'num' : ''}${i === 3 || i === 5 ? ' scheid' : ''}` }, k)))),
       h('tbody', {}, rijen.map((r) => h('tr', { class: r.activiteit || r.product || r.staf ? '' : 'nul' },
         h('td', { class: 'code' }, codeKort(r.code)), h('td', {}, r.naam), cel('activiteit', r.activiteit),
