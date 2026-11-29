@@ -30,7 +30,7 @@ export async function importeerVbg(page) {
 }
 
 /** Subtabbladen en hun hoofdtab: een test opent ze via de hoofdtab. */
-const SUBTAB = { uren: 'registraties', voortgang: 'registraties', budgetbesteding: 'inzichten', capaciteit: 'inzichten' };
+const SUBTAB = { uren: 'registraties', voortgang: 'registraties', budgetbesteding: 'inzichten', capaciteit: 'inzichten', termijnen: 'inzichten' };
 export async function tab(page, naam) {
   const ouder = SUBTAB[naam];
   if (!ouder) return page.click(`.tab[data-tab=${naam}]`);

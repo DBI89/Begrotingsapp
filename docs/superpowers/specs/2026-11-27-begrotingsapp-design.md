@@ -358,3 +358,10 @@ Niet expliciet besproken, door de ontwerper ingevuld:
 - Versie 1 komt uit het werkblad *Begrotingsversies* van het werkboek (datum uit de kolomkop).
 - **Versie vastleggen…** legt het actuele budget per activiteit vast met omschrijving, datum en gebruiker; het nummer is het hoogste plus één. Een vastgelegde versie wijzigt niet meer.
 - De vergelijking toont per activiteit alle versies, het actuele budget, het verschil met versie 1, goedgekeurde wijzigingen en wijzigingen in de pijplijn (los, niet opgeteld) en een opmerking (nieuw sinds versie 1 / niet meer in de begroting / naam gewijzigd).
+
+### Niveau 2 – termijnoverzichten (aanvulling 2026-11-29)
+- Subtab **Termijnen** onder Inzichten, na Capaciteit. Vervangt de werkboekbladen Termijnschema (PV), Termijnstaat (AC), Termijnstand (EV), Termijnfacturen en Termijnen per periode.
+- Keuzes: weergave (PV, AC, EV, gefactureerd), niveau (activiteit, werkpakket, werkdomein) en per periode of cumulatief. Per rij: budget, eerste en laatste periode met een bedrag en het totaal; onderaan een totaalregel, erboven een grafiek van het totaal.
+- Afgesloten periodes gebruiken de bevroren stand (zoals Historie). Open periodes t/m de peilperiode worden herberekend. Na de peilperiode toont alleen de geplande waarde bedragen.
+- Kolommen lopen tot de periode van de einddatum van het project, net als bij Capaciteit.
+- Acceptatie: de cumulatieve waarden per activiteit zijn gelijk aan de vier Termijn-bladen van het VBG-werkboek (PV P1–P26; AC, EV en gefactureerd t/m peilperiode 12).

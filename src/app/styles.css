@@ -472,3 +472,8 @@ table.cap tr.cap-w td{border-bottom:1px solid var(--line)}
 table.cap tr.cap-g td{border-bottom:0}
 table.cap tr.totaal td{font-weight:700;background:var(--surface-2)}
 table.cap th[data-week],table.cap td[data-k^=w]{min-width:38px;width:38px}
+/* Termijnen */
+table.termijn th[data-p],table.termijn td[data-k^=p]{min-width:72px}
+table.termijn th.tm-peil,table.termijn td.tm-peil{box-shadow:inset 1px 0 0 var(--accent),inset -1px 0 0 var(--accent)}
+table.termijn td.toekomst{color:var(--ink-3)}
+table.termijn tr.totaal td{font-weight:700;background:var(--surface-2)}

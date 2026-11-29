@@ -11,7 +11,7 @@ test('hoofdtabbladen met Registraties en Inzichten', async () => {
   const tabs = await page.$$eval('.tab', (t) => t.map((x) => x.dataset.tab));
   assert.deepEqual(tabs, ['project', 'scope', 'begroting', 'ontwerpbudget', 'registraties', 'facturatie', 'wijzigingen', 'overzicht', 'dashboard', 'inzichten', 'controles']);
   assert.deepEqual(await page.$$eval('#view-registraties .subtab', (t) => t.map((x) => x.dataset.sub)), ['uren', 'voortgang']);
-  assert.deepEqual(await page.$$eval('#view-inzichten .subtab', (t) => t.map((x) => x.dataset.sub)), ['budgetbesteding', 'capaciteit']);
+  assert.deepEqual(await page.$$eval('#view-inzichten .subtab', (t) => t.map((x) => x.dataset.sub)), ['budgetbesteding', 'capaciteit', 'termijnen']);
 });
 
 test('Registraties opent met Uren; Inzichten met Budgetbesteding', async () => {

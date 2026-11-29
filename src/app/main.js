@@ -24,6 +24,7 @@ import { mountVersies } from './views/versies.js';
 import { mountVergelijking } from './views/vergelijking.js';
 import { mountSubtabs } from './subtabs.js';
 import { mountCapaciteit } from './views/capaciteit.js';
+import { mountTermijnen } from './views/termijnen.js';
 import { mountControles } from './views/controles.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: lokaleDatum() }));
@@ -55,7 +56,7 @@ store.subscribe(renderBanner);
 renderBanner();
 // Subtabbladen eerst aanmaken: de schermen hieronder mounten in view-uren, view-voortgang, enz.
 mountSubtabs(document.getElementById('view-registraties'), [['uren', 'Uren (AFAS)'], ['voortgang', 'Voortgang invoeren']]);
-mountSubtabs(document.getElementById('view-inzichten'), [['budgetbesteding', 'Budgetbesteding'], ['capaciteit', 'Capaciteit']]);
+mountSubtabs(document.getElementById('view-inzichten'), [['budgetbesteding', 'Budgetbesteding'], ['capaciteit', 'Capaciteit'], ['termijnen', 'Termijnen']]);
 mountFileIO(store);
 mountRapport();
 mountBalk(store);
@@ -79,6 +80,7 @@ mountOntwerpbudget(document.getElementById('view-ontwerpbudget'), store);
 mountBesteed(document.getElementById('view-budgetbesteding'), store);
 mountStaf(sub.staf, store);
 mountCapaciteit(document.getElementById('view-capaciteit'), store);
+mountTermijnen(document.getElementById('view-termijnen'), store);
 mountControles(document.getElementById('view-controles'), store);
 registreer('overzicht', ({ activiteitId }) => activiteitId && overzicht.openActiviteit(activiteitId));
 offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });
