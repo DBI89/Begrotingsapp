@@ -52,6 +52,9 @@ function renderBanner() {
 }
 store.subscribe(renderBanner);
 renderBanner();
+// Subtabbladen eerst aanmaken: de schermen hieronder mounten in view-uren, view-voortgang, enz.
+mountSubtabs(document.getElementById('view-registraties'), [['uren', 'Uren (AFAS)'], ['voortgang', 'Voortgang invoeren']]);
+mountSubtabs(document.getElementById('view-inzichten'), [['budgetbesteding', 'Budgetbesteding'], ['capaciteit', 'Capaciteit']]);
 mountFileIO(store);
 mountRapport();
 mountBalk(store);

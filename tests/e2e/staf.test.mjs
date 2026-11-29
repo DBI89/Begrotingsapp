@@ -7,10 +7,10 @@ const errors = [];
 before(async () => { browser = await chromium.launch(); page = await openApp(browser, errors); await importeerVbg(page); });
 after(async () => browser?.close());
 
-test('tabvolgorde: Budgetbesteding na Dashboard; Staf is een subtab van Begroting', async () => {
-  const tabs = await page.$$eval('.tab', (t) => t.map((x) => x.dataset.tab));
-  assert.deepEqual(tabs, ['project', 'scope', 'begroting', 'ontwerpbudget', 'uren', 'voortgang', 'facturatie', 'wijzigingen', 'overzicht', 'dashboard', 'budgetbesteding', 'capaciteit', 'controles']);
-  assert.match(await page.textContent('.tab[data-tab=budgetbesteding]'), /^Budgetbesteding$/);
+test('Staf is een subtab van Begroting; Budgetbesteding een subtab van Inzichten', async () => {
+  assert.equal(await page.locator('.tab[data-tab=staf]').count(), 0);
+  assert.equal(await page.locator('#view-begroting .subtab[data-sub=staf]').count(), 1);
+  assert.match(await page.textContent('#view-inzichten .subtab[data-sub=budgetbesteding]'), /^Budgetbesteding$/);
 });
 
 test('staf: 13 medewerkers met functie, tarief, geplande uren en budget', async () => {

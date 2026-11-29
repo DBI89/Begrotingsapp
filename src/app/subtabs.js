@@ -1,5 +1,6 @@
 // Subtabbladen binnen een tabblad (bijv. Begroting: activiteit, product, staf, vergelijking).
 import { h } from './ui.js';
+import { registreerSubtab } from './navigatie.js';
 
 /** @returns {Object<string, HTMLElement>} per subtab de container waarin een scherm gemount wordt */
 export function mountSubtabs(view, lijst) {
@@ -12,7 +13,8 @@ export function mountSubtabs(view, lijst) {
   };
   for (const [naam, label] of lijst) {
     bar.append(h('button', { class: 'subtab', 'data-sub': naam, role: 'tab', onclick: () => toon(naam) }, label));
-    containers[naam] = h('section', { class: `view sub sub-${naam}` });
+    containers[naam] = h('section', { class: `view sub sub-${naam}`, id: `view-${naam}` });
+    registreerSubtab(naam, view.id.replace(/^view-/, ''), toon);
   }
   view.append(bar, ...Object.values(containers));
   toon(lijst[0][0]);

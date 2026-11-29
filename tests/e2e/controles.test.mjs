@@ -28,7 +28,8 @@ test('controle 4: doorklikken naar de urenregel, filter springt op Alle', async 
   await page.click('.controle[data-nr="4"] .kop-c');
   assert.equal(await page.locator('.controle[data-nr="4"] .item').count(), 2);
   await page.click('.controle[data-nr="4"] .item >> nth=0');
-  assert.equal(await page.getAttribute('.tab.on', 'data-tab'), 'uren');
+  assert.equal(await page.getAttribute('.tab.on', 'data-tab'), 'registraties');
+  assert.equal(await page.getAttribute('#view-registraties .subtab.on', 'data-sub'), 'uren');
   assert.equal(await page.inputValue('#uren-filter'), 'alle');
   const verwacht = await stand(page, `(() => { const k = new Set(p.elementen.filter((e) => e.niveau === 4).map((e) => (e.afasActiviteit || '').trim().toLowerCase()).filter(Boolean)); const r = p.uren.regels.find((x) => !k.has(String(x.werkpakket).trim().toLowerCase())); return r.datum.split('-').reverse().join('-'); })()`);
   const rij = page.locator('#uren td.sel').locator('xpath=..');

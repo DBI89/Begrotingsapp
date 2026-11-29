@@ -8,9 +8,9 @@ before(async () => { browser = await chromium.launch(); page = await openApp(bro
 after(async () => browser?.close());
 const rij = (naam, soort) => page.locator(`#capaciteit tbody tr[data-soort=${soort}][data-naam="${naam}"]`);
 
-test('tab Capaciteit staat na Budgetbesteding', async () => {
-  const tabs = await page.$$eval('.tab', (t) => t.map((x) => x.dataset.tab));
-  assert.equal(tabs[tabs.indexOf('budgetbesteding') + 1], 'capaciteit');
+test('Capaciteit is een subtab van Inzichten, na Budgetbesteding', async () => {
+  const subs = await page.$$eval('#view-inzichten .subtab', (t) => t.map((x) => x.dataset.sub));
+  assert.equal(subs[subs.indexOf('budgetbesteding') + 1], 'capaciteit');
 });
 
 test('grafiek totaal gepland en werkelijk per week', async () => {

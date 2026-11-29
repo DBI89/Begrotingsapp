@@ -1,10 +1,20 @@
-// Navigatie tussen tabbladen en doorklikken naar een regel (vanuit Controles).
+// Navigatie tussen tabbladen en subtabbladen, en doorklikken naar een regel (vanuit Controles).
 const doelen = new Map();
+const subtabs = new Map(); // subtab → { ouder, toon }
+
+/** Een subtabblad meldt zich aan bij zijn hoofdtab, zodat gaNaar/toonTab het kan openen. */
+export function registreerSubtab(naam, ouder, toon) {
+  subtabs.set(naam, { ouder, toon });
+}
 
 export function toonTab(naam) {
-  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === naam));
-  document.querySelectorAll('main > .view').forEach((v) => v.classList.toggle('on', v.id === `view-${naam}`)); // alleen hoofdtabbladen, subtabbladen houden hun stand
-  document.dispatchEvent(new Event('viewshown'));
+  const sub = subtabs.get(naam);
+  const hoofd = sub ? sub.ouder : naam;
+  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === hoofd));
+  // alleen hoofdtabbladen; subtabbladen houden hun eigen stand
+  document.querySelectorAll('main > .view').forEach((v) => v.classList.toggle('on', v.id === `view-${hoofd}`));
+  if (sub) sub.toon(naam);
+  else document.dispatchEvent(new Event('viewshown'));
 }
 
 /** Een scherm meldt hoe het een regel selecteert: fn({ activiteitId?, elementId?, sleutel?, factuurId?, wijzigingId? }). */
