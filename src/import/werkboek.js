@@ -6,7 +6,7 @@ import { FASE_HISTORIE, AANTAL_FUNCTIES } from '../core/lijsten.js';
 
 export class WerkboekError extends Error {}
 
-const BLADEN = ['Begroting - Producten', 'Begroting - Staf', '0.Projectinformatie', '1.Begroting - Activiteit', 'Voortgang - Invoer', 'Voortgang - Registratie', 'Facturatie', 'Wijzigingen'];
+const BLADEN = ['Begrotingsversies', 'Begroting - Producten', 'Begroting - Staf', '0.Projectinformatie', '1.Begroting - Activiteit', 'Voortgang - Invoer', 'Voortgang - Registratie', 'Facturatie', 'Wijzigingen'];
 
 function lezer(XLSX, ws) {
   const val = (r, c) => {
@@ -149,6 +149,20 @@ export function importWerkboek(XLSX, data, { projectnummer }) {
       controleur: { functieId: fid(pd.tekst(r, 14)), fte: pd.getal(r, 15) }, factorRedo: pd.getal(r, 20),
     });
   }
+
+  // Begrotingsversies: versie 1 (kolom D; datum uit de kop "Versie 1 (dd-mm-jjjj)")
+  const bv = lezer(XLSX, wb.Sheets.Begrotingsversies);
+  const v1 = { nr: 1, datum: parseNlDatum((/\(([^)]+)\)/.exec(bv.tekst(5, 3)) || [])[1]) || p.meta.versiedatum, door: 'overgenomen uit werkboek',
+    omschrijving: 'Versie 1 uit het werkboek', activiteiten: {}, totaal: 0 };
+  for (let r = 6; r <= 200; r++) {
+    const code = bv.tekst(r, 0);
+    if (!/^C\./.test(code)) continue;
+    const el = p.elementen.find((e) => e.code === omzetten(code));
+    if (!el) { rapport.waarschuwingen.push(`Begrotingsversies rij ${r}: onbekende code ${code}.`); continue; }
+    v1.activiteiten[el.id] = { code: el.code, naam: bv.tekst(r, 2) || el.naam, budget: bv.getal(r, 3) };
+    v1.totaal += bv.getal(r, 3);
+  }
+  if (Object.keys(v1.activiteiten).length) p.begrotingsversies.push(v1);
 
   // Facturatie
   const fz = lezer(XLSX, wb.Sheets.Facturatie);
