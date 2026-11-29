@@ -477,3 +477,19 @@ table.termijn th[data-p],table.termijn td[data-k^=p]{min-width:72px}
 table.termijn th.tm-peil,table.termijn td.tm-peil{box-shadow:inset 1px 0 0 var(--accent),inset -1px 0 0 var(--accent)}
 table.termijn td.toekomst{color:var(--ink-3)}
 table.termijn tr.totaal td{font-weight:700;background:var(--surface-2)}
+/* Bonverzoek */
+.bon-wrap{max-height:none;flex:none;overflow:visible}
+.bon-kop{display:flex;flex-wrap:wrap;gap:8px 28px}
+.bon-kop div{display:flex;flex-direction:column;gap:2px}
+.bon-kop span{font-size:11px;color:var(--ink-3)}
+table.bon tr.totaal td,table.bon-spec tr.totaal td{font-weight:700;background:var(--surface-2)}
+table.bon-spec td.wrap{white-space:normal;max-width:320px}
+table.bon-spec td.buiten{font-style:italic;color:var(--ink-2)}
+table.bon-onder{margin-top:14px;border-collapse:collapse;font-size:12px}
+table.bon-onder th{text-align:left;font-weight:600;padding:3px 16px 3px 0;color:var(--ink-2)}
+table.bon-onder td{padding:3px 0;min-width:260px;border-bottom:1px solid var(--line)}
+table.bon-onder td.handtekening{height:42px}
+@media print{
+  .print-page table.bon-spec td.wrap{max-width:none}
+  .print-page table.bon-onder{font-size:10px}
+}

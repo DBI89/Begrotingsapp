@@ -25,6 +25,7 @@ import { mountVergelijking } from './views/vergelijking.js';
 import { mountSubtabs } from './subtabs.js';
 import { mountCapaciteit } from './views/capaciteit.js';
 import { mountTermijnen } from './views/termijnen.js';
+import { mountBonverzoek } from './views/bonverzoek.js';
 import { mountControles } from './views/controles.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: lokaleDatum() }));
@@ -56,6 +57,7 @@ store.subscribe(renderBanner);
 renderBanner();
 // Subtabbladen eerst aanmaken: de schermen hieronder mounten in view-uren, view-voortgang, enz.
 mountSubtabs(document.getElementById('view-registraties'), [['uren', 'Uren (AFAS)'], ['voortgang', 'Voortgang invoeren']]);
+mountSubtabs(document.getElementById('view-facturatie'), [['facturen', 'Facturen'], ['bonverzoek', 'Bonverzoek']]);
 mountSubtabs(document.getElementById('view-inzichten'), [['budgetbesteding', 'Budgetbesteding'], ['capaciteit', 'Capaciteit'], ['termijnen', 'Termijnen']]);
 mountFileIO(store);
 mountRapport();
@@ -72,7 +74,8 @@ mountVersies(sub.versies, store);
 mountVergelijking(sub.vergelijking, store);
 mountUren(document.getElementById('view-uren'), store);
 mountVoortgang(document.getElementById('view-voortgang'), store);
-mountFacturatie(document.getElementById('view-facturatie'), store);
+mountFacturatie(document.getElementById('view-facturen'), store);
+mountBonverzoek(document.getElementById('view-bonverzoek'), store);
 mountWijzigingen(document.getElementById('view-wijzigingen'), store);
 const overzicht = mountOverzicht(document.getElementById('view-overzicht'), store);
 const dashboard = mountDashboard(document.getElementById('view-dashboard'), store);

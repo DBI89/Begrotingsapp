@@ -365,3 +365,16 @@ Niet expliciet besproken, door de ontwerper ingevuld:
 - Afgesloten periodes gebruiken de bevroren stand (zoals Historie). Open periodes t/m de peilperiode worden herberekend. Na de peilperiode toont alleen de geplande waarde bedragen.
 - Kolommen lopen tot de periode van de einddatum van het project, net als bij Capaciteit.
 - Acceptatie: de cumulatieve waarden per activiteit zijn gelijk aan de vier Termijn-bladen van het VBG-werkboek (PV P1–P26; AC, EV en gefactureerd t/m peilperiode 12).
+
+### Niveau 2 – bonverzoek als scherm en PDF (aanvulling 2026-11-29)
+- Facturatie heeft twee subtabs: **Facturen** (het register, voorheen de hele tab) en **Bonverzoek**. Doorklikken vanuit Controles naar een factuur opent Facturen.
+- Bonverzoek: keuze van de periode (standaard de peilperiode), de AFAS-activiteit (leeg = alle; in het werkboek "Werkpakket") en "Alleen activiteiten met uren" (standaard aan).
+- Op het scherm staan:
+  - een samenvatting (urenregels, uren, kosten);
+  - het overzicht per activiteit en soort uren, gegroepeerd per werkpakket, met een totaalregel;
+  - de specificatie van alle meetellende urenregels (Nr, Datum, Naam, AFAS-activiteit, Code, Soort uren, Toelichting, Omschrijving, Uren, Bedrag).
+- Bedragen staan op centen.
+- **PDF maken…** vraagt "Opgesteld door" en een datum en drukt daarna A4 liggend af:
+  - pagina 1: het overzicht met een blok voor ondertekening (omschrijving, aantal urenregels, opgesteld door, datum, akkoord opdrachtgever);
+  - daarna de specificatie, met de kop op elke pagina.
+  - Er komt geen CONCEPT-watermerk: het bonverzoek gaat over geschreven uren, niet over een afgesloten stand.

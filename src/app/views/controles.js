@@ -6,7 +6,7 @@ import { gaNaar } from '../navigatie.js';
 const TAB_VOOR = { 1: 'overzicht', 2: 'scope', 3: 'scope', 6: 'scope', 7: 'voortgang', 8: 'voortgang', 10: 'scope', 12: 'overzicht', 15: 'voortgang' };
 
 function doelVan(c, item) {
-  if (item.factuurId) return ['facturatie', item];
+  if (item.factuurId) return ['facturen', item];
   if (item.wijzigingId) return ['wijzigingen', item];
   if (item.sleutel) return ['uren', item];
   if (item.activiteitId) return [TAB_VOOR[c.nr] || 'overzicht', item];

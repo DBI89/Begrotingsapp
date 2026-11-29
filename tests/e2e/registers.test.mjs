@@ -31,9 +31,9 @@ test('status Afgewezen haalt de wijziging uit het gecorrigeerd budget', async ()
 });
 
 test('facturatie: nieuwe factuur met afboeking verlaagt de prognose einde werk', async () => {
-  await tab(page, 'facturatie');
+  await tab(page, 'facturen');
   const voor = await totaal('pew');
-  await page.click('#view-facturatie [data-register=nieuw]');
+  await page.click('#view-facturen [data-register=nieuw]');
   const n = await page.locator('#facturatie tbody tr').count();
   const laatste = page.locator('#facturatie tbody tr').nth(n - 1);
   await laatste.locator('td[data-k=activiteit]').click();

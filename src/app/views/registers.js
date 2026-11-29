@@ -1,4 +1,4 @@
-// Tabbladen Facturatie en Wijzigingen: registers op activiteitcode (ontwerp §8.8).
+// Subtab Facturen (onder Facturatie) en tabblad Wijzigingen: registers op activiteitcode (ontwerp §8.8).
 import { h, whenVisible, toast, confirmDialog } from '../ui.js';
 import { mountTabel } from '../tabel.js';
 import { activiteiten, korteCode, newId, periodeVan } from '../../core/model.js';
@@ -9,7 +9,7 @@ import { registreer } from '../navigatie.js';
 const actKeuzes = (p) => [{ waarde: '', label: '—' }, ...activiteiten(p).map((a) => ({ waarde: a.code, label: `${korteCode(p, a.code)} ${a.naam}` }))];
 const JA_NEE = [{ waarde: 'ja', label: 'Ja' }, { waarde: 'nee', label: 'Nee' }];
 
-function mountRegister(view, store, { id, lijst, nieuw, kolommen, uitleg, naam }) {
+function mountRegister(view, store, { id, tab = id, lijst, nieuw, kolommen, uitleg, naam }) {
   const wijzig = (label, fn) => { try { store.mutate(label, fn); return true; } catch (e) { toast(e.message, 5000); return false; } };
   let tabel;
   const toolbar = h('div', { class: 'toolbar' },
@@ -32,7 +32,7 @@ function mountRegister(view, store, { id, lijst, nieuw, kolommen, uitleg, naam }
   const render = whenVisible(view, () => tabel.teken());
   store.subscribe(render);
   render();
-  registreer(id, ({ factuurId, wijzigingId }) => {
+  registreer(tab, ({ factuurId, wijzigingId }) => {
     render();
     const i = lijst(store.get()).findIndex((x) => x.id === (factuurId || wijzigingId));
     if (i >= 0) { tabel.kies(i, 0); tabel.wrap.focus(); }
@@ -41,7 +41,7 @@ function mountRegister(view, store, { id, lijst, nieuw, kolommen, uitleg, naam }
 
 export function mountFacturatie(view, store) {
   mountRegister(view, store, {
-    id: 'facturatie', naam: 'factuur', lijst: (p) => p.facturen,
+    id: 'facturatie', tab: 'facturen', naam: 'factuur', lijst: (p) => p.facturen,
     uitleg: 'Periode volgt uit de factuurdatum. Afboeking = Ja: het verschil met AFAS telt als correctie in de prognose einde werk.',
     nieuw: () => ({ id: newId(), ontvangstbon: '', werkorder: '', factuurdatum: null, omschrijving: '', activiteitCode: '', gefactureerd: 0, afasBedrag: 0, afboekingAlsCorrectie: false, opmerking: '', teControleren: false }),
     kolommen: (p) => {

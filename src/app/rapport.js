@@ -64,9 +64,14 @@ export async function maakRapportage(store) {
   [{ label: 'Annuleren', value: null }, { label: 'PDF maken', value: 'ok', primary: true }]);
   if (res !== 'ok') return;
   const gekozen = vinkjes.map((l) => l.querySelector('input')).filter((i) => i.checked).map((i) => i.value);
+  drukAf(bouwRapport(p, gekozen));
+}
+
+/** Zet de pagina's in de afdrukweergave en opent het afdrukvenster (A4 liggend, "Opslaan als PDF"). */
+export function drukAf(paginas) {
   let area = document.getElementById('print-area');
   if (!area) { area = h('div', { id: 'print-area' }); document.body.append(area); }
-  area.replaceChildren(...bouwRapport(p, gekozen));
+  area.replaceChildren(...paginas);
   const uitleg = 'Afdrukken is hier niet mogelijk. Open de app zelf in Edge of Chrome en kies "Opslaan als PDF" in het afdrukvenster.';
   let ingesloten = false;
   try { ingesloten = window.self !== window.top; } catch { ingesloten = true; }
