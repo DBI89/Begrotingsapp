@@ -60,7 +60,8 @@ export function dialog(title, body, buttons = [{ label: 'Sluiten', value: null }
   );
   return new Promise((resolve) => {
     d._resolve = resolve;
-    d.onclose = () => { const r = d._resolve; d._resolve = null; r?.(null); };
+    // Eén <dialog> voor alles: een vertraagd close-event van de vorige dialoog mag de nieuwe (al geopende) niet afsluiten.
+    d.onclose = () => { if (d.open) return; const r = d._resolve; d._resolve = null; r?.(null); };
     d.showModal();
     d.querySelector('input,select,textarea')?.focus();
   });

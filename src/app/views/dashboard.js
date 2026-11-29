@@ -47,7 +47,10 @@ export function renderDashboard(p, elementId, { interactief = true, onKies, metO
     tegel('bac', 'Werkbudget (BAC)', fmtEuro(g.bac), budgetSub(g)),
     tegel('ac', 'Actuele kosten (AC)', fmtEuro(g.ac), g.bac ? `${fmtProcent(g.ac / g.bac)} van budget` : ''),
     tegel('ev', 'Verdiende waarde (EV)', fmtEuro(g.ev), g.procent == null ? '' : `${fmtProcent(g.procent)} gereed`),
-    tegel('pew', 'Prognose einde werk', fmtEuro(g.pew), `${fmtEuro(g.deltaEinde)} t.o.v. budget`, g.deltaEinde < -0.5 ? 'neg' : ''),
+    tegel('pew', 'Prognose einde werk', fmtEuro(g.pew), h('span', {},
+      h('span', { class: g.deltaEinde < -0.5 ? 'neg' : '', 'data-k': 'resultaat' }, `${fmtEuro(g.deltaEinde)} t.o.v. budget`), h('br'),
+      h('span', { class: g.deltaGecorrigeerd < -0.5 ? 'neg' : '', 'data-k': 'resultaat-pijplijn', title: 'Budget inclusief alle niet-afgewezen wijzigingen (ook de pijplijn) min de prognose einde werk' },
+        `${fmtEuro(g.deltaGecorrigeerd)} incl. pijplijn`))),
     tegel('fac', 'Gefactureerd', fmtEuro(g.gefactureerd), `${fmtEuro(g.deltaFacturatie)} t.o.v. kosten`, g.deltaFacturatie < -0.5 ? 'neg' : ''));
 
   const sReeksen = [
@@ -92,7 +95,8 @@ export function renderDashboard(p, elementId, { interactief = true, onKies, metO
     h('div', { class: 'dash-grid' },
       h('div', { class: 'kaart breed k-s' }, h('h3', {}, 'Verloop per periode'), legenda(sReeksen), sCurve,
         h('p', { class: 'muted klein' }, 'Afgesloten periodes: bevroren stand. Gestippeld: herberekend. Na de peilperiode alleen de geplande waarde.')),
-      h('div', { class: 'kaart k-p' }, h('h3', {}, 'Prestatie (gewogen)'), meters, tcpiUitleg),
+      h('div', { class: 'kaart k-p' }, h('h3', {}, 'Prestatie (gewogen)'), meters,
+        h('p', { class: 'muted klein meter-uitleg' }, 'Band om de meter: de norm (CPI/SPI rood < 0,90, oranje tot 0,95, groen daarboven; TCPI groen tot 1,10). Streep = 1,0.'), tcpiUitleg),
       h('div', { class: 'kaart breed k-k' }, h('h3', {}, 'CPI en SPI per periode'), legenda(kReeksen), cpiSpi,
         h('p', { class: 'muted klein' }, 'Norm: onder 0,90 rood, 0,90–0,95 oranje, vanaf 0,95 groen.')),
       h('div', { class: 'kaart k-t' }, h('h3', {}, 'Top 5 overschrijdingen'), topEl, h('h3', {}, 'Kosten naar soort uren'), soortEl)),

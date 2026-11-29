@@ -40,6 +40,17 @@ test('filter op AFAS-activiteit en alleen activiteiten met uren', async () => {
   assert.ok(met > 0 && met < 20, `${met} activiteiten met uren`);
 });
 
+test('toelichting en omschrijving zijn uit te zetten in de specificatie', async () => {
+  const koppen = () => page.$$eval('#bon-specificatie thead th', (t) => t.map((x) => x.textContent));
+  assert.ok((await koppen()).includes('Toelichting'));
+  await page.uncheck('#bon-toelichting');
+  assert.ok(!(await koppen()).includes('Toelichting'));
+  assert.ok((await koppen()).includes('Omschrijving'));
+  await page.uncheck('#bon-omschrijving');
+  assert.ok(!(await koppen()).includes('Omschrijving'));
+  assert.equal(await page.locator('#bon-specificatie td[data-k=omschrijving]').count(), 0);
+});
+
 test('PDF: overzicht met ondertekening en specificatie in de afdrukweergave', async () => {
   await page.evaluate(() => { window.print = () => { window.__geprint = document.getElementById('print-area').innerHTML; }; });
   await page.click('#bon-pdf');
@@ -47,6 +58,7 @@ test('PDF: overzicht met ondertekening en specificatie in de afdrukweergave', as
   await page.click('dialog .d-foot button.primary');
   const html = await page.evaluate(() => window.__geprint || '');
   assert.match(html, /Bonverzoek – specificatie van de uren/);
+  assert.doesNotMatch(html, /data-k="omschrijving"/, 'uitgezette kolom ook niet in de PDF');
   assert.match(html, /D\. Tester/);
   assert.match(html, /Akkoord opdrachtgever/);
   assert.equal((html.match(/class="print-page"/g) || []).length, 2);

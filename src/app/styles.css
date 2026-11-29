@@ -295,6 +295,11 @@ table.tb td.ro{color:var(--ink-2);background:color-mix(in srgb,var(--surface-2) 
 table.tb td.vul{color:var(--ink-3);font-style:italic}
 table.tb td.peilk{box-shadow:inset 0 0 0 9999px color-mix(in srgb,var(--accent) 7%,transparent)}
 table.tb td.sel{outline:2px solid var(--accent);outline-offset:-2px}
+table.tb td.inblok{background:var(--accent-soft)}
+table.tb td.inblok.sel{background:var(--surface)}
+table.tb td.vuldoel{outline:1px dashed var(--accent);outline-offset:-2px}
+table.tb td.hoek:not(:nth-child(1)):not(:nth-child(2)){position:relative}
+table.tb .vulgreep{position:absolute;right:0;bottom:0;width:7px;height:7px;background:var(--accent);border:1px solid var(--surface);cursor:crosshair;z-index:3}
 table.tb td.editing{outline:2px solid var(--accent);outline-offset:-2px;padding:0 3px}
 table.tb td input,table.tb td select{width:100%;height:calc(var(--row) - 4px);border:0;outline:0;background:var(--surface);padding:0 2px;font:inherit}
 table.tb tr.n1 td{font-weight:700;color:var(--head);background:var(--surface-2)}
@@ -345,7 +350,7 @@ table.tb td.neg{color:var(--bad)}
 .tegel .l{font-size:12px;color:var(--ink-2)}
 .tegel .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 .tegel .s{font-size:12px;color:var(--ink-3)}
-.tegel .s.neg{color:var(--bad)}
+.tegel .s.neg,.tegel .s .neg{color:var(--bad)}
 .dash-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}
 @media (max-width:900px){.dash-grid{grid-template-columns:minmax(0,1fr)}}
 .kaart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:6px}
@@ -368,10 +373,12 @@ table.tb td.neg{color:var(--bad)}
 .legenda span{display:inline-flex;align-items:center;gap:6px}
 .meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .meter-svg{width:100%;max-width:130px;height:auto}
-.meter-svg path{fill:none;stroke-width:10;stroke-linecap:round}
+.meter-svg path{fill:none;stroke-width:10;stroke-linecap:butt}
 .meter-svg .meter-bg{stroke:var(--surface-2)}
 .meter-svg .meter-w.k-rood{stroke:var(--bad)}.meter-svg .meter-w.k-oranje{stroke:var(--warn)}.meter-svg .meter-w.k-groen{stroke:var(--good)}
-.meter-svg .meter-1{stroke:var(--ink-3);stroke-width:2}
+.meter-svg .meter-1{stroke:var(--ink);stroke-width:2;stroke-linecap:butt}
+.meter-svg path.meter-zone{stroke-width:4;stroke-linecap:butt;opacity:.55}
+.meter-svg .z-rood{stroke:var(--bad)}.meter-svg .z-oranje{stroke:var(--warn)}.meter-svg .z-groen{stroke:var(--good)}
 .meter .w{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .meter .l{font-size:12px;color:var(--ink-2)}
 .callout{border-left:3px solid var(--warn);padding:6px 10px;background:var(--warn-soft);border-radius:0 6px 6px 0}
@@ -463,6 +470,8 @@ table.tb.geen-sticky th,table.tb.geen-sticky td{position:static;box-shadow:none}
 table.tb td.pos{color:var(--good)}
 /* Vergelijkbare tabellen onder elkaar: zelfde kolommen, zelfde breedte */
 .ob-grid,.ob-grid.breed{grid-template-columns:minmax(0,1fr)}
+/* Ontwerpbudget en Vergelijking: twee tabellen naast elkaar als het scherm breed genoeg is */
+@media (min-width:1200px){.ob-grid.twee{grid-template-columns:repeat(2,minmax(0,1fr))}}
 table.tb.vast{table-layout:fixed;width:100%}
 table.tb.vast th,table.tb.vast td{max-width:none}
 /* Capaciteit */
@@ -493,3 +502,24 @@ table.bon-onder td.handtekening{height:42px}
   .print-page table.bon-spec td.wrap{max-width:none}
   .print-page table.bon-onder{font-size:10px}
 }
+/* Analyse */
+:root{--an-gepland:#C9DDEE}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--an-gepland:#244A66}}
+:root[data-theme=dark]{--an-gepland:#244A66}
+.an-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:1100px){.an-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.an-svg text.an-label{font-size:12px;fill:var(--ink-2)}
+.an-svg text.an-waarde{font-size:11px;fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.an-svg text.an-waarde.klein{font-size:10px}
+.an-svg rect.an-gepland{fill:var(--an-gepland)}
+.an-svg rect.an-gereed{fill:var(--r-ev)}
+.an-svg line.an-uitloop{stroke:var(--bad);stroke-width:2;stroke-dasharray:3 3}
+.an-svg path.an-ruit{fill:var(--bad)}
+.an-svg line.an-peil{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:4 4}
+.an-svg line.an-nul{stroke:var(--ink-3);stroke-width:1}
+.an-svg rect.an-neg{fill:var(--bad)}
+.an-svg rect.an-pos{fill:var(--r-fac)}
+.an-svg rect.an-begroot{fill:var(--r-pv)}
+.an-svg rect.an-geschreven{fill:var(--r-ac)}
+.an-svg g.an-rij:hover text.an-label{fill:var(--ink)}
+table.tb.kop-wrap thead th{white-space:normal;line-height:1.2;vertical-align:bottom;padding-top:4px;padding-bottom:4px}

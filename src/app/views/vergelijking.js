@@ -16,7 +16,7 @@ function blok(id, titel, rijen, codeKort, totaal, uitleg) {
   const somOf = (k) => (rijen.every((r) => r[k] == null) ? null : rijen.reduce((s, r) => s + (r[k] || 0), 0));
   const t = { activiteit: somOf('activiteit'), product: somOf('product'), staf: somOf('staf') };
   return h('div', { class: 'kaart' }, h('h3', {}, titel), uitleg ? h('p', { class: 'muted klein' }, uitleg) : null,
-    h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb ob geen-sticky vast', id }, vasteKolommen(7),
+    h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb ob geen-sticky vast kop-wrap', id }, vasteKolommen(7, { code: 64, bedrag: 100 }),
       h('thead', {}, h('tr', {}, KOP.map((k, i) => h('th', { class: `${i >= 2 ? 'num' : ''}${i === 3 || i === 5 ? ' scheid' : ''}` }, k)))),
       h('tbody', {}, rijen.map((r) => h('tr', { class: r.activiteit || r.product || r.staf ? '' : 'nul' },
         h('td', { class: 'code' }, codeKort(r.code)), h('td', {}, r.naam), cel('activiteit', r.activiteit),
@@ -28,7 +28,7 @@ function blok(id, titel, rijen, codeKort, totaal, uitleg) {
 }
 
 export function mountVergelijking(view, store) {
-  const pad = h('div', { class: 'pad', style: { maxWidth: '1500px' } });
+  const pad = h('div', { class: 'pad', style: { maxWidth: 'none' } });
   view.append(pad);
   const render = whenVisible(view, () => {
     const p = store.get();
@@ -37,7 +37,7 @@ export function mountVergelijking(view, store) {
     pad.replaceChildren(
       h('p', { class: 'muted' }, `De activiteitbegroting is leidend. Product- en stafbegroting geven een tweede blik: een groot verschil is een reden om het activiteitbudget te challengen en zo nodig bij te stellen. `
         + `Totaal: activiteit ${fmtEuro(v.totaal.activiteit)} · product ${fmtEuro(v.totaal.product)} · staf ${fmtEuro(v.totaal.staf)}.`),
-      h('div', { class: 'ob-grid breed' },
+      h('div', { class: 'ob-grid twee' },
         blok('vgl-fase', 'Per fase', v.fase, (c) => c, false, 'Staf heeft geen fase.'),
         blok('vgl-werkpakket', 'Per werkpakket', v.werkpakket, kort, false, 'Product via de gekoppelde activiteit; staf heeft geen werkpakket.'),
         blok('vgl-vakgebied', 'Per vakgebied', v.vakgebied, (c) => c),

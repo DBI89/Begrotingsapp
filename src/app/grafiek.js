@@ -95,16 +95,33 @@ export function legenda(reeksen) {
   return h('div', { class: 'legenda' }, reeksen.map((r) => h('span', {}, h('i', { style: { background: r.kleur } }), r.label)));
 }
 
-/** Halve-cirkelmeter 0–1,5 met normkleur; waarde als tekst (nooit alleen kleur). */
-export function meter(sleutel, label, waarde, tekst, kleurKlasse) {
-  const W = 120, H = 70, cx = 60, cy = 62, r = 48;
-  const deel = waarde == null ? 0 : Math.max(0, Math.min(1, waarde / 1.5));
-  const hoek = Math.PI * (1 - deel);
-  const px = cx + r * Math.cos(hoek), py = cy - r * Math.sin(hoek);
+/** Normzones per meter: CPI/SPI rood < 0,90, oranje 0,90–0,95, groen ≥ 0,95; TCPI groen ≤ 1,10, rood daarboven. */
+export const METER_ZONES = {
+  cpi: [{ van: 0, tot: 0.9, klasse: 'rood' }, { van: 0.9, tot: 0.95, klasse: 'oranje' }, { van: 0.95, tot: 1.5, klasse: 'groen' }],
+  tcpi: [{ van: 0, tot: 1.1, klasse: 'groen' }, { van: 1.1, tot: 1.5, klasse: 'rood' }],
+};
+METER_ZONES.spi = METER_ZONES.cpi;
+
+/**
+ * Halve-cirkelmeter 0–1,5 met normkleur; waarde als tekst (nooit alleen kleur).
+ * Buiten de boog een smalle band met de normzones; een streep dwars op de boog markeert 1,0.
+ */
+export function meter(sleutel, label, waarde, tekst, kleurKlasse, zones = METER_ZONES[sleutel] || []) {
+  const W = 120, H = 70, cx = 60, cy = 63, r = 44, rb = 53, MAX = 1.5;
+  const punt = (v, straal) => {
+    const hoek = Math.PI * (1 - Math.max(0, Math.min(1, v / MAX)));
+    return [cx + straal * Math.cos(hoek), cy - straal * Math.sin(hoek)];
+  };
+  const boog = (van, tot, straal) => {
+    const [x1, y1] = punt(van, straal), [x2, y2] = punt(tot, straal);
+    return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${straal} ${straal} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  };
+  const [ti, tj] = [punt(1, r - 8), punt(1, rb + 4)];
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'meter-svg', 'aria-hidden': 'true' },
-    s('path', { d: `M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx + r} ${cy}`, class: 'meter-bg' }),
-    waarde == null ? null : s('path', { d: `M${cx - r} ${cy} A${r} ${r} 0 0 1 ${px.toFixed(1)} ${py.toFixed(1)}`, class: `meter-w k-${kleurKlasse || 'leeg'}` }),
-    s('line', { x1: cx + r * Math.cos(Math.PI / 3), y1: cy - r * Math.sin(Math.PI / 3) - 6, x2: cx + r * Math.cos(Math.PI / 3), y2: cy - r * Math.sin(Math.PI / 3) + 6, class: 'meter-1' }));
+    zones.map((z) => s('path', { d: boog(z.van, z.tot, rb), class: `meter-zone z-${z.klasse}`, 'data-zone': `${z.van}-${z.tot}` })),
+    s('path', { d: boog(0, MAX, r), class: 'meter-bg' }),
+    waarde == null ? null : s('path', { d: boog(0, Math.max(0.0001, waarde), r), class: `meter-w k-${kleurKlasse || 'leeg'}` }),
+    s('line', { x1: ti[0].toFixed(2), y1: ti[1].toFixed(2), x2: tj[0].toFixed(2), y2: tj[1].toFixed(2), class: 'meter-1' }));
   return h('div', { class: 'meter', 'data-meter': sleutel }, svg, h('div', { class: `w k-${kleurKlasse || 'leeg'}` }, tekst), h('div', { class: 'l' }, label));
 }
 

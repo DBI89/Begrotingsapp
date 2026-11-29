@@ -14,7 +14,12 @@ const kolommen = (sel) => page.$$eval(sel, (tabellen) => tabellen.map((t) => [..
 async function controleer(sel, eersteBedrag) {
   const k = await kolommen(sel);
   assert.ok(k.length >= 4, `${k.length} tabellen`);
-  for (const t of k.slice(1)) assert.deepEqual(t, k[0], 'kolommen staan recht onder elkaar');
+  // Tabellen in dezelfde kolom van het raster: kolommen recht onder elkaar; alle tabellen: dezelfde kolombreedtes.
+  for (const t of k.slice(1)) {
+    const zelfde = k.find((x) => x[0][0] === t[0][0]);
+    assert.deepEqual(t, zelfde, 'kolommen staan recht onder elkaar');
+    assert.deepEqual(t.map((x) => x[1]), k[0].map((x) => x[1]), 'zelfde kolombreedtes');
+  }
   const breedtes = k[0].slice(eersteBedrag).map((x) => x[1]);
   assert.ok(Math.max(...breedtes) - Math.min(...breedtes) <= 1, `bedragkolommen even breed: ${breedtes}`);
 }
@@ -28,6 +33,16 @@ test('1: Vergelijking – kolommen uitgelijnd, bedragkolommen even breed', async
 test('2: Budgetbesteding – kolommen uitgelijnd, bedragkolommen even breed', async () => {
   await tab(page, 'budgetbesteding');
   await controleer('#view-budgetbesteding table', 2);
+});
+
+test('Ontwerpbudget en Vergelijking: twee tabellen naast elkaar op een breed scherm', async () => {
+  await tab(page, 'ontwerpbudget');
+  const lefts = await page.$$eval('#view-ontwerpbudget table', (t) => [...new Set(t.map((x) => Math.round(x.getBoundingClientRect().left)))]);
+  assert.equal(lefts.length, 2, 'twee kolommen');
+  await tab(page, 'begroting');
+  await page.click('#view-begroting .subtab[data-sub=vergelijking]');
+  const l2 = await page.$$eval('#view-begroting .sub-vergelijking table', (t) => [...new Set(t.map((x) => Math.round(x.getBoundingClientRect().left)))]);
+  assert.equal(l2.length, 2, 'twee kolommen');
 });
 
 test('3: Ontwerpbudget per werkpakket; kolommen uitgelijnd', async () => {

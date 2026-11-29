@@ -25,7 +25,7 @@ function afasKeuzes(p) {
 }
 
 /** Tabellen van het bonverzoek; kopRij (optioneel) zet een afdrukkop als eerste rij van elke tabelkop. */
-export function renderBonverzoek(p, bon, { alleenMetUren = false, kopRij = null } = {}) {
+export function renderBonverzoek(p, bon, { alleenMetUren = false, kopRij = null, toelichting = true, omschrijving = true } = {}) {
   const soorten = [...SOORT_UREN, ...(bon.activiteiten.some((r) => r.uren[SOORT_ONBEKEND]) ? [SOORT_ONBEKEND] : [])];
   const rijen = bon.activiteiten.filter((r) => !alleenMetUren || r.totaalUren || r.totaalKosten);
   const ncol = 5 + soorten.length;
@@ -52,16 +52,19 @@ export function renderBonverzoek(p, bon, { alleenMetUren = false, kopRij = null 
     h('tbody', {}, body));
 
   const spec = bon.specificatie;
+  // Toelichting en omschrijving zijn optioneel (bijv. om interne opmerkingen niet mee te sturen).
+  const tekstKop = ['Nr', 'Datum', 'Naam', 'AFAS-activiteit', 'Code', 'Soort uren', ...(toelichting ? ['Toelichting'] : []), ...(omschrijving ? ['Omschrijving'] : [])];
+  const nSpec = tekstKop.length + 2;
   const specificatie = h('table', { class: 'tb bon-spec geen-sticky', id: 'bon-specificatie' },
-    h('thead', {}, kopRij ? kopRij('Bonverzoek – specificatie van de uren', 10) : null,
-      h('tr', {}, ['Nr', 'Datum', 'Naam', 'AFAS-activiteit', 'Code', 'Soort uren', 'Toelichting', 'Omschrijving'].map((t) => h('th', {}, t)),
+    h('thead', {}, kopRij ? kopRij('Bonverzoek – specificatie van de uren', nSpec) : null,
+      h('tr', {}, tekstKop.map((t) => h('th', {}, t)),
         h('th', { class: 'num' }, 'Uren'), h('th', { class: 'num' }, 'Bedrag'))),
     h('tbody', {}, spec.length ? spec.map((r, i) => h('tr', {},
       h('td', { class: 'num' }, i + 1), h('td', {}, fmtDate(r.datum)), h('td', {}, r.naam), h('td', {}, r.werkpakket), h('td', { class: 'mono' }, korteCode(p, r.activiteitCode)),
-      h('td', { class: r.soort === SOORT_ONBEKEND ? 'buiten' : '' }, r.soort), h('td', { class: 'wrap' }, r.toelichting || ''), h('td', { class: 'wrap' }, r.omschrijving || ''),
+      h('td', { class: r.soort === SOORT_ONBEKEND ? 'buiten' : '' }, r.soort), toelichting ? h('td', { class: 'wrap', 'data-k': 'toelichting' }, r.toelichting || '') : null, omschrijving ? h('td', { class: 'wrap', 'data-k': 'omschrijving' }, r.omschrijving || '') : null,
       h('td', { class: 'num' }, uren(r.uren)), h('td', { class: 'num' }, euro(r.verkoopBV))))
-      : h('tr', {}, h('td', { colspan: 10, class: 'muted' }, 'Geen meetellende urenregels in deze periode.')),
-    spec.length ? h('tr', { class: 'totaal' }, h('td', {}), h('td', { colspan: 7 }, `Totaal (${spec.length} regels)`),
+      : h('tr', {}, h('td', { colspan: nSpec, class: 'muted' }, 'Geen meetellende urenregels in deze periode.')),
+    spec.length ? h('tr', { class: 'totaal' }, h('td', {}), h('td', { colspan: nSpec - 3 }, `Totaal (${spec.length} regels)`),
       h('td', { class: 'num', 'data-k': 'uren' }, uren(spec.reduce((s, r) => s + r.uren, 0))), h('td', { class: 'num', 'data-k': 'kosten' }, euro(spec.reduce((s, r) => s + r.verkoopBV, 0)))) : null));
   return { overzicht, specificatie };
 }
@@ -74,9 +77,9 @@ function printKop(p, bon, titel) {
       + (k.afasActiviteit ? ` · AFAS-activiteit ${k.afasActiviteit}` : '')));
 }
 
-export function bouwBonverzoekPdf(p, bon, { door, datum, alleenMetUren }) {
+export function bouwBonverzoekPdf(p, bon, { door, datum, ...weergave }) {
   const kopRij = (titel, n) => h('tr', { class: 'kop-rij' }, h('th', { colspan: n }, printKop(p, bon, titel)));
-  const { overzicht, specificatie } = renderBonverzoek(p, bon, { alleenMetUren, kopRij });
+  const { overzicht, specificatie } = renderBonverzoek(p, bon, { ...weergave, kopRij });
   const aantal = bon.specificatie.length;
   const ondertekening = h('table', { class: 'bon-onder' }, h('tbody', {},
     h('tr', {}, h('th', {}, 'Omschrijving'), h('td', {}, p.meta.omschrijving || '')),
@@ -94,6 +97,8 @@ export function mountBonverzoek(view, store) {
   let periode = null; // null = volg de peilperiode
   let afas = '';
   let alleenMetUren = true;
+  const toon = { toelichting: true, omschrijving: true };
+  const toonVink = (k, label) => h('label', { class: 'toggle' }, h('input', { type: 'checkbox', id: `bon-${k}`, checked: true, onchange: (e) => { toon[k] = e.target.checked; render(); } }), ` ${label}`);
   const selPeriode = h('select', { id: 'bon-periode', onchange: (e) => { periode = Number(e.target.value); render(); } });
   const selAfas = h('select', { id: 'bon-afas', onchange: (e) => { afas = e.target.value; render(); } });
   const vink = h('input', { type: 'checkbox', id: 'bon-alleen', checked: true, onchange: (e) => { alleenMetUren = e.target.checked; render(); } });
@@ -102,6 +107,7 @@ export function mountBonverzoek(view, store) {
     h('label', { class: 'toggle' }, 'Periode ', selPeriode),
     h('label', { class: 'toggle' }, 'AFAS-activiteit ', selAfas),
     h('label', { class: 'toggle' }, vink, ' Alleen activiteiten met uren'),
+    h('span', { class: 'sep' }), h('span', { class: 'muted' }, 'Specificatie:'), toonVink('toelichting', 'Toelichting'), toonVink('omschrijving', 'Omschrijving'),
     h('span', { class: 'sep' }), pdfKnop));
   const samenvatting = h('div', { class: 'bon-kop', id: 'bon-kop' });
   const deel1 = h('div', { class: 'tabel-wrap bon-wrap' });
@@ -125,7 +131,7 @@ export function mountBonverzoek(view, store) {
     samenvatting.replaceChildren(
       kv('Project', `${p.meta.naam} · ${p.meta.projectnummer}`), kv('Periode', `${nr} (${fmtDate(bon.kop.start)} t/m ${fmtDate(bon.kop.einde)})`),
       kv('Urenregels', String(bon.specificatie.length), { 'data-k': 'regels' }), kv('Uren', uren(totU) || '0', { 'data-k': 'uren' }), kv('Kosten', euro(totK) || '€ 0', { 'data-k': 'kosten' }));
-    const { overzicht, specificatie } = renderBonverzoek(p, bon, { alleenMetUren });
+    const { overzicht, specificatie } = renderBonverzoek(p, bon, { alleenMetUren, ...toon });
     deel1.replaceChildren(overzicht);
     deel2.replaceChildren(specificatie);
   });
@@ -140,7 +146,7 @@ export function mountBonverzoek(view, store) {
       h('p', { class: 'muted' }, `${bon.specificatie.length} urenregels${bon.kop.afasActiviteit ? ` voor ${bon.kop.afasActiviteit}` : ''}. Kies in het afdrukvenster "Opslaan als PDF".`)),
     [{ label: 'Annuleren', value: null }, { label: 'PDF maken', value: 'ok', primary: true }]);
     if (res !== 'ok') return;
-    drukAf(bouwBonverzoekPdf(p, bon, { door: door.value.trim(), datum: datum.value || lokaleDatum(), alleenMetUren }));
+    drukAf(bouwBonverzoekPdf(p, bon, { door: door.value.trim(), datum: datum.value || lokaleDatum(), alleenMetUren, ...toon }));
   }
 
   store.subscribe(render);

@@ -48,7 +48,8 @@ test('controle 11: doorklikken naar de wijziging', async () => {
   await tab(page, 'controles');
   await page.click('.controle[data-nr="11"] .kop-c');
   await page.click('.controle[data-nr="11"] .item >> nth=2');
-  assert.equal(await page.getAttribute('.tab.on', 'data-tab'), 'wijzigingen');
+  assert.equal(await page.getAttribute('.tab.on', 'data-tab'), 'registraties');
+  assert.equal(await page.getAttribute('#view-registraties .subtab.on', 'data-sub'), 'wijzigingen');
   const rij = page.locator('#wijzigingen td.sel').locator('xpath=..');
   assert.equal((await rij.locator('td[data-k=nr]').textContent()).trim(), 'W-003');
 });

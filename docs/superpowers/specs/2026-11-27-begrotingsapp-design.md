@@ -378,3 +378,25 @@ Niet expliciet besproken, door de ontwerper ingevuld:
   - pagina 1: het overzicht met een blok voor ondertekening (omschrijving, aantal urenregels, opgesteld door, datum, akkoord opdrachtgever);
   - daarna de specificatie, met de kop op elke pagina.
   - Er komt geen CONCEPT-watermerk: het bonverzoek gaat over geschreven uren, niet over een afgesloten stand.
+
+### Aanpassingen na review niveau 2 (2026-11-29)
+1. **Twee kolommen.** Ontwerpbudget en Vergelijking tonen hun tabellen in twee kolommen naast elkaar (vanaf 1200 px breed). De vaste kolomindeling blijft; kolomkoppen van de Vergelijking mogen over twee regels.
+2. **Excel-achtig werken in alle bewerkbare tabellen:**
+   - een blok selecteren met slepen, Shift+klik of Shift+pijltjes; Ctrl+A selecteert alles;
+   - Ctrl+C/Ctrl+X kopiëren of knippen het blok als tabgescheiden tekst (getallen zonder euroteken, zodat Excel ze als getal leest);
+   - plakken begint linksboven in het blok, en één waarde op een blok vult het hele blok;
+   - Delete maakt het blok leeg;
+   - de vulgreep (vierkantje rechtsonder) voert door met slepen, in één richting, met herhaling van het bronblok;
+   - Ctrl+D voert omlaag door, Ctrl+R naar rechts;
+   - niet-bewerkbare cellen worden overgeslagen en elke actie is één stap ongedaan maken.
+3. **Dashboard, Prognose einde werk:** naast het resultaat t.o.v. het budget staat het verwachte resultaat inclusief pijplijn (budget + alle niet-afgewezen wijzigingen − prognose).
+4. **Wijzigingen** is een subtab van Registraties (Uren · Voortgang invoeren · Wijzigingen).
+5. **EVM-meters:**
+   - de streep bij 1,0 staat nu dwars op de boog;
+   - een smalle band om de meter toont de norm: CPI/SPI rood < 0,90, oranje 0,90–0,95, groen ≥ 0,95; TCPI groen ≤ 1,10, rood daarboven.
+6. **Inzichten › Analyse**, met drie grafieken:
+   - planning per activiteit: geplande looptijd, gereed deel en verwachte uitloop (start + geplande duur ÷ SPI, alleen bij lopende activiteiten met SPI < 1), plus de peildatum;
+   - resultaat per activiteit (budget + pijplijn − prognose einde werk);
+   - uren per functie: begroot (uren × FTE-mix) naast geschreven (urenregistratie t/m peilperiode, functie via de staflijst, "Niet in stafbegroting" apart).
+7. **Bonverzoek:** Toelichting en Omschrijving zijn per kolom uit te zetten in de specificatie, op het scherm en in de PDF.
+8. **Oplossing:** een vertraagd close-event van een vorige dialoog kon een volgende dialoog (bijv. het projectnummer bij importeren) stil annuleren.

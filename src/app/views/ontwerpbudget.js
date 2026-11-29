@@ -18,13 +18,13 @@ function blok(id, titel, rijen, codeKort) {
 }
 
 export function mountOntwerpbudget(view, store) {
-  const pad = h('div', { class: 'pad', style: { maxWidth: '1280px' } });
+  const pad = h('div', { class: 'pad', style: { maxWidth: '1600px' } });
   view.append(pad);
   const render = whenVisible(view, () => {
     const p = store.get();
     const o = ontwerpbudget(p);
     const kort = (c) => korteCode(p, c);
-    pad.replaceChildren(h('div', { class: 'ob-grid' },
+    pad.replaceChildren(h('div', { class: 'ob-grid twee' },
       blok('ob-fase', 'Per fase (fase van de activiteit)', o.fase, (c) => c),
       blok('ob-werkpakket', 'Per werkpakket', o.werkpakket, kort),
       blok('ob-vakgebied', 'Per vakgebied (begrotingsregels)', o.vakgebied, (c) => c),
