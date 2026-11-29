@@ -22,6 +22,7 @@ import { mountStaf } from './views/staf.js';
 import { mountProducten } from './views/producten.js';
 import { mountVergelijking } from './views/vergelijking.js';
 import { mountSubtabs } from './subtabs.js';
+import { mountCapaciteit } from './views/capaciteit.js';
 import { mountControles } from './views/controles.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: lokaleDatum() }));
@@ -72,6 +73,7 @@ const dashboard = mountDashboard(document.getElementById('view-dashboard'), stor
 mountOntwerpbudget(document.getElementById('view-ontwerpbudget'), store);
 mountBesteed(document.getElementById('view-budgetbesteding'), store);
 mountStaf(sub.staf, store);
+mountCapaciteit(document.getElementById('view-capaciteit'), store);
 mountControles(document.getElementById('view-controles'), store);
 registreer('overzicht', ({ activiteitId }) => activiteitId && overzicht.openActiviteit(activiteitId));
 offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });

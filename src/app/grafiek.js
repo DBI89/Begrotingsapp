@@ -40,7 +40,8 @@ export function lijnGrafiek(o) {
     svg.append(s('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), class: 'raster' }), s('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', class: 'as' }, o.fmtAs(v)));
   }
   const elk = Math.max(1, Math.ceil(n / 13));
-  o.perioden.forEach((p, i) => { if (i % elk === 0) svg.append(s('text', { x: x(i), y: H - 8, 'text-anchor': 'middle', class: 'as' }, `P${p}`)); });
+  const xLabel = o.xLabel || ((p) => `P${p}`);
+  o.perioden.forEach((p, i) => { if (i % elk === 0) svg.append(s('text', { x: x(i), y: H - 8, 'text-anchor': 'middle', class: 'as' }, xLabel(p))); });
   for (const r of o.referenties || []) {
     svg.append(s('line', { x1: L, x2: W - R, y1: y(r.y), y2: y(r.y), class: 'referentie' }), r.label ? s('text', { x: r.rechts ? W - R : L + 4, y: y(r.y) - 4, 'text-anchor': r.rechts ? 'end' : 'start', class: 'as' }, r.label) : null);
   }
@@ -80,7 +81,7 @@ export function lijnGrafiek(o) {
       const i = Math.max(0, Math.min(n - 1, Math.round(((vx - L) / (W - L - R)) * (n - 1))));
       lijn.setAttribute('x1', x(i)); lijn.setAttribute('x2', x(i)); lijn.setAttribute('visibility', 'visible');
       tip.hidden = false;
-      tip.replaceChildren(h('b', {}, `Periode ${o.perioden[i]}`), ...o.reeksen.map((rk) => h('div', {},
+      tip.replaceChildren(h('b', {}, o.tipKop ? o.tipKop(o.perioden[i]) : `Periode ${o.perioden[i]}`), ...o.reeksen.map((rk) => h('div', {},
         h('i', { style: { background: rk.kleur } }), `${rk.label}: `, h('span', {}, (rk.echt || rk.waarden)[i] == null ? '–' : o.fmtY((rk.echt || rk.waarden)[i])))));
       const px = (x(i) / W) * r.width;
       tip.style.left = `${px > r.width * 0.6 ? px - tip.offsetWidth - 12 : px + 12}px`;

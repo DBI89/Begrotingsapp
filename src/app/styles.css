@@ -465,3 +465,10 @@ table.tb td.pos{color:var(--good)}
 .ob-grid,.ob-grid.breed{grid-template-columns:minmax(0,1fr)}
 table.tb.vast{table-layout:fixed;width:100%}
 table.tb.vast th,table.tb.vast td{max-width:none}
+/* Capaciteit */
+table.cap td.boven{background:var(--warn-soft);color:var(--warn);font-weight:600}
+table.cap td.buiten{font-style:italic;color:var(--ink-2)}
+table.cap tr.cap-w td{border-bottom:1px solid var(--line)}
+table.cap tr.cap-g td{border-bottom:0}
+table.cap tr.totaal td{font-weight:700;background:var(--surface-2)}
+table.cap th[data-week],table.cap td[data-k^=w]{min-width:38px;width:38px}
