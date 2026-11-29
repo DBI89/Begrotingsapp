@@ -9,7 +9,7 @@ after(async () => browser?.close());
 
 test('tabvolgorde: Budgetbesteding na Dashboard; Staf is een subtab van Begroting', async () => {
   const tabs = await page.$$eval('.tab', (t) => t.map((x) => x.dataset.tab));
-  assert.deepEqual(tabs, ['project', 'scope', 'begroting', 'ontwerpbudget', 'uren', 'voortgang', 'facturatie', 'wijzigingen', 'overzicht', 'dashboard', 'budgetbesteding', 'controles']);
+  assert.deepEqual(tabs, ['project', 'scope', 'begroting', 'ontwerpbudget', 'uren', 'voortgang', 'facturatie', 'wijzigingen', 'overzicht', 'dashboard', 'budgetbesteding', 'capaciteit', 'controles']);
   assert.match(await page.textContent('.tab[data-tab=budgetbesteding]'), /^Budgetbesteding$/);
 });
 
