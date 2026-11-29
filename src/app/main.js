@@ -20,6 +20,7 @@ import { mountOntwerpbudget } from './views/ontwerpbudget.js';
 import { mountBesteed } from './views/besteed.js';
 import { mountStaf } from './views/staf.js';
 import { mountProducten } from './views/producten.js';
+import { mountVersies } from './views/versies.js';
 import { mountVergelijking } from './views/vergelijking.js';
 import { mountSubtabs } from './subtabs.js';
 import { mountCapaciteit } from './views/capaciteit.js';
@@ -62,10 +63,11 @@ mountProject(document.getElementById('view-project'), store);
 mountScope(document.getElementById('view-scope'), store);
 // Begroting met subtabbladen: activiteit (leidend), product, staf en vergelijking.
 const sub = mountSubtabs(document.getElementById('view-begroting'), [
-  ['activiteit', 'Activiteitbegroting'], ['product', 'Productbegroting'], ['staf', 'Stafbegroting'], ['vergelijking', 'Vergelijking'],
+  ['activiteit', 'Activiteitbegroting'], ['versies', 'Versies'], ['product', 'Productbegroting'], ['staf', 'Stafbegroting'], ['vergelijking', 'Vergelijking'],
 ]);
 mountBegroting(sub.activiteit, store);
 mountProducten(sub.product, store);
+mountVersies(sub.versies, store);
 mountVergelijking(sub.vergelijking, store);
 mountUren(document.getElementById('view-uren'), store);
 mountVoortgang(document.getElementById('view-voortgang'), store);

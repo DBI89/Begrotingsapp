@@ -10,7 +10,7 @@ after(async () => browser?.close());
 
 test('Begroting heeft subtabbladen; activiteit is de eerste en staat open; Staf is geen hoofdtab meer', async () => {
   const subs = await page.$$eval('#view-begroting .subtab', (t) => t.map((x) => x.dataset.sub));
-  assert.deepEqual(subs, ['activiteit', 'product', 'staf', 'vergelijking']);
+  assert.deepEqual(subs, ['activiteit', 'versies', 'product', 'staf', 'vergelijking']);
   assert.match(await page.getAttribute('#view-begroting .subtab.on', 'data-sub'), /activiteit/);
   assert.equal(await page.locator('#begroting').isVisible(), true);
   assert.equal(await page.locator('.tab[data-tab=staf]').count(), 0);
