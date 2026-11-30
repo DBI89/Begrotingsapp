@@ -400,3 +400,54 @@ Niet expliciet besproken, door de ontwerper ingevuld:
    - uren per functie: begroot (uren × FTE-mix) naast geschreven (urenregistratie t/m peilperiode, functie via de staflijst, "Niet in stafbegroting" apart).
 7. **Bonverzoek:** Toelichting en Omschrijving zijn per kolom uit te zetten in de specificatie, op het scherm en in de PDF.
 8. **Oplossing:** een vertraagd close-event van een vorige dialoog kon een volgende dialoog (bijv. het projectnummer bij importeren) stil annuleren.
+
+### Niveau 2 – samenvatting begroting en probabilistische raming (2026-11-30)
+Bron: overdracht "ramen met bandbreedtes".
+
+**Opbouw van de subtab**
+- Begroting › **Samenvatting begroting** vervangt de subtab Vergelijking. De vergelijking met product- en stafbegroting staat nu onderaan deze subtab.
+- **Samenvattingsbalk:**
+  - beoogd budget (activiteitbegroting, T);
+  - post onvoorzien (invulveld, vast bedrag);
+  - risicopost (invulveld in % van het beoogd budget, met het bedrag erbij);
+  - totaal begroting (beoogd + onvoorzien + risico).
+  - Bewaard in `project.raming` (`onvoorzien`, `risicoPct`, `risicoBron`).
+- **Bandbreedte per activiteit:**
+  - per activiteit L, T en U met de afwijking ten opzichte van T, de bron (import, handmatig of standaard fase) en een controle;
+  - ● markeert de activiteiten die samen 80% van het budget vormen;
+  - L en U zijn per cel te overschrijven; een cel overschrijven maakt de bron "handmatig";
+  - bewaard als `activiteit.bandbreedte = { laag, hoog, bron, datum }`.
+- **L/U importeren** (.xlsx of .csv):
+  - kolommen Code, L (of Laag) en U (of Hoog);
+  - bedragen in euro, of met % in de kolomkop als afwijking van T;
+  - de code mag volledig, kort of in werkboekvorm (C.…) zijn;
+  - onbekende en ongeldige regels worden gemeld en overgeslagen.
+- **Standaardspreiding per fase** (laag/hoog in %): geldt voor activiteiten zonder eigen L/U. Standaard staat er niets ingevuld; de startwaarden stelt de werkgroep vast.
+
+**Risicopot bepalen (Monte Carlo)**
+- Instellingen: zekerheidsniveau (P50, P70 of P85), ρ binnen een fase (standaard 0,5), aantal trekkingen en seed.
+- Rekenwijze:
+  - PERT-verdeling op L, T en U;
+  - gaussische copula met een gedeelde factor per fase;
+  - de risicopot is max(0, P-zekerheid − beoogd budget).
+- Uitkomst:
+  - P15, P50 en P85, de risicopot en de kans binnen het beoogd budget;
+  - een histogram en een S-curve, met BAC, P50 en het zekerheidsniveau gemarkeerd;
+  - de top 5 bijdragen aan de variantie.
+- Opslag: bewaard in `raming.doorrekeningen` (laatste 5), met seed, instellingen, begrotingsversie en een momentopname van de invoer. Dezelfde seed met dezelfde invoer geeft exact dezelfde uitkomst.
+- **Overnemen als risicopost** zet de risicopost op het bedrag van de risicopot. Na wijziging van de begroting, van de bandbreedtes of na een nieuwe begrotingsversie is de doorrekening "verouderd".
+
+**Uitgangspunten**
+- BAC, EV, PV, AC, CPI, SPI en de prognoses blijven ongewijzigd.
+- Zonder bandbreedtes wordt er niet doorgerekend en verschijnen er geen nullen.
+
+**Controles**
+- 16: L hoger dan T of U lager dan T.
+- 17: activiteit in de 80%-groep zonder eigen L/U. Alleen actief als er met bandbreedtes gewerkt wordt.
+- 18: doorrekening verouderd.
+
+**Acceptatie (§9 van de overdracht)**
+- Getest: 1, 2, 3, 4 en 7.
+- Nog niet getest: 5 (risico's) en 6 (voortgangsband). Het risicoregister en de doorrekening in de voortgang staan nog open.
+
+**Later:** risicoregister, prognoseband en kans binnen budget per peilperiode op het dashboard, kengetallen uit afgeronde projecten.

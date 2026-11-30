@@ -11,8 +11,8 @@ sluitImportPeriodes(p, { datum: '2026-11-27' });
 const c = berekenControles(p);
 const nr = (n) => c.find((x) => x.nr === n);
 
-test('vijftien controles, genummerd en met status', () => {
-  assert.deepEqual(c.map((x) => x.nr), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+test('achttien controles, genummerd en met status', () => {
+  assert.deepEqual(c.map((x) => x.nr), Array.from({ length: 18 }, (_, i) => i + 1));
   for (const x of c) assert.equal(x.status, x.aantal ? 'Actie' : 'OK');
 });
 
