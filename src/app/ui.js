@@ -23,7 +23,11 @@ export function h(tag, attrs = {}, ...children) {
  */
 export function whenVisible(el, render) {
   let dirty = false;
-  const visible = () => el.closest('.view')?.classList.contains('on') ?? true;
+  // Zichtbaar als alle omringende (sub)weergaven open staan.
+  const visible = () => {
+    for (let v = el.closest('.view'); v; v = v.parentElement?.closest('.view')) if (!v.classList.contains('on')) return false;
+    return true;
+  };
   const run = () => { if (visible()) { dirty = false; render(); } else dirty = true; };
   document.addEventListener('viewshown', () => { if (dirty && visible()) run(); });
   return run;
@@ -56,7 +60,8 @@ export function dialog(title, body, buttons = [{ label: 'Sluiten', value: null }
   );
   return new Promise((resolve) => {
     d._resolve = resolve;
-    d.onclose = () => { const r = d._resolve; d._resolve = null; r?.(null); };
+    // Eén <dialog> voor alles: een vertraagd close-event van de vorige dialoog mag de nieuwe (al geopende) niet afsluiten.
+    d.onclose = () => { if (d.open) return; const r = d._resolve; d._resolve = null; r?.(null); };
     d.showModal();
     d.querySelector('input,select,textarea')?.focus();
   });

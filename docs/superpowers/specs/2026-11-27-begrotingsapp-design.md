@@ -348,3 +348,55 @@ Niet expliciet besproken, door de ontwerper ingevuld:
 5. "Werkpakketten naast elkaar" toont ook de bestede kosten per soort uren.
 6. Tabvolgorde: Project · Scope · Begroting · Ontwerpbudget · Ontwerpbudget besteed · Uren · Voortgang · Facturatie · Wijzigingen · Overzicht · Dashboard · Controles.
 7. Nieuw tabblad "Ontwerpbudget besteed": per fase, werkdomein, vakgebied en specialisme het budget en de netto uren, de bestede uren en kosten regulier, en het aandeel issues en wijzigingen (intern + extern) in de bestede kosten, t/m de peilperiode. Uren staan in AFAS op de activiteit; voor vakgebied en specialisme wordt de besteding verdeeld naar het budgetaandeel van de begrotingsregels van die activiteit.
+**Niveau 2 deel 1 (28-11-2026):** tabblad Staf (medewerkers met rol, functie/tarief, bedrijf, vakgebied, specialisme en inzet per week; uit werkboekblad Begroting - Staf). Budgetbesteding (was Ontwerpbudget besteed) staat na Dashboard, met per werkpakket en onderaan per activiteit; vakgebied en specialisme volgen de medewerker van de urenregel, met een regel "Overig (niet in staflijst)".
+**Niveau 2 deel 2 (28-11-2026):** Begroting heeft subtabbladen Activiteitbegroting (leidend, eerste), Productbegroting (per document: aantal × inzet × FTE opsteller/controleur × tarief functie × factor redo; uit werkboekblad Begroting - Producten), Stafbegroting (de staflijst, niet meer als hoofdtab) en Vergelijking (per fase, werkpakket, vakgebied en specialisme de drie begrotingen naast elkaar met verschil t.o.v. de activiteitbegroting; staf heeft geen fase en geen werkpakket).
+**Niveau 2 deel 3 (29-11-2026):** tabblad Capaciteit (na Budgetbesteding): per medewerker per week gepland (inzet uit de stafbegroting × 40) naast werkelijk (alle geschreven uren met een datum in die week, zoals werkboekblad Capaciteit), met een grafiek van de totalen; weken tot en met de periode van de einddatum; medewerkers die niet in de staflijst staan apart; meer geschreven dan gepland gemarkeerd. Ontwerpbudget toont per werkpakket in plaats van per werkdomein; tabellen in Ontwerpbudget, Budgetbesteding en Vergelijking hebben een vaste kolomindeling (kolommen recht onder elkaar, bedragkolommen even breed).
+**Indeling (29-11-2026):** hoofdtabbladen Project · Scope · Begroting (subtabs activiteit, product, staf, vergelijking) · Ontwerpbudget · Registraties (subtabs Uren (AFAS), Voortgang invoeren) · Facturatie · Wijzigingen · Overzicht · Dashboard · Inzichten (subtabs Budgetbesteding, Capaciteit) · Controles. Het voorbeeldproject (proefversie) heeft een fictieve weekinzet per medewerker (tools/fictieve-inzet.mjs: volledig, periodiek of incidenteel); de werkboekimport neemt alleen de echte inzet over.
+
+### Niveau 2 – begrotingsversies (aanvulling 2026-11-29)
+- Subtab **Versies** onder Begroting, direct na Activiteitbegroting.
+- Versie 1 komt uit het werkblad *Begrotingsversies* van het werkboek (datum uit de kolomkop).
+- **Versie vastleggen…** legt het actuele budget per activiteit vast met omschrijving, datum en gebruiker; het nummer is het hoogste plus één. Een vastgelegde versie wijzigt niet meer.
+- De vergelijking toont per activiteit alle versies, het actuele budget, het verschil met versie 1, goedgekeurde wijzigingen en wijzigingen in de pijplijn (los, niet opgeteld) en een opmerking (nieuw sinds versie 1 / niet meer in de begroting / naam gewijzigd).
+
+### Niveau 2 – termijnoverzichten (aanvulling 2026-11-29)
+- Subtab **Termijnen** onder Inzichten, na Capaciteit. Vervangt de werkboekbladen Termijnschema (PV), Termijnstaat (AC), Termijnstand (EV), Termijnfacturen en Termijnen per periode.
+- Keuzes: weergave (PV, AC, EV, gefactureerd), niveau (activiteit, werkpakket, werkdomein) en per periode of cumulatief. Per rij: budget, eerste en laatste periode met een bedrag en het totaal; onderaan een totaalregel, erboven een grafiek van het totaal.
+- Afgesloten periodes gebruiken de bevroren stand (zoals Historie). Open periodes t/m de peilperiode worden herberekend. Na de peilperiode toont alleen de geplande waarde bedragen.
+- Kolommen lopen tot de periode van de einddatum van het project, net als bij Capaciteit.
+- Acceptatie: de cumulatieve waarden per activiteit zijn gelijk aan de vier Termijn-bladen van het VBG-werkboek (PV P1–P26; AC, EV en gefactureerd t/m peilperiode 12).
+
+### Niveau 2 – bonverzoek als scherm en PDF (aanvulling 2026-11-29)
+- Facturatie heeft twee subtabs: **Facturen** (het register, voorheen de hele tab) en **Bonverzoek**. Doorklikken vanuit Controles naar een factuur opent Facturen.
+- Bonverzoek: keuze van de periode (standaard de peilperiode), de AFAS-activiteit (leeg = alle; in het werkboek "Werkpakket") en "Alleen activiteiten met uren" (standaard aan).
+- Op het scherm staan:
+  - een samenvatting (urenregels, uren, kosten);
+  - het overzicht per activiteit en soort uren, gegroepeerd per werkpakket, met een totaalregel;
+  - de specificatie van alle meetellende urenregels (Nr, Datum, Naam, AFAS-activiteit, Code, Soort uren, Toelichting, Omschrijving, Uren, Bedrag).
+- Bedragen staan op centen.
+- **PDF maken…** vraagt "Opgesteld door" en een datum en drukt daarna A4 liggend af:
+  - pagina 1: het overzicht met een blok voor ondertekening (omschrijving, aantal urenregels, opgesteld door, datum, akkoord opdrachtgever);
+  - daarna de specificatie, met de kop op elke pagina.
+  - Er komt geen CONCEPT-watermerk: het bonverzoek gaat over geschreven uren, niet over een afgesloten stand.
+
+### Aanpassingen na review niveau 2 (2026-11-29)
+1. **Twee kolommen.** Ontwerpbudget en Vergelijking tonen hun tabellen in twee kolommen naast elkaar (vanaf 1200 px breed). De vaste kolomindeling blijft; kolomkoppen van de Vergelijking mogen over twee regels.
+2. **Excel-achtig werken in alle bewerkbare tabellen:**
+   - een blok selecteren met slepen, Shift+klik of Shift+pijltjes; Ctrl+A selecteert alles;
+   - Ctrl+C/Ctrl+X kopiëren of knippen het blok als tabgescheiden tekst (getallen zonder euroteken, zodat Excel ze als getal leest);
+   - plakken begint linksboven in het blok, en één waarde op een blok vult het hele blok;
+   - Delete maakt het blok leeg;
+   - de vulgreep (vierkantje rechtsonder) voert door met slepen, in één richting, met herhaling van het bronblok;
+   - Ctrl+D voert omlaag door, Ctrl+R naar rechts;
+   - niet-bewerkbare cellen worden overgeslagen en elke actie is één stap ongedaan maken.
+3. **Dashboard, Prognose einde werk:** naast het resultaat t.o.v. het budget staat het verwachte resultaat inclusief pijplijn (budget + alle niet-afgewezen wijzigingen − prognose).
+4. **Wijzigingen** is een subtab van Registraties (Uren · Voortgang invoeren · Wijzigingen).
+5. **EVM-meters:**
+   - de streep bij 1,0 staat nu dwars op de boog;
+   - een smalle band om de meter toont de norm: CPI/SPI rood < 0,90, oranje 0,90–0,95, groen ≥ 0,95; TCPI groen ≤ 1,10, rood daarboven.
+6. **Inzichten › Analyse**, met drie grafieken:
+   - planning per activiteit: geplande looptijd, gereed deel en verwachte uitloop (start + geplande duur ÷ SPI, alleen bij lopende activiteiten met SPI < 1), plus de peildatum;
+   - resultaat per activiteit (budget + pijplijn − prognose einde werk);
+   - uren per functie: begroot (uren × FTE-mix) naast geschreven (urenregistratie t/m peilperiode, functie via de staflijst, "Niet in stafbegroting" apart).
+7. **Bonverzoek:** Toelichting en Omschrijving zijn per kolom uit te zetten in de specificatie, op het scherm en in de PDF.
+8. **Oplossing:** een vertraagd close-event van een vorige dialoog kon een volgende dialoog (bijv. het projectnummer bij importeren) stil annuleren.

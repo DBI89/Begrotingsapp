@@ -29,5 +29,12 @@ export async function importeerVbg(page) {
   await page.click('dialog .d-foot button');
 }
 
-export const tab = (page, naam) => page.click(`.tab[data-tab=${naam}]`);
+/** Subtabbladen en hun hoofdtab: een test opent ze via de hoofdtab. */
+const SUBTAB = { uren: 'registraties', voortgang: 'registraties', wijzigingen: 'registraties', budgetbesteding: 'inzichten', capaciteit: 'inzichten', termijnen: 'inzichten', analyse: 'inzichten', facturen: 'facturatie', bonverzoek: 'facturatie' };
+export async function tab(page, naam) {
+  const ouder = SUBTAB[naam];
+  if (!ouder) return page.click(`.tab[data-tab=${naam}]`);
+  await page.click(`.tab[data-tab=${ouder}]`);
+  return page.click(`#view-${ouder} .subtab[data-sub=${naam}]`);
+}
 export const stand = (page, expr) => page.evaluate(`(() => { const s = window.__begrotingsapp.store; const p = s.get(); return (${expr}); })()`);

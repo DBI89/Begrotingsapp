@@ -18,6 +18,15 @@ import { maakRapportage, mountRapport } from './rapport.js';
 import { toonTab, registreer } from './navigatie.js';
 import { mountOntwerpbudget } from './views/ontwerpbudget.js';
 import { mountBesteed } from './views/besteed.js';
+import { mountStaf } from './views/staf.js';
+import { mountProducten } from './views/producten.js';
+import { mountVersies } from './views/versies.js';
+import { mountVergelijking } from './views/vergelijking.js';
+import { mountSubtabs } from './subtabs.js';
+import { mountCapaciteit } from './views/capaciteit.js';
+import { mountTermijnen } from './views/termijnen.js';
+import { mountBonverzoek } from './views/bonverzoek.js';
+import { mountAnalyse } from './views/analyse.js';
 import { mountControles } from './views/controles.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: lokaleDatum() }));
@@ -47,20 +56,36 @@ function renderBanner() {
 }
 store.subscribe(renderBanner);
 renderBanner();
+// Subtabbladen eerst aanmaken: de schermen hieronder mounten in view-uren, view-voortgang, enz.
+mountSubtabs(document.getElementById('view-registraties'), [['uren', 'Uren (AFAS)'], ['voortgang', 'Voortgang invoeren'], ['wijzigingen', 'Wijzigingen']]);
+mountSubtabs(document.getElementById('view-facturatie'), [['facturen', 'Facturen'], ['bonverzoek', 'Bonverzoek']]);
+mountSubtabs(document.getElementById('view-inzichten'), [['budgetbesteding', 'Budgetbesteding'], ['capaciteit', 'Capaciteit'], ['termijnen', 'Termijnen'], ['analyse', 'Analyse']]);
 mountFileIO(store);
 mountRapport();
 mountBalk(store);
 mountProject(document.getElementById('view-project'), store);
 mountScope(document.getElementById('view-scope'), store);
-mountBegroting(document.getElementById('view-begroting'), store);
+// Begroting met subtabbladen: activiteit (leidend), product, staf en vergelijking.
+const sub = mountSubtabs(document.getElementById('view-begroting'), [
+  ['activiteit', 'Activiteitbegroting'], ['versies', 'Versies'], ['product', 'Productbegroting'], ['staf', 'Stafbegroting'], ['vergelijking', 'Vergelijking'],
+]);
+mountBegroting(sub.activiteit, store);
+mountProducten(sub.product, store);
+mountVersies(sub.versies, store);
+mountVergelijking(sub.vergelijking, store);
 mountUren(document.getElementById('view-uren'), store);
 mountVoortgang(document.getElementById('view-voortgang'), store);
-mountFacturatie(document.getElementById('view-facturatie'), store);
+mountFacturatie(document.getElementById('view-facturen'), store);
+mountBonverzoek(document.getElementById('view-bonverzoek'), store);
 mountWijzigingen(document.getElementById('view-wijzigingen'), store);
 const overzicht = mountOverzicht(document.getElementById('view-overzicht'), store);
 const dashboard = mountDashboard(document.getElementById('view-dashboard'), store);
 mountOntwerpbudget(document.getElementById('view-ontwerpbudget'), store);
-mountBesteed(document.getElementById('view-besteed'), store);
+mountBesteed(document.getElementById('view-budgetbesteding'), store);
+mountStaf(sub.staf, store);
+mountCapaciteit(document.getElementById('view-capaciteit'), store);
+mountTermijnen(document.getElementById('view-termijnen'), store);
+mountAnalyse(document.getElementById('view-analyse'), store);
 mountControles(document.getElementById('view-controles'), store);
 registreer('overzicht', ({ activiteitId }) => activiteitId && overzicht.openActiviteit(activiteitId));
 offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });

@@ -81,3 +81,20 @@ test('na de import krijgt een nieuw element het volgende vrije nummer', () => {
 test('einddatum project wordt ingelezen (0.Projectinformatie B10)', () => {
   assert.equal(p.meta.einddatum, '2026-12-04');
 });
+
+test('staflijst uit Begroting - Staf', async () => {
+  const { stafVoorNaam, stafPlanning, weken } = await import('../src/core/staf.js');
+  assert.equal(p.staf.length, 13);
+  const davy = p.staf.find((s) => s.naam === 'Davy Bijleveld');
+  assert.equal(davy.functieId, 'Functie 12');
+  assert.equal(davy.vakgebied, 'Management/Coördinatie');
+  assert.equal(davy.specialisme, 'Integraal ontwerp');
+  assert.equal(davy.rol, 'Integraal ontwerpleider');
+  assert.equal(davy.inzet[4], 1);
+  assert.deepEqual(stafPlanning(p, davy), { tarief: 170, uren: 840, budget: 142800 });
+  assert.equal(stafVoorNaam(p, '  lars  De Vries ').naam, 'Lars de Vries');
+  assert.equal(stafVoorNaam(p, 'Toon Hollanders'), null);
+  const w = weken(p);
+  assert.deepEqual(w[0], { nr: 1, maandag: '2025-12-29', isoWeek: 1 });
+  assert.equal(w.length, 26 * 4);
+});

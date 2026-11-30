@@ -1,5 +1,6 @@
 // Tabblad Ontwerpbudget: budget per fase, werkdomein, vakgebied en specialisme (ontwerp §7.2, §8.10).
 import { h, whenVisible } from '../ui.js';
+import { vasteKolommen } from '../kolommen.js';
 import { ontwerpbudget } from '../../core/begroting.js';
 import { korteCode } from '../../core/model.js';
 import { fmtEuro, fmtGetal, fmtProcent } from '../invoer.js';
@@ -7,7 +8,7 @@ import { fmtEuro, fmtGetal, fmtProcent } from '../invoer.js';
 function blok(id, titel, rijen, codeKort) {
   const som = (k) => rijen.reduce((s, r) => s + r[k], 0);
   return h('div', { class: 'kaart' }, h('h3', {}, titel),
-    h('table', { class: 'tb ob', id },
+    h('table', { class: 'tb ob vast', id }, vasteKolommen(5),
       h('thead', {}, h('tr', {}, h('th', {}, 'Code'), h('th', {}, 'Omschrijving'), h('th', { class: 'num' }, 'Budget'), h('th', { class: 'num' }, 'Netto uren'), h('th', { class: 'num' }, 'Aandeel'))),
       h('tbody', {}, rijen.map((r) => h('tr', { class: r.budget ? '' : 'nul' },
         h('td', { class: 'code' }, codeKort(r.code)), h('td', {}, r.naam), h('td', { class: 'num budget' }, fmtEuro(r.budget)),
@@ -17,15 +18,15 @@ function blok(id, titel, rijen, codeKort) {
 }
 
 export function mountOntwerpbudget(view, store) {
-  const pad = h('div', { class: 'pad', style: { maxWidth: '1280px' } });
+  const pad = h('div', { class: 'pad', style: { maxWidth: '1600px' } });
   view.append(pad);
   const render = whenVisible(view, () => {
     const p = store.get();
     const o = ontwerpbudget(p);
     const kort = (c) => korteCode(p, c);
-    pad.replaceChildren(h('div', { class: 'ob-grid' },
+    pad.replaceChildren(h('div', { class: 'ob-grid twee' },
       blok('ob-fase', 'Per fase (fase van de activiteit)', o.fase, (c) => c),
-      blok('ob-werkdomein', 'Per werkdomein', o.werkdomein, kort),
+      blok('ob-werkpakket', 'Per werkpakket', o.werkpakket, kort),
       blok('ob-vakgebied', 'Per vakgebied (begrotingsregels)', o.vakgebied, (c) => c),
       blok('ob-specialisme', 'Per specialisme (begrotingsregels)', o.specialisme, (c) => c)),
     h('p', { class: 'muted klein' }, 'Begrotingsregels zonder vakgebied of specialisme (zoals specifieke budgetten) tellen niet mee in die twee overzichten, zoals in het werkboek.'));

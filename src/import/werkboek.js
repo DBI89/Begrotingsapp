@@ -6,7 +6,7 @@ import { FASE_HISTORIE, AANTAL_FUNCTIES } from '../core/lijsten.js';
 
 export class WerkboekError extends Error {}
 
-const BLADEN = ['0.Projectinformatie', '1.Begroting - Activiteit', 'Voortgang - Invoer', 'Voortgang - Registratie', 'Facturatie', 'Wijzigingen'];
+const BLADEN = ['Begrotingsversies', 'Begroting - Producten', 'Begroting - Staf', '0.Projectinformatie', '1.Begroting - Activiteit', 'Voortgang - Invoer', 'Voortgang - Registratie', 'Facturatie', 'Wijzigingen'];
 
 function lezer(XLSX, ws) {
   const val = (r, c) => {
@@ -119,6 +119,50 @@ export function importWerkboek(XLSX, data, { projectnummer }) {
     });
   }
   p.uren = { bestandsnaam: 'VBG-Kostenvoortgang v2.2 (Voortgang - Registratie)', geimporteerdOp: null, regels };
+
+  // Begroting - Staf: rij 14–53; week 1 = kolom K (index 10)
+  const sf = lezer(XLSX, wb.Sheets['Begroting - Staf']);
+  const functieOpNaam = new Map(p.functies.filter((f) => f.naam).map((f) => [f.naam.trim().toLowerCase(), f.id]));
+  for (let r = 14; r <= 53; r++) {
+    const naam = sf.tekst(r, 1);
+    if (!naam) continue;
+    const functie = sf.tekst(r, 3);
+    const inzet = {};
+    for (let c = 10; c < 10 + 78; c++) { const v = sf.val(r, c); if (typeof v === 'number' && v) inzet[c - 9] = v; }
+    if (functie && !functieOpNaam.has(functie.toLowerCase())) rapport.waarschuwingen.push(`Staf rij ${r}: functie "${functie}" niet gevonden.`);
+    p.staf.push({ id: newId(), naam, rol: sf.tekst(r, 2), functieId: functieOpNaam.get(functie.toLowerCase()) || '', bedrijf: sf.tekst(r, 4),
+      vakgebied: sf.tekst(r, 5), specialisme: sf.tekst(r, 6), inzet });
+  }
+
+  // Begroting - Producten: rij 9–200
+  const pd = lezer(XLSX, wb.Sheets['Begroting - Producten']);
+  const actOpNaam = new Map(p.elementen.filter((e) => e.niveau === 4).flatMap((e) => [[e.naam.trim().toLowerCase(), e.id], [e.code, e.id]]));
+  const fid = (naam) => (naam ? functieOpNaam.get(naam.toLowerCase()) || '' : '');
+  for (let r = 9; r <= 200; r++) {
+    const titel = pd.tekst(r, 2);
+    if (!titel && !pd.tekst(r, 1)) continue;
+    const act = pd.tekst(r, 6);
+    p.producten.push({
+      id: newId(), documentnummer: pd.tekst(r, 1), titel, vakgebied: pd.tekst(r, 3), specialisme: pd.tekst(r, 4), fase: fase(pd.tekst(r, 5)),
+      activiteitId: act ? actOpNaam.get(omzetten(act)) || actOpNaam.get(act.toLowerCase()) || null : null,
+      aantal: pd.getal(r, 7), inzet: pd.getal(r, 8), opsteller: { functieId: fid(pd.tekst(r, 9)), fte: pd.getal(r, 10) },
+      controleur: { functieId: fid(pd.tekst(r, 14)), fte: pd.getal(r, 15) }, factorRedo: pd.getal(r, 20),
+    });
+  }
+
+  // Begrotingsversies: versie 1 (kolom D; datum uit de kop "Versie 1 (dd-mm-jjjj)")
+  const bv = lezer(XLSX, wb.Sheets.Begrotingsversies);
+  const v1 = { nr: 1, datum: parseNlDatum((/\(([^)]+)\)/.exec(bv.tekst(5, 3)) || [])[1]) || p.meta.versiedatum, door: 'overgenomen uit werkboek',
+    omschrijving: 'Versie 1 uit het werkboek', activiteiten: {}, totaal: 0 };
+  for (let r = 6; r <= 200; r++) {
+    const code = bv.tekst(r, 0);
+    if (!/^C\./.test(code)) continue;
+    const el = p.elementen.find((e) => e.code === omzetten(code));
+    if (!el) { rapport.waarschuwingen.push(`Begrotingsversies rij ${r}: onbekende code ${code}.`); continue; }
+    v1.activiteiten[el.id] = { code: el.code, naam: bv.tekst(r, 2) || el.naam, budget: bv.getal(r, 3) };
+    v1.totaal += bv.getal(r, 3);
+  }
+  if (Object.keys(v1.activiteiten).length) p.begrotingsversies.push(v1);
 
   // Facturatie
   const fz = lezer(XLSX, wb.Sheets.Facturatie);

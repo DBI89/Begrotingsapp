@@ -44,15 +44,17 @@ export function ontwerpbudget(p) {
     const acts = activiteiten(p).filter((a) => a.fase === f.code).map((a) => perElement.get(a.id));
     return rij(f.code, f.naam, acts.reduce((s, x) => s + x.budget, 0), acts.reduce((s, x) => s + x.nettoUren, 0));
   });
-  const werkdomein = p.elementen.filter((e) => e.niveau === 2).map((e) => {
+  const perNiveau = (n) => p.elementen.filter((e) => e.niveau === n).map((e) => {
     const x = perElement.get(e.id);
     return rij(e.code, e.naam, x.budget, x.nettoUren);
   });
+  const werkdomein = perNiveau(2);
+  const werkpakket = perNiveau(3);
   const perVeld = (lijst, veld) => lijst.map((v) => {
     const regels = p.begrotingsregels.filter((r) => r[veld] === v.naam);
     return rij(v.code, v.naam, regels.reduce((s, r) => s + regelBudget(p, r, t), 0), regels.reduce((s, r) => s + regelNettoUren(p, r), 0));
   });
-  return { fase, werkdomein, vakgebied: perVeld(VAKGEBIEDEN, 'vakgebied'), specialisme: perVeld(SPECIALISMEN, 'specialisme') };
+  return { fase, werkdomein, werkpakket, vakgebied: perVeld(VAKGEBIEDEN, 'vakgebied'), specialisme: perVeld(SPECIALISMEN, 'specialisme') };
 }
 
 /** Aantal activiteiten plus begrotingsregels per fase. */

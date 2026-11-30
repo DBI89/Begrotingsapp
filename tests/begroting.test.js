@@ -41,3 +41,10 @@ test('ontwerpbudget gelijk aan blad 2.Ontwerpbudget, met volledige lijsten', () 
 test('activiteiten plus begrotingsregels per fase', () => {
   assert.deepEqual(fasenRegels(p), verwacht.fasenRegels);
 });
+
+test('ontwerpbudget per werkpakket (i.p.v. werkdomein)', () => {
+  const o = ontwerpbudget(p);
+  assert.equal(o.werkpakket.length, 10);
+  bijna(o.werkpakket.find((r) => r.code === '000996.1.2').budget, 87590.5, 'werkpakket 1.2');
+  bijna(o.werkpakket.reduce((s, r) => s + r.budget, 0), 390787.25, 'totaal');
+});
