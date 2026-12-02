@@ -52,5 +52,6 @@ test('periodemutaties: toename EV en AC t.o.v. de vorige periode, in euro en % v
   const root = p.elementen[0].id;
   bijna(m.totaal.dAc, nu.elementen[root].ac - vorig.elementen[root].ac);
   assert.ok(m.rijen.length > 0 && m.rijen.every((r) => Math.abs(r.dEv) > 0.5 || Math.abs(r.dAc) > 0.5));
-  assert.deepEqual([mutatieSignaal(0.049), mutatieSignaal(-0.05), mutatieSignaal(0.08), mutatieSignaal(0.081), mutatieSignaal(null)], ['groen', 'oranje', 'oranje', 'rood', null]);
+  assert.deepEqual([mutatieSignaal(0.05), mutatieSignaal(0.0501), mutatieSignaal(0.08), mutatieSignaal(0.081), mutatieSignaal(-0.4), mutatieSignaal(null)],
+    ['groen', 'oranje', 'oranje', 'rood', 'groen', null], 't/m 5 groen, t/m 8 oranje; meer verdiend dan uitgegeven is groen');
 });

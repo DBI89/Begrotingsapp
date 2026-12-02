@@ -549,12 +549,12 @@ table.tb td.neg{color:var(--bad)}
 /* Analyse: planning en periodemutaties naast elkaar */
 .an-top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 @media (min-width:1200px){.an-top{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
-table.mutaties td.sig{padding:0 4px;width:60px}
+table.mutaties td.sig-cel{padding:0 6px;width:62px;min-width:62px}
 .sig-meter{width:46px;height:auto;display:block}
 .sig-meter path{fill:none;stroke-width:6;stroke-linecap:butt}
 .sig-meter .z-groen{stroke:var(--good)}.sig-meter .z-oranje{stroke:var(--warn)}.sig-meter .z-rood{stroke:var(--bad)}
 .sig-meter .naald{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
 .sig-meter .naald-as{fill:var(--ink)}
 table.mutaties{width:100%}
-table.mutaties td:nth-child(2){max-width:150px;overflow:hidden;text-overflow:ellipsis}
+table.mutaties td:nth-child(2){max-width:140px;overflow:hidden;text-overflow:ellipsis}
 table.mutaties th,table.mutaties td{padding-left:5px;padding-right:5px}

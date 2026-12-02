@@ -461,3 +461,6 @@ Bron: overdracht "ramen met bandbreedtes".
   - een signaleringsmeter op het absolute verschil: groen < 5, oranje 5–8 (8 telt als oranje), rood > 8. De meter loopt van 0 tot 12, met de naald op de waarde.
 - Onderaan staat een totaalregel voor het project.
 - Afgesloten periodes gebruiken de bevroren stand.
+- Aanpassing 2026-12-02:
+  - Het vak heeft een eigen periodekeuze met alleen afgesloten periodes, standaard de laatst afgesloten. Een open periode geeft een scheef beeld.
+  - Het signaal telt alleen meer kosten dan verdiend (AC% − EV% > 0): t/m 5 procentpunt groen, t/m 8 oranje, daarboven rood. Meer verdiend dan uitgegeven is groen, met de naald op 0.

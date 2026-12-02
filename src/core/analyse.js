@@ -74,11 +74,19 @@ export function urenPerFunctie(p, nr = p.meta.peilperiode) {
   return [...uit.values()].filter((x) => x.begroot > 0.005 || x.geschreven > 0.005);
 }
 
-/** Signaal op het verschil (procentpunten van het budget) tussen de toename van AC en van EV: < 5 groen, 5–8 oranje, > 8 rood. */
+/**
+ * Signaal op AC% − EV% (procentpunten van het budget): alleen meer kosten dan verdiend telt.
+ * T/m 5 groen, t/m 8 oranje, daarboven rood; meer verdiend dan uitgegeven is groen.
+ */
 export function mutatieSignaal(verschil) {
   if (verschil == null) return null;
-  const v = Math.round(Math.abs(verschil) * 1e6) / 1e6; // afronden: 5,0% telt als 5%, ook na rekenen met kommagetallen
-  return v < 0.05 ? 'groen' : v <= 0.08 ? 'oranje' : 'rood';
+  const v = Math.round(verschil * 1e6) / 1e6; // afronden: 5,0% telt als 5%, ook na rekenen met kommagetallen
+  return v <= 0.05 ? 'groen' : v <= 0.08 ? 'oranje' : 'rood';
+}
+
+/** Afgesloten periodes (oplopend): alleen die geven een betrouwbaar beeld van de toename t.o.v. de vorige periode. */
+export function afgeslotenPeriodes(p) {
+  return p.periodestanden.map((s) => s.nr).sort((a, b) => a - b);
 }
 
 /**

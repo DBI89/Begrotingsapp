@@ -1,7 +1,7 @@
 // Subtab Analyse onder Inzichten: planning per activiteit (gepland, gereed, verwachte uitloop), resultaat per activiteit
 // (budget + pijplijn − prognose einde werk) en uren per functie (begroot naast geschreven). Inline SVG, zonder bibliotheek.
 import { h, whenVisible, fmtDate } from '../ui.js';
-import { planningPerActiviteit, resultaatPerActiviteit, urenPerFunctie, periodeMutaties } from '../../core/analyse.js';
+import { planningPerActiviteit, resultaatPerActiviteit, urenPerFunctie, periodeMutaties, afgeslotenPeriodes } from '../../core/analyse.js';
 import { peildatum } from '../../core/model.js';
 import { toMs } from '../../core/dates.js';
 import { fmtEuro, fmtGetal, fmtProcent } from '../invoer.js';
@@ -121,12 +121,12 @@ export function functieGrafiek(p) {
   return h('div', { class: 'grafiek' }, svg);
 }
 
-/** Kleine signaleringsmeter: 0–12 procentpunt verschil, zones groen < 5, oranje 5–8, rood > 8; naald op de waarde. */
+/** Kleine signaleringsmeter: 0–12 procentpunt meer kosten dan verdiend, zones groen t/m 5, oranje t/m 8, rood daarboven; naald op de waarde (minder kosten = 0). */
 function signaalMeter(verschil, signaal) {
   const W = 52, H = 30, cx = 26, cy = 27, r = 20, MAX = 0.12;
   const punt = (v, rr) => { const a = Math.PI * (1 - Math.max(0, Math.min(1, v / MAX))); return [cx + rr * Math.cos(a), cy - rr * Math.sin(a)]; };
   const boog = (a, b) => { const [x1, y1] = punt(a, r), [x2, y2] = punt(b, r); return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${r} ${r} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
-  const v = Math.abs(verschil ?? 0);
+  const v = Math.max(0, verschil ?? 0);
   const [nx, ny] = punt(v, r + 2);
   return s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'sig-meter', role: 'img', 'aria-label': `signaal ${signaal}` },
     s('path', { d: boog(0, 0.05), class: 'z-groen' }), s('path', { d: boog(0.05, 0.08), class: 'z-oranje' }), s('path', { d: boog(0.08, MAX), class: 'z-rood' }),
@@ -134,9 +134,8 @@ function signaalMeter(verschil, signaal) {
 }
 
 /** Tabel: toename EV en AC per activiteit t.o.v. de vorige periode, met signaal op het verschil. */
-export function mutatieTabel(p) {
-  const m = periodeMutaties(p);
-  if (m.nr <= 1) return h('p', { class: 'muted' }, 'Pas vanaf periode 2 is er een vorige periode om mee te vergelijken.');
+export function mutatieTabel(p, nr) {
+  const m = periodeMutaties(p, nr);
   const pct = (v) => (v == null ? '–' : `${v < 0 ? '−' : ''}${fmtGetal(Math.abs(v) * 100, 1)}%`);
   const pp = (v) => (v == null ? '–' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${fmtGetal(Math.abs(v) * 100, 1)}`);
   const rij = (r, totaal = false) => h('tr', { class: totaal ? 'totaal' : '', 'data-code': r.code || 'totaal' },
@@ -144,9 +143,9 @@ export function mutatieTabel(p) {
     h('td', { class: 'num scheid', 'data-k': 'dEv' }, fmtEuro(r.dEv)), h('td', { class: 'num', 'data-k': 'pEv' }, pct(r.pEv)),
     h('td', { class: 'num scheid', 'data-k': 'dAc' }, fmtEuro(r.dAc)), h('td', { class: 'num', 'data-k': 'pAc' }, pct(r.pAc)),
     h('td', { class: `num scheid k-${r.signaal || 'leeg'}`, 'data-k': 'verschil' }, pp(r.verschil)),
-    h('td', { class: 'sig', 'data-k': 'signaal', 'data-signaal': r.signaal || '', title: r.signaal ? `${r.signaal}: verschil ${pp(r.verschil)} procentpunt` : 'geen budget' }, r.signaal ? signaalMeter(r.verschil, r.signaal) : ''));
+    h('td', { class: 'sig-cel', 'data-k': 'signaal', 'data-signaal': r.signaal || '', title: r.signaal ? `${r.signaal}: verschil ${pp(r.verschil)} procentpunt` : 'geen budget' }, r.signaal ? signaalMeter(r.verschil, r.signaal) : ''));
   return h('div', {},
-    m.rijen.length ? null : h('p', { class: 'muted' }, `Geen veranderingen in EV of AC tussen periode ${m.vorige} en ${m.nr}.`),
+    m.rijen.length ? null : h('p', { class: 'muted' }, `Geen veranderingen in EV of AC in periode ${m.nr}.`),
     h('div', { class: 'tabel-wrap', style: { maxHeight: 'none' } }, h('table', { class: 'tb geen-sticky mutaties', id: 'an-mutaties' },
       h('thead', {},
         h('tr', {}, h('th', { colspan: 2 }), h('th', { colspan: 2, class: 'num scheid' }, 'Toename EV'), h('th', { colspan: 2, class: 'num scheid' }, 'Toename AC'), h('th', { colspan: 2, class: 'scheid' }, 'Signaal')),
@@ -158,8 +157,23 @@ export function mutatieTabel(p) {
 }
 
 export function mountAnalyse(view, store) {
+  let mutPeriode = null; // gekozen afgesloten periode; null = de laatst afgesloten
   const pad = h('div', { class: 'pad', style: { maxWidth: '1400px', display: 'flex', flexDirection: 'column', gap: '14px' } });
   view.append(pad);
+  // Alleen afgesloten periodes: een open periode geeft een scheef beeld (uren of voortgang nog niet compleet).
+  function mutatieKaart(p) {
+    const afgesloten = afgeslotenPeriodes(p);
+    if (!afgesloten.includes(mutPeriode)) mutPeriode = afgesloten.at(-1) ?? null;
+    const kop = (nr) => (nr === 1 ? 'Start → periode 1' : `Periode ${nr - 1} → ${nr}`);
+    const keuze = h('select', { id: 'an-mutperiode', disabled: !afgesloten.length, onchange: (e) => { mutPeriode = Number(e.target.value); render(); } },
+      [...afgesloten].reverse().map((nr) => h('option', { value: nr, selected: nr === mutPeriode }, kop(nr))));
+    return h('div', { class: 'kaart', id: 'an-mutatiekaart' },
+      h('div', { class: 'sv-kop' }, h('h3', {}, 'Toename EV en AC per periode'), h('label', { class: 'toggle' }, 'Periode ', keuze)),
+      h('p', { class: 'muted klein' }, 'Toename van de verdiende waarde (EV) en de kosten (AC) ten opzichte van de vorige periode, in euro en als % van het budget van de activiteit. '
+        + 'Alleen afgesloten periodes. Signaal als er meer kosten gemaakt zijn dan verdiend (AC% − EV%): groen t/m 5 procentpunt, oranje t/m 8, rood daarboven. Alleen activiteiten met een verandering.'),
+      mutPeriode == null ? h('p', { class: 'muted', id: 'an-geen-afgesloten' }, 'Nog geen afgesloten periodes. Sluit een periode af om de toename te zien.') : mutatieTabel(p, mutPeriode));
+  }
+
   const render = whenVisible(view, () => {
     const p = store.get();
     const plan = planningGrafiek(p);
@@ -170,10 +184,7 @@ export function mountAnalyse(view, store) {
         legenda([{ label: 'Geplande looptijd', kleur: 'var(--an-gepland)' }, { label: 'Gereed', kleur: 'var(--r-ev)' }, { label: 'Verwachte uitloop', kleur: 'var(--bad)' }]),
         plan.svg,
         plan.zonder.length ? h('p', { class: 'muted klein', id: 'an-zonder' }, `Zonder geldige planning (geen start/eind, of eind vóór start): ${plan.zonder.map((r) => r.code).join(', ')}.`) : null),
-      h('div', { class: 'kaart', id: 'an-mutatiekaart' }, h('h3', {}, `EV en AC: periode ${Math.max(1, p.meta.peilperiode - 1)} → ${p.meta.peilperiode}`),
-        h('p', { class: 'muted klein' }, 'Toename van de verdiende waarde (EV) en de kosten (AC) ten opzichte van de vorige periode, in euro en als % van het budget van de activiteit. '
-          + 'Signaal op het verschil tussen beide percentages: groen < 5 procentpunt, oranje 5–8, rood > 8. Alleen activiteiten met een verandering.'),
-        mutatieTabel(p))),
+      mutatieKaart(p)),
       h('div', { class: 'an-grid' },
         h('div', { class: 'kaart' }, h('h3', {}, 'Resultaat per activiteit'),
           h('p', { class: 'muted klein' }, 'Budget + pijplijn − prognose einde werk. Rood = verwacht verlies. Alleen activiteiten met kosten of een afwijking.'),

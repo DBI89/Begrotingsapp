@@ -15,23 +15,31 @@ test('Analyse: planning en het vak EV/AC per periode naast elkaar', async () => 
   assert.ok(a.width < 900, 'planning is kleiner dan de volle breedte');
 });
 
-test('peilperiode 12: toename EV per activiteit in euro en % van het budget, met signaal', async () => {
-  assert.match(await page.textContent('#an-mutatiekaart h3'), /periode 11 → 12/);
-  assert.equal(await cel('1.3.3', 'dEv'), '€ 8.514');
-  assert.equal(await cel('1.3.3', 'pEv'), '40,0%');
-  assert.equal(await cel('1.3.3', 'dAc'), '€ 0');
-  assert.equal(await page.getAttribute('#an-mutaties tr[data-code="1.3.3"] td[data-k=signaal]', 'data-signaal'), 'rood');
-  assert.equal(await page.getAttribute('#an-mutaties tr[data-code="1.3.2"] td[data-k=signaal]', 'data-signaal'), 'oranje', 'precies 5 procentpunt = oranje');
-  assert.equal(await page.getAttribute('#an-mutaties tr[data-code="2.1.1"] td[data-k=signaal]', 'data-signaal'), 'oranje');
-  assert.equal(await page.locator('#an-mutaties tr[data-code="1.3.3"] svg.sig-meter line.naald').count(), 1);
-});
-
-test('peilperiode 11: toename AC (gelijk aan het bonverzoek van periode 11) en groen onder 5 procentpunt', async () => {
-  await page.selectOption('#peilperiode', '11');
-  await tab(page, 'analyse');
-  assert.equal(await cel('totaal', 'dAc'), '€ 33.674');
+test('alleen afgesloten periodes te kiezen; standaard de laatst afgesloten (10 → 11)', async () => {
+  const opties = await page.$$eval('#an-mutperiode option', (o) => o.map((x) => x.value));
+  assert.deepEqual(opties, ['11', '10', '9', '8', '7', '6', '5', '4', '3', '2', '1'], 'open peilperiode 12 staat er niet bij');
+  assert.equal(await cel('totaal', 'dAc'), '€ 33.674', 'gelijk aan het bonverzoek van periode 11');
   assert.equal(await cel('1.3.2', 'verschil'), '+3,7');
   assert.equal(await page.getAttribute('#an-mutaties tr[data-code="1.3.2"] td[data-k=signaal]', 'data-signaal'), 'groen');
+  assert.equal(await page.getAttribute('#an-mutaties tr[data-code="1.3.3"] td[data-k=signaal]', 'data-signaal'), 'rood');
+});
+
+test('wisselen van periode; meer verdiend dan uitgegeven is groen', async () => {
+  const waarden = [];
+  for (const nr of ['10', '9', '8', '7']) {
+    await page.selectOption('#an-mutperiode', nr);
+    const rijen = await page.$$eval('#an-mutaties tbody tr[data-code]:not([data-code=totaal])', (t) => t.map((x) => ({
+      v: x.querySelector('td[data-k=verschil]').textContent, s: x.querySelector('td[data-k=signaal]').dataset.signaal })));
+    waarden.push(...rijen);
+  }
+  assert.ok(waarden.some((x) => x.v.startsWith('−')), 'er is een periode met meer verdiend dan uitgegeven');
+  for (const x of waarden.filter((y) => y.v.startsWith('−'))) assert.equal(x.s, 'groen', x.v);
+});
+
+test('na heropenen van periode 11 is die niet meer te kiezen', async () => {
+  await page.evaluate(() => window.__begrotingsapp.store.mutate('x', (p) => { p.periodestanden.pop(); }));
+  const opties = await page.$$eval('#an-mutperiode option', (o) => o.map((x) => x.value));
+  assert.equal(opties[0], '10');
 });
 
 test('geen fouten in de console', () => assert.deepEqual(errors, []));
