@@ -100,3 +100,16 @@ test('historische fasecodes volgen de Planningsapp: AF en OF worden FO', async (
   const { FASE_HISTORIE } = await import('../src/core/lijsten.js');
   assert.deepEqual(FASE_HISTORIE, { AF: 'FO', OF: 'FO' });
 });
+
+test('nieuw project: functies met de standaardomschrijvingen uit het voorbeeld, tarieven leeg (0)', async () => {
+  const { createProject } = await import('../src/core/model.js');
+  const { STANDAARD_FUNCTIES } = await import('../src/core/lijsten.js');
+  const p = createProject({ projectnummer: '001234', startdatum: '2027-01-04' });
+  assert.equal(p.functies.length, 15);
+  assert.equal(p.functies[0].naam, 'Werkstudent');
+  assert.equal(p.functies[11].naam, 'Ontwerpmanager');
+  assert.deepEqual(p.functies.map((f) => f.naam), STANDAARD_FUNCTIES);
+  assert.ok(p.functies.every((f) => f.tarief === 0));
+  p.functies[0].naam = 'Stagiair';
+  assert.equal(createProject({ projectnummer: '1', startdatum: '2027-01-04' }).functies[0].naam, 'Werkstudent', 'aanpassen raakt de standaard niet');
+});

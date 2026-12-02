@@ -38,3 +38,21 @@ export const SOORT_WIJZIGING = ['intern', 'extern'];
 
 export const NIVEAUS = ['', 'Project', 'Werkdomein', 'Werkpakket', 'Activiteit', 'Begrotingsregel'];
 export const AANTAL_FUNCTIES = 15;
+/** Standaardomschrijvingen van de functies (uit het VBG-voorbeeld) voor een nieuw project; per project te bewerken. Tarieven vul je zelf in. */
+export const STANDAARD_FUNCTIES = [
+  'Werkstudent',
+  'Project ingenieur',
+  'Jr. Adviseur | Jr. Constructeur | Jr. Ontwerper | Jr. Geotechnisch adviseur | Jr. Ontwerp coördinator | Jr. 4D BIM-Werkvoorbereider',
+  'Adviseur | Ontwerper | Ontwerp coördinator | 4D BIM-Werkvoorbereider',
+  'Sr. Ontwerper | Sr. 4D BIM-Werkvoorbereider',
+  'Constructeur | Geotechnisch adviseur | Sr. Ontwerp coördinator (HBO +8jr)',
+  'Sr. Adviseur | Hoofdontwerper',
+  'Sr. Constructeur | Sr. Ontwerp coördinator (HBO +12jr)',
+  'Ontwerpleider | Verkeersmanager | Verkeersveiligheidsauditor',
+  'Specialist',
+  'Hoofdconstructeur | Sr. Geotechnisch adviseur | Sr. Ontwerpleider',
+  'Ontwerpmanager',
+  'Registerontwerper | Raadgevend ingenieur | Sr. Ontwerpmanager',
+  '',
+  ''
+];
