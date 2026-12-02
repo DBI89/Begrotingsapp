@@ -464,3 +464,11 @@ Bron: overdracht "ramen met bandbreedtes".
 - Aanpassing 2026-12-02:
   - Het vak heeft een eigen periodekeuze met alleen afgesloten periodes, standaard de laatst afgesloten. Een open periode geeft een scheef beeld.
   - Het signaal telt alleen meer kosten dan verdiend (AC% − EV% > 0): t/m 5 procentpunt groen, t/m 8 oranje, daarboven rood. Meer verdiend dan uitgegeven is groen, met de naald op 0.
+
+### Tabbladindeling (2026-12-02)
+- Hoofdtabbladen: Project · Begroting · Ontwerpbudget · **Administratie** · Overzicht · Dashboard · Inzichten · Controles.
+- **Administratie** (voorheen Registraties) bundelt Uren (AFAS) · Voortgang invoeren · Wijzigingen · Facturen · Bonverzoek. Het tabblad Facturatie vervalt.
+- **Begroting:** Activiteitbegroting · Productbegroting · Stafbegroting · Samenvatting begroting · Versies (Versies als laatste).
+- **Inzichten:** Analyse (eerste) · Budgetbesteding · Capaciteit · Termijnen.
+- **Scope** heeft geen eigen tabblad meer. Je opent het met de knop "Scope bewerken" (of "Scope bekijken" bij een gekoppeld scopebestand) onder Project › Koppelingen. Het tabblad Project blijft dan gemarkeerd; "← Project" gaat terug. Doorklikken vanuit Controles werkt zoals voorheen.
+- **Ontwerpbudget** toont bovenin de samenvatting van de begroting (beoogd, onvoorzien, risico, totaal), alleen-lezen, met een link naar Samenvatting begroting.

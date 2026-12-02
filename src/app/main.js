@@ -15,7 +15,7 @@ import { mountFacturatie, mountWijzigingen } from './views/registers.js';
 import { mountOverzicht } from './views/overzicht.js';
 import { mountDashboard } from './views/dashboard.js';
 import { maakRapportage, mountRapport } from './rapport.js';
-import { toonTab, registreer } from './navigatie.js';
+import { toonTab, registreer, registreerOnder } from './navigatie.js';
 import { mountOntwerpbudget } from './views/ontwerpbudget.js';
 import { mountBesteed } from './views/besteed.js';
 import { mountStaf } from './views/staf.js';
@@ -57,9 +57,12 @@ function renderBanner() {
 store.subscribe(renderBanner);
 renderBanner();
 // Subtabbladen eerst aanmaken: de schermen hieronder mounten in view-uren, view-voortgang, enz.
-mountSubtabs(document.getElementById('view-registraties'), [['uren', 'Uren (AFAS)'], ['voortgang', 'Voortgang invoeren'], ['wijzigingen', 'Wijzigingen']]);
-mountSubtabs(document.getElementById('view-facturatie'), [['facturen', 'Facturen'], ['bonverzoek', 'Bonverzoek']]);
-mountSubtabs(document.getElementById('view-inzichten'), [['budgetbesteding', 'Budgetbesteding'], ['capaciteit', 'Capaciteit'], ['termijnen', 'Termijnen'], ['analyse', 'Analyse']]);
+mountSubtabs(document.getElementById('view-administratie'), [
+  ['uren', 'Uren (AFAS)'], ['voortgang', 'Voortgang invoeren'], ['wijzigingen', 'Wijzigingen'], ['facturen', 'Facturen'], ['bonverzoek', 'Bonverzoek'],
+]);
+mountSubtabs(document.getElementById('view-inzichten'), [['analyse', 'Analyse'], ['budgetbesteding', 'Budgetbesteding'], ['capaciteit', 'Capaciteit'], ['termijnen', 'Termijnen']]);
+// Scope heeft geen eigen tabblad meer: te openen via Project › Koppelingen; het tabblad Project blijft dan gemarkeerd.
+registreerOnder('scope', 'project');
 mountFileIO(store);
 mountRapport();
 mountBalk(store);
@@ -67,7 +70,7 @@ mountProject(document.getElementById('view-project'), store);
 mountScope(document.getElementById('view-scope'), store);
 // Begroting met subtabbladen: activiteit (leidend), versies, product, staf en de samenvatting (met raming en vergelijking).
 const sub = mountSubtabs(document.getElementById('view-begroting'), [
-  ['activiteit', 'Activiteitbegroting'], ['versies', 'Versies'], ['product', 'Productbegroting'], ['staf', 'Stafbegroting'], ['samenvatting', 'Samenvatting begroting'],
+  ['activiteit', 'Activiteitbegroting'], ['product', 'Productbegroting'], ['staf', 'Stafbegroting'], ['samenvatting', 'Samenvatting begroting'], ['versies', 'Versies'],
 ]);
 mountBegroting(sub.activiteit, store);
 mountProducten(sub.product, store);

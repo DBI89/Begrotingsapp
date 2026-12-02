@@ -9,7 +9,7 @@ after(async () => browser?.close());
 
 test('6: Ontwerpbudget staat direct na Begroting', async () => {
   const tabs = await page.$$eval('.tab', (t) => t.map((x) => x.dataset.tab));
-  assert.deepEqual(tabs.slice(0, 4), ['project', 'scope', 'begroting', 'ontwerpbudget']);
+  assert.deepEqual(tabs.slice(0, 3), ['project', 'begroting', 'ontwerpbudget']);
 });
 
 test('1: een keuzecel opent direct bij aanklikken', async () => {

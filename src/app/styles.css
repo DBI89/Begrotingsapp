@@ -558,3 +558,5 @@ table.mutaties td.sig-cel{padding:0 6px;width:62px;min-width:62px}
 table.mutaties{width:100%}
 table.mutaties td:nth-child(2){max-width:140px;overflow:hidden;text-overflow:ellipsis}
 table.mutaties th,table.mutaties td{padding-left:5px;padding-right:5px}
+.ob-samenvatting{margin-bottom:14px}
+.linkknop{border:0;background:none;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}

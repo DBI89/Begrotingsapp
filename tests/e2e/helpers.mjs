@@ -30,8 +30,10 @@ export async function importeerVbg(page) {
 }
 
 /** Subtabbladen en hun hoofdtab: een test opent ze via de hoofdtab. */
-const SUBTAB = { uren: 'registraties', voortgang: 'registraties', wijzigingen: 'registraties', budgetbesteding: 'inzichten', capaciteit: 'inzichten', termijnen: 'inzichten', analyse: 'inzichten', facturen: 'facturatie', bonverzoek: 'facturatie' };
+const SUBTAB = { uren: 'administratie', voortgang: 'administratie', wijzigingen: 'administratie', facturen: 'administratie', bonverzoek: 'administratie', budgetbesteding: 'inzichten', capaciteit: 'inzichten', termijnen: 'inzichten', analyse: 'inzichten' };
 export async function tab(page, naam) {
+  // Scope heeft geen eigen tabblad: via de knop onder Project › Koppelingen.
+  if (naam === 'scope') { await page.click('.tab[data-tab=project]'); return page.click('#knop-scope'); }
   const ouder = SUBTAB[naam];
   if (!ouder) return page.click(`.tab[data-tab=${naam}]`);
   await page.click(`.tab[data-tab=${ouder}]`);

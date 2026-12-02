@@ -45,7 +45,7 @@ test('meters: normzones op de meter en een streep dwars op de boog bij 1,0', asy
 test('Wijzigingen staat onder Registraties', async () => {
   assert.equal(await page.locator('.tab[data-tab=wijzigingen]').count(), 0);
   await tab(page, 'wijzigingen');
-  assert.equal(await page.locator('#view-registraties #view-wijzigingen #wijzigingen').isVisible(), true);
+  assert.equal(await page.locator('#view-administratie #view-wijzigingen #wijzigingen').isVisible(), true);
 });
 
 test('geen fouten in de console', () => assert.deepEqual(errors, []));

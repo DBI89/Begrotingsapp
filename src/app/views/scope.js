@@ -7,7 +7,7 @@ import { exporteerScope, importeerScope } from '../../core/scope.js';
 import { FASE_CODES, NIVEAUS } from '../../core/lijsten.js';
 import { gekoppeldeUren } from '../../core/uren.js';
 import { download, pickFileFallback } from '../fileIO.js';
-import { registreer } from '../navigatie.js';
+import { registreer, toonTab } from '../navigatie.js';
 
 const vandaag = () => lokaleDatum();
 const inspring = (e) => ' '.repeat(Math.max(0, e.niveau - 1));
@@ -70,6 +70,8 @@ export function mountScope(view, store) {
   }
 
   const toolbar = h('div', { class: 'toolbar' },
+    h('button', { class: 'btn sm', id: 'scope-terug', title: 'Terug naar Project', onclick: () => toonTab('project') }, '← Project'),
+    h('span', { class: 'sep' }),
     knop('werkdomein', '+ Werkdomein', 'Nieuw werkdomein onder het project', () => voegToe(2)),
     knop('werkpakket', '+ Werkpakket', 'Nieuw werkpakket onder het geselecteerde werkdomein', () => voegToe(3)),
     knop('activiteit', '+ Activiteit', 'Nieuwe activiteit onder het geselecteerde werkpakket', () => voegToe(4)),

@@ -10,7 +10,7 @@ const cel = (code, k) => page.locator(`#termijnen tbody tr[data-code="${code}"] 
 
 test('Termijnen is een subtab van Inzichten, na Capaciteit', async () => {
   const subs = await page.$$eval('#view-inzichten .subtab', (t) => t.map((x) => x.dataset.sub));
-  assert.deepEqual(subs.slice(0, 3), ['budgetbesteding', 'capaciteit', 'termijnen']);
+  assert.deepEqual(subs, ['analyse', 'budgetbesteding', 'capaciteit', 'termijnen']);
 });
 
 test('termijnschema per periode met eerste en laatste periode', async () => {
