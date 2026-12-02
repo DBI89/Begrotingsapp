@@ -451,3 +451,13 @@ Bron: overdracht "ramen met bandbreedtes".
 - Nog niet getest: 5 (risico's) en 6 (voortgangsband). Het risicoregister en de doorrekening in de voortgang staan nog open.
 
 **Later:** risicoregister, prognoseband en kans binnen budget per peilperiode op het dashboard, kengetallen uit afgeronde projecten.
+
+### Inzichten › Analyse: EV en AC per periode (2026-12-02)
+- Indeling: Planning per activiteit en het nieuwe vak staan naast elkaar (vanaf 1200 px). De planning is compacter gemaakt; bij weinig ruimte krijgt niet elke maand een label.
+- Het nieuwe vak heet "EV en AC: periode n−1 → n". Per activiteit met een verandering staan erin:
+  - de toename van EV in euro en als % van het budget (BAC) van de activiteit;
+  - de toename van AC in euro en als % van het budget;
+  - het verschil AC% − EV% in procentpunten;
+  - een signaleringsmeter op het absolute verschil: groen < 5, oranje 5–8 (8 telt als oranje), rood > 8. De meter loopt van 0 tot 12, met de naald op de waarde.
+- Onderaan staat een totaalregel voor het project.
+- Afgesloten periodes gebruiken de bevroren stand.

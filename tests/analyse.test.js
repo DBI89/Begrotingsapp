@@ -36,3 +36,21 @@ test('uren per functie: begroot uit de FTE-mix, geschreven via de staflijst', ()
   assert.ok(u.some((x) => x.naam === NIET_IN_STAF && x.geschreven > 0));
   assert.equal(korteFunctie('Jr. Adviseur | Jr. Constructeur'), 'Jr. Adviseur');
 });
+
+test('periodemutaties: toename EV en AC t.o.v. de vorige periode, in euro en % van het budget, met signaal', async () => {
+  const { periodeMutaties, mutatieSignaal } = await import('../src/core/analyse.js');
+  const { standVoor } = await import('../src/core/periodes.js');
+  const { project: p } = laadVbg();
+  const m = periodeMutaties(p);
+  assert.equal(m.nr, 12);
+  const nu = standVoor(p, 12).stand, vorig = standVoor(p, 11).stand;
+  for (const r of m.rijen) {
+    bijna(r.dEv, nu.activiteiten[r.id].ev - vorig.activiteiten[r.id].ev, `${r.code} EV`);
+    bijna(r.dAc, nu.activiteiten[r.id].ac - vorig.activiteiten[r.id].ac, `${r.code} AC`);
+    bijna(r.verschil, r.pAc - r.pEv);
+  }
+  const root = p.elementen[0].id;
+  bijna(m.totaal.dAc, nu.elementen[root].ac - vorig.elementen[root].ac);
+  assert.ok(m.rijen.length > 0 && m.rijen.every((r) => Math.abs(r.dEv) > 0.5 || Math.abs(r.dAc) > 0.5));
+  assert.deepEqual([mutatieSignaal(0.049), mutatieSignaal(-0.05), mutatieSignaal(0.08), mutatieSignaal(0.081), mutatieSignaal(null)], ['groen', 'oranje', 'oranje', 'rood', null]);
+});

@@ -73,3 +73,32 @@ export function urenPerFunctie(p, nr = p.meta.peilperiode) {
   }
   return [...uit.values()].filter((x) => x.begroot > 0.005 || x.geschreven > 0.005);
 }
+
+/** Signaal op het verschil (procentpunten van het budget) tussen de toename van AC en van EV: < 5 groen, 5–8 oranje, > 8 rood. */
+export function mutatieSignaal(verschil) {
+  if (verschil == null) return null;
+  const v = Math.round(Math.abs(verschil) * 1e6) / 1e6; // afronden: 5,0% telt als 5%, ook na rekenen met kommagetallen
+  return v < 0.05 ? 'groen' : v <= 0.08 ? 'oranje' : 'rood';
+}
+
+/**
+ * Toename van EV en AC per activiteit tussen de vorige periode en de peilperiode, in euro en als percentage van het budget
+ * (BAC) van de activiteit. Verschil = AC% − EV%: positief betekent in deze periode meer uitgegeven dan verdiend.
+ * Afgesloten periodes gebruiken de bevroren stand (zoals Historie).
+ */
+export function periodeMutaties(p, nr = p.meta.peilperiode) {
+  const nu = standVoor(p, nr).stand;
+  const vorig = nr > 1 ? standVoor(p, nr - 1).stand : null;
+  const rij = (id, code, naam, g, v) => {
+    const dEv = g.ev - (v?.ev ?? 0), dAc = g.ac - (v?.ac ?? 0);
+    const pEv = g.bac ? dEv / g.bac : null, pAc = g.bac ? dAc / g.bac : null;
+    const verschil = pEv == null ? null : pAc - pEv;
+    return { id, code, naam, bac: g.bac, dEv, dAc, pEv, pAc, verschil, signaal: mutatieSignaal(verschil) };
+  };
+  const rijen = activiteiten(p)
+    .filter((a) => nu.activiteiten[a.id])
+    .map((a) => rij(a.id, korteCode(p, a.code), a.naam, nu.activiteiten[a.id], vorig?.activiteiten[a.id]))
+    .filter((r) => Math.abs(r.dEv) > 0.5 || Math.abs(r.dAc) > 0.5);
+  const root = p.elementen[0].id;
+  return { nr, vorige: nr - 1, rijen, totaal: rij(root, '', 'Totaal project', nu.elementen[root], vorig?.elementen[root]) };
+}
