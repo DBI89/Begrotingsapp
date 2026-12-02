@@ -523,3 +523,40 @@ table.bon-onder td.handtekening{height:42px}
 .an-svg rect.an-geschreven{fill:var(--r-ac)}
 .an-svg g.an-rij:hover text.an-label{fill:var(--ink)}
 table.tb.kop-wrap thead th{white-space:normal;line-height:1.2;vertical-align:bottom;padding-top:4px;padding-bottom:4px}
+/* Samenvatting begroting */
+.vgl-blok>.pad{padding:0}
+.sv-h2{font-size:16px;margin:6px 0 8px;color:var(--head)}
+.sv-kop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sv-kop h3{margin:0}
+.sv-kop .knoppen{display:flex;gap:8px}
+.sv-balk .tegel.sv-totaal{background:var(--accent-soft)}
+.sv-veld{display:flex;align-items:baseline;gap:4px}
+.sv-invoer{font:inherit;font-size:20px;font-weight:700;width:9ch;border:1px solid var(--line);border-radius:7px;padding:1px 6px;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
+#sv-risicopct{width:5ch}
+.sv-invoer:focus{outline:2px solid var(--accent);outline-offset:0}
+.sv-tabel .tabel-wrap{max-height:420px}
+table.tb td.afgeleid{color:var(--ink-3);font-style:italic}
+table.tb td.neg{color:var(--bad)}
+.sv-details summary{cursor:pointer;font-weight:600;color:var(--ink-2);font-size:13px;margin-top:4px}
+.sv-details .tabel-wrap{max-height:none;max-width:620px}
+.sv-resultaat h4{margin:10px 0 4px;font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em}
+.grafiek-svg rect.sv-staaf{fill:var(--r-fac);opacity:.75}
+.grafiek-svg line.sv-mark{stroke-width:1.5;stroke-dasharray:4 3}
+.grafiek-svg line.sv-bac{stroke:var(--ink)}
+.grafiek-svg line.sv-p50{stroke:var(--ink-3)}
+.grafiek-svg line.sv-pz{stroke:var(--bad)}
+.grafiek-svg text.sv-marklabel{fill:var(--ink-2);font-weight:600}
+/* Analyse: planning en periodemutaties naast elkaar */
+.an-top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:1200px){.an-top{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+table.mutaties td.sig-cel{padding:0 6px;width:62px;min-width:62px}
+.sig-meter{width:46px;height:auto;display:block}
+.sig-meter path{fill:none;stroke-width:6;stroke-linecap:butt}
+.sig-meter .z-groen{stroke:var(--good)}.sig-meter .z-oranje{stroke:var(--warn)}.sig-meter .z-rood{stroke:var(--bad)}
+.sig-meter .naald{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.sig-meter .naald-as{fill:var(--ink)}
+table.mutaties{width:100%}
+table.mutaties td:nth-child(2){max-width:140px;overflow:hidden;text-overflow:ellipsis}
+table.mutaties th,table.mutaties td{padding-left:5px;padding-right:5px}
+.ob-samenvatting{margin-bottom:14px}
+.linkknop{border:0;background:none;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}

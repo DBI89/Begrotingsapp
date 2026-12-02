@@ -7,6 +7,7 @@ import { SOORT_ONBEKEND } from './lijsten.js';
 import { voorspeldeVoortgang } from './planning.js';
 import { procentTot } from './voortgang.js';
 import { fmtPct } from './opmaak.js';
+import { invoerRaming, laatsteDoorrekening, tachtigProcentGroep, raming } from './raming.js';
 
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 
@@ -45,6 +46,11 @@ export function berekenControles(p, stand = berekenStand(p, p.meta.peilperiode))
   const dubbel = alleCodes.filter((c, i) => alleCodes.indexOf(c) !== i);
   const afw = afwijkingen(p);
   const afwPer = [...new Map(afw.map((x) => [`${x.nr}|${x.activiteitId}`, x])).values()];
+  const ramingInvoer = invoerRaming(p);
+  const tachtig = tachtigProcentGroep(ramingInvoer);
+  const laatste = laatsteDoorrekening(p);
+  // De 80%-controle alleen als er met bandbreedtes gewerkt wordt (anders zou elk project hier meldingen krijgen).
+  const ramingInGebruik = ramingInvoer.some((x) => x.bron) || raming(p).doorrekeningen.length > 0;
 
   return [
     controle(1, 'Activiteiten met een controlemelding', 'Overzicht, kolom Controle',
@@ -93,5 +99,12 @@ export function berekenControles(p, stand = berekenStand(p, p.meta.peilperiode))
       acts.map((a) => ({ a, plan: voorspeldeVoortgang(p, a, stand.nr), eigen: procentTot(p, a.id, stand.nr) ?? 0 }))
         .filter((x) => x.plan != null && Math.abs(x.eigen - x.plan) > 0.1 + 1e-9)
         .map((x) => ({ activiteitId: x.a.id, tekst: `${kort(x.a)}: ingevuld ${fmtPct(x.eigen)}, volgens planning ${fmtPct(x.plan)}` }))),
+    controle(16, 'Bandbreedte: L hoger dan T of U lager dan T', 'Begroting › Samenvatting begroting, kolommen L en U',
+      ramingInvoer.filter((x) => x.fouten.length).map((x) => ({ activiteitId: x.id, tekst: `${x.code} ${x.naam}: ${x.fouten.join(' en ')}` }))),
+    controle(17, 'Bandbreedte: activiteit in de 80%-groep van het budget zonder eigen L en U', 'Begroting › Samenvatting begroting',
+      ramingInGebruik ? ramingInvoer.filter((x) => tachtig.has(x.id) && x.bron !== 'import' && x.bron !== 'handmatig')
+        .map((x) => ({ activiteitId: x.id, tekst: `${x.code} ${x.naam}${x.bron === 'fase' ? ' (nu de standaardspreiding van de fase)' : ' (geen bandbreedte)'}` })) : []),
+    controle(18, 'Probabilistische raming: doorrekening verouderd', 'Begroting › Samenvatting begroting, Risicopot bepalen',
+      laatste?.verouderd ? [{ tekst: `Doorrekening van ${laatste.datum ?? 'onbekende datum'}: ${laatste.redenen.join('; ')}.` }] : []),
   ];
 }

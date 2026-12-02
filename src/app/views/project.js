@@ -1,4 +1,5 @@
 // Tabblad Project: projectgegevens, periodetabel, fasen, functies met tarieven en koppelingen.
+import { toonTab } from '../navigatie.js';
 import { h, whenVisible, toast, dialog, fmtDate, parseDateInput } from '../ui.js';
 import { mountTabel } from '../tabel.js';
 import { periodes, activiteiten } from '../../core/model.js';
@@ -124,7 +125,9 @@ export function mountProject(view, store) {
         pb ? h('button', { class: 'btn sm', onclick: () => wijzig('ontkoppelen', ontkoppelPlanning) }, 'Ontkoppelen') : null),
       h('p', {}, h('b', {}, 'Scope: '), sb
         ? `${sb.bestandsnaam}, gekoppeld op ${fmtDate(sb.gekoppeldOp)}. Werkdomeinen, werkpakketten en activiteiten zijn alleen-lezen.`
-        : 'eigen scope in deze app (tabblad Scope).'),
+        : 'eigen scope in deze app.'),
+      h('div', { class: 'row-actions' },
+        h('button', { class: 'btn sm', id: 'knop-scope', onclick: () => toonTab('scope') }, sb ? 'Scope bekijken' : 'Scope bewerken')),
     );
   }
 

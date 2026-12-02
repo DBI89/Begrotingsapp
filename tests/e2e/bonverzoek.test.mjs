@@ -12,8 +12,8 @@ before(async () => {
 after(async () => browser?.close());
 const txt = (sel) => page.locator(sel).textContent().then((s) => s.trim());
 
-test('Facturatie heeft subtabs Facturen en Bonverzoek', async () => {
-  assert.deepEqual(await page.$$eval('#view-facturatie .subtab', (t) => t.map((x) => x.dataset.sub)), ['facturen', 'bonverzoek']);
+test('Administratie heeft subtabs Facturen en Bonverzoek', async () => {
+  assert.deepEqual(await page.$$eval('#view-administratie .subtab', (t) => t.map((x) => x.dataset.sub)), ['uren', 'voortgang', 'wijzigingen', 'facturen', 'bonverzoek']);
   assert.equal(await page.locator('#view-facturen #facturatie').count(), 1, 'facturenregister in de subtab Facturen');
 });
 
@@ -65,13 +65,13 @@ test('PDF: overzicht met ondertekening en specificatie in de afdrukweergave', as
 });
 
 test('doorklikken vanuit Controles naar een factuur opent de subtab Facturen', async () => {
-  await page.click('#view-facturatie .subtab[data-sub=bonverzoek]');
+  await page.click('#view-administratie .subtab[data-sub=bonverzoek]');
   await page.evaluate(() => window.__begrotingsapp.store.mutate('x', (p) => { p.facturen[0].teControleren = true; p.facturen[0].opmerking = 'XYZ-controle'; }));
   await page.click('.tab[data-tab=controles]');
   const knop = page.locator('#view-controles button.item', { hasText: 'XYZ-controle' });
   if (!(await knop.isVisible())) await page.locator('#view-controles :text("Te controleren")').first().click().catch(() => {});
   await knop.first().click();
-  assert.equal(await page.locator('#view-facturatie.on #view-facturen.on').count(), 1);
+  assert.equal(await page.locator('#view-administratie.on #view-facturen.on').count(), 1);
 });
 
 test('geen fouten in de console', () => assert.deepEqual(errors, []));

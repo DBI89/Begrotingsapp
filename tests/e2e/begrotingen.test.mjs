@@ -10,7 +10,7 @@ after(async () => browser?.close());
 
 test('Begroting heeft subtabbladen; activiteit is de eerste en staat open; Staf is geen hoofdtab meer', async () => {
   const subs = await page.$$eval('#view-begroting .subtab', (t) => t.map((x) => x.dataset.sub));
-  assert.deepEqual(subs, ['activiteit', 'versies', 'product', 'staf', 'vergelijking']);
+  assert.deepEqual(subs, ['activiteit', 'product', 'staf', 'samenvatting', 'versies']);
   assert.match(await page.getAttribute('#view-begroting .subtab.on', 'data-sub'), /activiteit/);
   assert.equal(await page.locator('#begroting').isVisible(), true);
   assert.equal(await page.locator('.tab[data-tab=staf]').count(), 0);
@@ -50,12 +50,12 @@ test('staf als subtab', async () => {
 });
 
 test('vergelijking: per categorie de drie begrotingen naast elkaar', async () => {
-  await sub('vergelijking');
+  await sub('samenvatting');
   const mg = page.locator('#vgl-vakgebied tbody tr').filter({ hasText: 'Management/Coördinatie' });
   assert.equal((await mg.locator('td.activiteit').textContent()).trim(), '€ 77.469');
   assert.equal((await mg.locator('td.staf').textContent()).trim(), '€ 142.800');
   assert.equal((await mg.locator('td.verschilStaf').textContent()).trim(), '€ 65.331');
-  const ids = await page.$$eval('#view-begroting .sub-vergelijking table', (t) => t.map((x) => x.id));
+  const ids = await page.$$eval('#view-begroting .sub-samenvatting .vgl-blok table', (t) => t.map((x) => x.id));
   assert.deepEqual(ids, ['vgl-fase', 'vgl-werkpakket', 'vgl-vakgebied', 'vgl-specialisme']);
   assert.equal((await page.locator('#vgl-fase tbody tr').filter({ hasText: 'Voorlopig ontwerp' }).locator('td.staf').textContent()).trim(), '–');
 });

@@ -26,8 +26,8 @@ async function controleer(sel, eersteBedrag) {
 
 test('1: Vergelijking – kolommen uitgelijnd, bedragkolommen even breed', async () => {
   await tab(page, 'begroting');
-  await page.click('#view-begroting .subtab[data-sub=vergelijking]');
-  await controleer('#view-begroting .sub-vergelijking table', 2);
+  await page.click('#view-begroting .subtab[data-sub=samenvatting]');
+  await controleer('#view-begroting .sub-samenvatting .vgl-blok table', 2);
 });
 
 test('2: Budgetbesteding – kolommen uitgelijnd, bedragkolommen even breed', async () => {
@@ -40,8 +40,8 @@ test('Ontwerpbudget en Vergelijking: twee tabellen naast elkaar op een breed sch
   const lefts = await page.$$eval('#view-ontwerpbudget table', (t) => [...new Set(t.map((x) => Math.round(x.getBoundingClientRect().left)))]);
   assert.equal(lefts.length, 2, 'twee kolommen');
   await tab(page, 'begroting');
-  await page.click('#view-begroting .subtab[data-sub=vergelijking]');
-  const l2 = await page.$$eval('#view-begroting .sub-vergelijking table', (t) => [...new Set(t.map((x) => Math.round(x.getBoundingClientRect().left)))]);
+  await page.click('#view-begroting .subtab[data-sub=samenvatting]');
+  const l2 = await page.$$eval('#view-begroting .sub-samenvatting .vgl-blok table', (t) => [...new Set(t.map((x) => Math.round(x.getBoundingClientRect().left)))]);
   assert.equal(l2.length, 2, 'twee kolommen');
 });
 
