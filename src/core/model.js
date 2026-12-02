@@ -1,7 +1,7 @@
 // Gegevensmodel: project met een geordende, platte lijst elementen (niveau 1–4) en begrotingsregels (niveau 5).
 // De code van een element wordt bij aanmaken vastgelegd en verschuift nooit (ontwerp §5.2, §7.1).
 import { addDays, toMs } from './dates.js';
-import { FASEN, AANTAL_FUNCTIES } from './lijsten.js';
+import { FASEN, AANTAL_FUNCTIES, STANDAARD_FUNCTIES } from './lijsten.js';
 
 export const MAX_NIVEAU_ELEMENT = 4;
 
@@ -23,7 +23,7 @@ export function createProject(meta = {}) {
   return {
     format: 'begroting', schemaVersion: 1, meta: m,
     fasen: FASEN.map((f) => ({ code: f.code, naam: f.naam, start: null, eind: null })),
-    functies: Array.from({ length: AANTAL_FUNCTIES }, (_, i) => ({ id: functieId(i + 1), naam: '', tarief: 0 })),
+    functies: Array.from({ length: AANTAL_FUNCTIES }, (_, i) => ({ id: functieId(i + 1), naam: STANDAARD_FUNCTIES[i] || '', tarief: 0 })),
     elementen: [project], begrotingsregels: [], staf: [], producten: [], begrotingsversies: [], voortgang: {}, uren: null, urenAanvullingen: {},
     facturen: [], wijzigingen: [], periodestanden: [], scopeBron: null, planningBron: null, lock: null,
   };
