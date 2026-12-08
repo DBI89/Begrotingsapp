@@ -6,7 +6,7 @@ import { addElement, removeElement, korteCode, elementById, regelsVan } from '..
 import { exporteerScope, importeerScope } from '../../core/scope.js';
 import { FASE_CODES, NIVEAUS } from '../../core/lijsten.js';
 import { gekoppeldeUren } from '../../core/uren.js';
-import { download, pickFileFallback } from '../fileIO.js';
+import { download, pickFileFallback, inPortaal } from '../fileIO.js';
 import { registreer, toonTab } from '../navigatie.js';
 
 const vandaag = () => lokaleDatum();
@@ -55,6 +55,7 @@ export function mountScope(view, store) {
   }
 
   async function bijwerken() {
+    if (inPortaal()) { toast('De scope komt uit het Projectportaal en wordt daar gewijzigd.'); return; }
     const f = await pickFileFallback('.json');
     if (!f) return;
     try {
@@ -103,7 +104,12 @@ export function mountScope(view, store) {
   const render = whenVisible(view, () => {
     const sb = store.get().scopeBron;
     banner.hidden = !sb;
-    banner.textContent = sb ? `Scope komt uit ${sb.bestandsnaam} (gekoppeld op ${sb.gekoppeldOp}). Wijzigen gaat via de scopelijst; gebruik "Scope bijwerken uit bestand…".` : '';
+    // In het Projectportaal is de scope van het portaal; bijwerken uit een eigen scopebestand kan dan niet.
+    const bijwerkKnop = toolbar.querySelector('[data-scope=bijwerken]');
+    bijwerkKnop.hidden = inPortaal();
+    bijwerkKnop.style.display = inPortaal() ? 'none' : '';
+    if (sb && inPortaal()) banner.textContent = `Scope komt uit het Projectportaal (gekoppeld op ${sb.gekoppeldOp}). Werkdomeinen, werkpakketten en activiteiten wijzigen gaat via het portaal.`;
+    else banner.textContent = sb ? `Scope komt uit ${sb.bestandsnaam} (gekoppeld op ${sb.gekoppeldOp}). Wijzigen gaat via de scopelijst; gebruik "Scope bijwerken uit bestand…".` : '';
     tabel.teken();
   });
   store.subscribe(render);

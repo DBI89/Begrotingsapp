@@ -28,6 +28,9 @@ import { mountTermijnen } from './views/termijnen.js';
 import { mountBonverzoek } from './views/bonverzoek.js';
 import { mountAnalyse } from './views/analyse.js';
 import { mountControles } from './views/controles.js';
+import { verbindPortaal } from '../portaal/portaalClient.js';
+import { startInPortaal } from './portaal.js';
+import { inPortaal } from './fileIO.js';
 
 const store = createStore(createProject({ projectnummer: '000000', naam: 'Nieuw project', startdatum: lokaleDatum() }));
 window.__begrotingsapp = { store };
@@ -52,6 +55,7 @@ document.addEventListener('keydown', (e) => {
 function renderBanner() {
   const b = document.getElementById('banner');
   b.hidden = !store.isReadOnly();
+  if (store.isReadOnly() && inPortaal()) { b.textContent = 'Alleen lezen. De begroting in het portaal kon niet worden geladen; wijzigen en opslaan zijn uitgeschakeld. Peilperiode kiezen kan wel.'; return; }
   b.textContent = store.isReadOnly() ? 'Alleen lezen. Iemand anders heeft dit bestand open, of je koos voor alleen lezen. Wijzigen en opslaan zijn uitgeschakeld; peilperiode kiezen kan wel.' : '';
 }
 store.subscribe(renderBanner);
@@ -91,4 +95,8 @@ mountTermijnen(document.getElementById('view-termijnen'), store);
 mountAnalyse(document.getElementById('view-analyse'), store);
 mountControles(document.getElementById('view-controles'), store);
 registreer('overzicht', ({ activiteitId }) => activiteitId && overzicht.openActiviteit(activiteitId));
-offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });
+// Binnen het Projectportaal (context + structuur): begroting uit het portaal. Anders (null): zoals altijd, los bestand.
+verbindPortaal({ app: 'kosten' }).catch(() => null).then((portaal) => {
+  if (portaal) return startInPortaal(portaal, store);
+  return offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });
+});
