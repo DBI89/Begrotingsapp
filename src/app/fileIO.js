@@ -62,8 +62,15 @@ function backup() {
 }
 
 async function writePortaal() {
+  // pending pas definitief kwijt na een geslaagde opslag; mislukt het, dan blijft de wijziging openstaan
+  // (beforeunload waarschuwt, bewaarNu meldt false).
   pending = false;
-  await portaalOpslag(store.get()); // altijd de actuele stand op het moment van schrijven
+  try {
+    await portaalOpslag(store.get()); // altijd de actuele stand op het moment van schrijven
+  } catch (e) {
+    pending = true;
+    throw e;
+  }
   savedAt = new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
   updateLabel();
 }
@@ -314,7 +321,16 @@ export const inPortaal = () => portaalModus;
 export function planPortaalOpslag() { if (portaalModus) scheduleSave(); }
 
 /** Openstaande wijzigingen direct bewaren (bijv. vóór teruggaan naar het portaal). */
-export const bewaarNu = () => flushSave();
+export async function bewaarNu() {
+  await flushSave();
+  return !pending;
+}
+
+/** Openstaande wijzigingen bewust laten vallen (gebruiker kiest "toch teruggaan"): geen waarschuwing bij weggaan. */
+export function vergeetOpenstaand() {
+  clearTimeout(saveTimer);
+  pending = false;
+}
 
 export function mountFileIO(theStore) {
   store = theStore;

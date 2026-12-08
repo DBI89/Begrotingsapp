@@ -28,7 +28,7 @@ import { mountTermijnen } from './views/termijnen.js';
 import { mountBonverzoek } from './views/bonverzoek.js';
 import { mountAnalyse } from './views/analyse.js';
 import { mountControles } from './views/controles.js';
-import { verbindPortaal } from '../portaal/portaalClient.js';
+import { verbindPortaal, heeftPortaalContext, toonPortaalOnbereikbaar } from '../portaal/portaalClient.js';
 import { startInPortaal } from './portaal.js';
 import { inPortaal } from './fileIO.js';
 
@@ -98,5 +98,7 @@ registreer('overzicht', ({ activiteitId }) => activiteitId && overzicht.openActi
 // Binnen het Projectportaal (context + structuur): begroting uit het portaal. Anders (null): zoals altijd, los bestand.
 verbindPortaal({ app: 'kosten' }).catch(() => null).then((portaal) => {
   if (portaal) return startInPortaal(portaal, store);
+  // Vanuit het portaal geopend, maar het portaal is niet bereikbaar: niet terugvallen op voorbeeld of browserkopie.
+  if (heeftPortaalContext()) { toonPortaalOnbereikbaar(); return; }
   return offerRestore().then((hersteld) => { if (!hersteld) loadSample(); });
 });

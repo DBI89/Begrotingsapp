@@ -7,8 +7,26 @@ import { berekenStand } from '../core/voortgang.js';
 import { projectUitScope, koppelScope, waaromNietKoppelbaar } from '../core/portaalProject.js';
 import { bewaarInPortaal } from '../core/portaalSamenvatting.js';
 import { naarScope } from '../portaal/portaalClient.js';
-import { startPortaalModus, bewaarNu, planPortaalOpslag } from './fileIO.js';
+import { startPortaalModus, bewaarNu, planPortaalOpslag, vergeetOpenstaand } from './fileIO.js';
+import { toonTab } from './navigatie.js';
 import { zetPortaalFilter } from './portaalFilter.js';
+
+/**
+ * Vóór "← Portaal": openstaande wijzigingen bewaren. Mislukt dat, dan een dialoog in de pagina (alert/confirm zijn in
+ * het artifactvenster geblokkeerd): opnieuw proberen of toch teruggaan. Geeft true als de app terug mag.
+ */
+async function bewaarTerug() {
+  while (!(await bewaarNu())) {
+    const keuze = await dialog('Niet opgeslagen', h('p', {}, 'De laatste wijzigingen zijn niet in het Projectportaal opgeslagen. Ga je toch terug, dan gaan ze verloren.'), [
+      { label: 'Blijven', value: null },
+      { label: 'Toch teruggaan', value: 'terug', danger: true },
+      { label: 'Opnieuw proberen', value: 'opnieuw', primary: true },
+    ]);
+    if (keuze === 'terug') { vergeetOpenstaand(); return true; }
+    if (keuze !== 'opnieuw') return false;
+  }
+  return true;
+}
 
 /** @param {object} portaal resultaat van verbindPortaal  @param {object} store */
 export async function startInPortaal(portaal, store) {
@@ -35,7 +53,11 @@ export async function startInPortaal(portaal, store) {
   }
   const terug = h('button', { class: 'btn', title: 'Terug naar het Projectportaal', onclick: async () => {
     terug.disabled = true;
-    await bewaarNu();
+    try {
+      if (!(await bewaarTerug())) return;
+    } finally {
+      terug.disabled = false;
+    }
     portaal.terugNaarPortaal();
   } }, '← Portaal');
   document.querySelector('header.top .actions')?.prepend(terug);
@@ -75,5 +97,7 @@ export async function startInPortaal(portaal, store) {
     const object = s.objecten.find((o) => o.id === portaal.objectId);
     const codes = portaal.wbsCodesBinnenFilter() || new Set();
     zetPortaalFilter({ naam: object ? String(object.naam || object.code || '') : 'onbekend object', codes });
+    // Het filter is te zien op Overzicht (en Voortgang), niet op Project: daar beginnen.
+    toonTab('overzicht');
   }
 }

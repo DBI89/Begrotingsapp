@@ -27,7 +27,8 @@ const structuur = {
 const STRUCTUUR = { [`projecten/${PID}`]: structuur };
 const MET_BEGROTING = { ...STRUCTUUR, [`projecten/${PID}/appstaat/kosten-0`]: { deel: 0, totaal: 1, rev: 'r1', tekst: BEGROTING } };
 const SAM = `projecten/${PID}/samenvattingen/kosten`;
-const STAAT = `projecten/${PID}/appstaat/kosten-0`;
+const STAAT = `projecten/${PID}/appstaat/kosten`; // wijzer naar de actuele versie (Ruling 24)
+const OUD_STAAT = `projecten/${PID}/appstaat/kosten-0`; // oud formaat, wordt nog gelezen
 
 // Vóór de scripts van de app: context in sessionStorage en een geheugenadapter (inhoud zichtbaar als window.__docs).
 function injecteer({ docs, context }) {
@@ -37,7 +38,11 @@ function injecteer({ docs, context }) {
   window.__docs = map;
   window.__portaalTestAdapter = {
     async lees(p) { return map.has(p) ? JSON.parse(map.get(p)) : null; },
-    async schrijf(p, d) { map.set(p, JSON.stringify(d)); },
+    async schrijf(p, d) {
+      if (window.__faalSchrijf) throw new Error('opslag weg');
+      map.set(p, JSON.stringify(d));
+      window.__meld?.(p);
+    },
     async verwijder(p) { map.delete(p); },
     async lijst(c) {
       const diepte = c.split('/').length + 1;
@@ -62,12 +67,12 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-async function open({ docs = STRUCTUUR, objectId = null, context = true } = {}) {
+async function open({ docs = STRUCTUUR, objectId = null, context = true, hash = '' } = {}) {
   const page = await browser.newPage({ viewport: { width: 1500, height: 900 } });
   const fouten = [];
   page.on('pageerror', (e) => fouten.push(e.message));
   await page.addInitScript(injecteer, { docs, context: context ? { projectId: PID, objectId } : null });
-  await page.goto(`${basis}/apps/kosten.html`);
+  await page.goto(`${basis}/apps/kosten.html${hash}`);
   return { page, fouten };
 }
 const state = (page) => page.evaluate(() => window.__begrotingsapp.store.get());
@@ -107,7 +112,7 @@ test('met context, nog geen appstaat: nieuw project uit de structuur, geen besta
   await page.click('[data-scope=activiteit]');
   assert.equal((await state(page)).elementen.length, 34);
   await page.getByRole('button', { name: '← Portaal' }).click();
-  await page.waitForURL(`${basis}/index.html`);
+  await page.waitForURL(`${basis}/index.html#start`);
   assert.deepEqual(fouten, []);
   await page.close();
 });
@@ -183,7 +188,7 @@ test('portaalmodus schrijft geen browserkopie (begrotingsapp:backup), ook niet n
 });
 
 test('appstaat niet te laden: alleen lezen, portaallabel, geen browserkopie, geen bestandsacties, niets overschreven', async () => {
-  const kapot = { ...STRUCTUUR, [STAAT]: { deel: 0, totaal: 1, rev: 'r1', tekst: 'kapot' } };
+  const kapot = { ...STRUCTUUR, [OUD_STAAT]: { deel: 0, totaal: 1, rev: 'r1', tekst: 'kapot' } };
   const { page, fouten } = await open({ docs: kapot });
   await page.waitForSelector('dialog[open] .d-head:has-text("Begroting niet geladen")');
   await page.click('dialog[open] .d-foot button');
@@ -225,8 +230,11 @@ test('werkboekimport in het portaal: scope meteen weer gekoppeld en bewaard; opn
   }, PID, { timeout: 5000 });
   // bewaard in het portaal (de appstaat is in delen opgeslagen): de gekoppelde begroting met regels
   await page.waitForFunction((pid) => {
-    const delen = [...window.__docs].filter(([k]) => k.startsWith(`projecten/${pid}/appstaat/kosten-`)).map(([, v]) => JSON.parse(v));
-    if (!delen.length || delen.length !== delen[0].totaal) return false;
+    const w = window.__docs.get(`projecten/${pid}/appstaat/kosten`);
+    if (!w) return false;
+    const { rev, totaal } = JSON.parse(w);
+    const delen = [...window.__docs].filter(([k]) => k.startsWith(`projecten/${pid}/appstaat/kosten-${rev}-`)).map(([, v]) => JSON.parse(v));
+    if (delen.length !== totaal) return false;
     const p = JSON.parse(delen.sort((a, b) => a.deel - b.deel).map((d) => d.tekst).join(''));
     return p.meta.projectId === pid && p.scopeBron?.bestandsnaam === 'Projectportaal' && p.begrotingsregels.length > 0;
   }, PID, { timeout: 5000 });
@@ -301,6 +309,91 @@ test('zonder context: de app opent zoals nu (bestandsknoppen, geen portaalknop, 
   assert.deepEqual(Object.keys(await docs(page)), [`projecten/${PID}`]);
   assert.match(await page.textContent('#file-state'), /Niet opgeslagen/);
   assert.ok(await backupKopie(page), 'losse app bewaart wel een browserkopie');
+  assert.deepEqual(fouten, []);
+  await page.close();
+});
+
+// ---------- Eindreview ----------
+
+const waarschuwtBijWeggaan = (page) => page.evaluate(() => { const e = new Event('beforeunload', { cancelable: true }); window.dispatchEvent(e); return e.defaultPrevented; });
+async function laatOpslaanMislukken(page) {
+  await page.waitForFunction(() => window.__begrotingsapp.store.get().begrotingsregels.length > 0);
+  await wachtOpOpslag(page);
+  await page.waitForTimeout(200);
+  await page.evaluate(() => { window.__faalSchrijf = true; });
+  await page.evaluate(() => window.__begrotingsapp.store.mutate('wijziging', (p) => { p.wijzigingen[1].bedrag = 4321; }));
+  await page.getByRole('button', { name: '← Portaal' }).click();
+  await page.waitForSelector('dialog[open] .d-head:has-text("Niet opgeslagen")');
+}
+
+test('item 1: opslaan mislukt → "← Portaal" blijft met "Niet opgeslagen"; opnieuw proberen bewaart en gaat terug', async () => {
+  const { page, fouten } = await open({ docs: MET_BEGROTING });
+  const geschreven = [];
+  await page.exposeFunction('__meld', (p) => { geschreven.push(p); });
+  await laatOpslaanMislukken(page);
+  assert.equal(page.url(), `${basis}/apps/kosten.html`);
+  assert.equal(await waarschuwtBijWeggaan(page), true, 'beforeunload waarschuwt nog');
+  await page.click('dialog[open] .d-foot >> text=Opnieuw proberen');
+  await page.waitForSelector('dialog[open] .d-head:has-text("Niet opgeslagen")');
+  assert.equal(page.url(), `${basis}/apps/kosten.html`);
+  await page.evaluate(() => { window.__faalSchrijf = false; });
+  geschreven.length = 0;
+  await Promise.all([page.waitForURL(`${basis}/index.html#start`), page.click('dialog[open] .d-foot >> text=Opnieuw proberen')]);
+  assert.ok(geschreven.includes(STAAT), geschreven.join(','));
+  assert.deepEqual(fouten, []);
+  await page.close();
+});
+
+test('item 1: opslaan mislukt → "Toch teruggaan" gaat zonder opslaan terug', async () => {
+  const { page, fouten } = await open({ docs: MET_BEGROTING });
+  await laatOpslaanMislukken(page);
+  await Promise.all([page.waitForURL(`${basis}/index.html#start`), page.click('dialog[open] .d-foot >> text=Toch teruggaan')]);
+  assert.deepEqual(fouten, []);
+  await page.close();
+});
+
+test('item 5 en 10: met objectfilter start de app op Overzicht (filter zichtbaar); "← Portaal" gaat naar het object', async () => {
+  const { page, fouten } = await open({ docs: MET_BEGROTING, objectId: V.id });
+  await page.waitForFunction(() => window.__begrotingsapp.store.get().begrotingsregels.length > 0);
+  await page.locator('#view-overzicht .filterbalk').waitFor({ state: 'visible' });
+  assert.equal(await page.locator('.tab.on').getAttribute('data-tab'), 'overzicht');
+  assert.equal(await page.locator('#view-overzicht').evaluate((v) => v.classList.contains('on')), true);
+  await Promise.all([page.waitForURL(`${basis}/index.html#object-${V.id}`), page.getByRole('button', { name: '← Portaal' }).click()]);
+  assert.deepEqual(fouten, []);
+  await page.close();
+});
+
+test('item 5: zonder objectfilter blijft de starttab zoals nu', async () => {
+  const { page, fouten } = await open({ docs: MET_BEGROTING });
+  await page.waitForFunction(() => window.__begrotingsapp.store.get().begrotingsregels.length > 0);
+  await page.waitForTimeout(300);
+  const los = await open({ context: false });
+  await los.page.waitForTimeout(800);
+  assert.equal(await page.locator('.tab.on').getAttribute('data-tab'), await los.page.locator('.tab.on').getAttribute('data-tab'));
+  assert.deepEqual([...fouten, ...los.fouten], []);
+  await page.close(); await los.page.close();
+});
+
+test('item 3: context alleen in de hash → portaalmodus', async () => {
+  const { page, fouten } = await open({ docs: MET_BEGROTING, context: false, hash: `#p-${PID}` });
+  await wachtOpProject(page);
+  assert.match(await page.textContent('#file-state'), /^Projectportaal/);
+  assert.deepEqual(fouten, []);
+  await page.close();
+});
+
+test('item 3: context maar portaal niet bereikbaar → melding, geen voorbeeld of browserkopie', async () => {
+  const { page, fouten } = await open({ docs: {} });
+  const melding = page.locator('[role=alertdialog]', { hasText: 'Projectportaal niet bereikbaar' });
+  await melding.waitFor();
+  await page.waitForTimeout(500);
+  const p = await state(page);
+  assert.equal(p.meta.projectnummer, '000000', 'geen voorbeeldproject');
+  assert.equal(await page.locator('dialog[open]').count(), 0, 'geen herstelvraag');
+  assert.equal(await backupKopie(page), null);
+  assert.deepEqual(await docs(page), {});
+  assert.equal(await melding.getByRole('button', { name: 'Opnieuw proberen' }).count(), 1);
+  await Promise.all([page.waitForURL(`${basis}/index.html#start`), melding.getByRole('button', { name: '← Portaal' }).click()]);
   assert.deepEqual(fouten, []);
   await page.close();
 });
