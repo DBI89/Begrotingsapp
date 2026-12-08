@@ -2,12 +2,12 @@
 // portaal (niveau 1–4 alleen-lezen), opslaan via de client, bestandsknoppen weg, knop "← Portaal" en het filter op een object.
 import { h, toast, dialog } from './ui.js';
 import { lokaleDatum } from '../core/dates.js';
-import { parseProject, serializeProject } from '../core/storage.js';
+import { parseProject } from '../core/storage.js';
 import { berekenStand } from '../core/voortgang.js';
-import { projectUitScope, koppelScope } from '../core/portaalProject.js';
-import { maakSamenvatting } from '../core/portaalSamenvatting.js';
+import { projectUitScope, koppelScope, waaromNietKoppelbaar } from '../core/portaalProject.js';
+import { bewaarInPortaal } from '../core/portaalSamenvatting.js';
 import { naarScope } from '../portaal/portaalClient.js';
-import { startPortaalModus, bewaarNu } from './fileIO.js';
+import { startPortaalModus, bewaarNu, planPortaalOpslag } from './fileIO.js';
 import { zetPortaalFilter } from './portaalFilter.js';
 
 /** @param {object} portaal resultaat van verbindPortaal  @param {object} store */
@@ -42,15 +42,19 @@ export async function startInPortaal(portaal, store) {
 
   // Portaalmodus vóór het eerste store.set: geen browserkopie, bestand of lock. Bij een laadfout niets bewaren,
   // zodat de begroting in het portaal niet overschreven wordt.
+  // Een import van een ander project wordt geweigerd vóór hij de begroting vervangt.
   startPortaalModus(laadFout ? null : async (p) => {
-    await portaal.bewaarAppStaat(serializeProject(p));
-    await portaal.bewaarSamenvatting(maakSamenvatting(p, portaal.structuur));
-  });
+    if (!(await bewaarInPortaal(portaal, p))) toast('De samenvatting voor het portaal kon niet worden berekend en is niet bijgewerkt.', 6000);
+  }, { controleer: (p) => waaromNietKoppelbaar(p, scope) });
   if (laadFout) store.setReadOnly(true);
   store.set(project);
   if (laadFout) {
     await dialog('Begroting niet geladen', h('p', {}, `De begroting in het portaal kan niet worden geladen: ${laadFout.message} Wijzigen is uitgeschakeld.`));
-  } else if (scopeFout) toast(`De scope uit het portaal is niet gekoppeld: ${scopeFout.message}`, 8000);
+  } else {
+    if (scopeFout) toast(`De scope uit het portaal is niet gekoppeld: ${scopeFout.message}`, 8000);
+    // Eén opslag na de start: de (opnieuw gekoppelde) begroting en een actuele samenvatting staan dan in het portaal.
+    planPortaalOpslag();
+  }
 
   // Een nieuw project (werkboek- of scope-import) direct weer aan de scope van het portaal koppelen en bewaren,
   // zodat een volgende start op id/code koppelt en geen dubbele WBS-regels maakt.

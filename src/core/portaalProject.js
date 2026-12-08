@@ -12,15 +12,21 @@ export function projectUitScope(scope, datum) {
   return p;
 }
 
+/** Reden waarom een project niet aan de scope van het portaal te koppelen is (ander projectnummer), of null. */
+export function waaromNietKoppelbaar(p, scope) {
+  if (!scope.projectId || p.meta.projectId === scope.projectId) return null;
+  const nr = String(p.meta.projectnummer), portaalNr = String(scope.project?.nummer);
+  return nr === portaalNr ? null : `Dit project hoort bij project ${nr}, het portaal bij ${portaalNr}: een ander project.`;
+}
+
 /**
  * Project (opnieuw) aan de scope van het portaal koppelen: op id, dan op code; voegt toe en werkt bij, verwijdert niets.
  * Na een import (ander projectId, zelfde projectnummer) neemt het project het projectId van het portaal over.
  */
 export function koppelScope(p, scope, datum) {
-  if (scope.projectId && p.meta.projectId !== scope.projectId) {
-    if (String(p.meta.projectnummer) !== String(scope.project?.nummer)) throw new ScopeError('Dit project hoort bij een ander project dan het portaal.');
-    p.meta.projectId = scope.projectId;
-  }
+  const reden = waaromNietKoppelbaar(p, scope);
+  if (reden) throw new ScopeError(reden);
+  if (scope.projectId) p.meta.projectId = scope.projectId;
   return importeerScope(p, scope, { bestandsnaam: PORTAAL_BRON, datum });
 }
 

@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs';
 import { parseProject } from '../src/core/storage.js';
 import { berekenStand } from '../src/core/voortgang.js';
 import { exporteerScope } from '../src/core/scope.js';
-import { maakSamenvatting } from '../src/core/portaalSamenvatting.js';
-import { projectUitScope, koppelScope, elementenBinnenFilter, PORTAAL_BRON } from '../src/core/portaalProject.js';
+import { maakSamenvatting, bewaarInPortaal } from '../src/core/portaalSamenvatting.js';
+import { projectUitScope, koppelScope, elementenBinnenFilter, PORTAAL_BRON, waaromNietKoppelbaar } from '../src/core/portaalProject.js';
 import { laadVbg } from './helpers.js';
 
 const TEKST = readFileSync(new URL('../voorbeelden/vbg-gemalen.begroting.json', import.meta.url), 'utf8');
@@ -129,4 +129,32 @@ test('elementenBinnenFilter: het element met de code en alles eronder; niets erb
 test('exporteerScope van een gekoppeld project blijft de scope van het portaal', () => {
   const p = projectUitScope(SCOPE, '2026-12-08');
   assert.deepEqual(exporteerScope(p, 'x').elementen.map((e) => e.code), SCOPE.elementen.map((e) => e.code));
+});
+
+test('rekenfout: geen samenvatting (null) in plaats van nullen', () => {
+  const p = vbg();
+  p.meta.peilperiode = 999; // buiten de periodetabel: berekenStand faalt
+  assert.equal(maakSamenvatting(p, null, { nu: NU }), null);
+});
+
+test('bewaarInPortaal: appstaat altijd; samenvatting alleen als die te berekenen is', async () => {
+  const log = [];
+  const portaal = { bewaarAppStaat: async (t) => log.push(['staat', t.length > 0]), bewaarSamenvatting: async (s) => log.push(['sam', s.app]) };
+  assert.equal(await bewaarInPortaal(portaal, vbg()), true);
+  assert.deepEqual(log, [['staat', true], ['sam', 'kosten']]);
+  log.length = 0;
+  const kapot = vbg();
+  kapot.meta.peilperiode = 999;
+  assert.equal(await bewaarInPortaal(portaal, kapot), false);
+  assert.deepEqual(log, [['staat', true]]);
+});
+
+test('waaromNietKoppelbaar: ander projectnummer geweigerd, zelfde nummer (ander projectId) en eigen project toegestaan', () => {
+  assert.equal(waaromNietKoppelbaar(vbg(), SCOPE), null);
+  const { project: w } = laadVbg();
+  assert.equal(waaromNietKoppelbaar(w, SCOPE), null);
+  const ander = vbg();
+  ander.meta.projectId = 'x';
+  ander.meta.projectnummer = '000123';
+  assert.match(waaromNietKoppelbaar(ander, SCOPE), /000123.*000996/);
 });

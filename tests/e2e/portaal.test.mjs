@@ -142,10 +142,11 @@ test('met appstaat en filter Voorofsepolder: overzicht en voortgang tonen alleen
 test('na een wijziging: na 1 s appstaat en samenvatting in het portaal (uit de actuele stand); opnieuw openen geeft hetzelfde', async () => {
   const { page, fouten } = await open({ docs: MET_BEGROTING });
   await page.waitForFunction(() => window.__begrotingsapp.store.get().begrotingsregels.length > 0);
+  await wachtOpOpslag(page); // de opslag bij de start
   await page.evaluate(() => window.__begrotingsapp.store.mutate('wijziging', (p) => { p.wijzigingen[0].status = 'Goedgekeurd'; }));
-  assert.equal((await docs(page))[SAM], undefined, 'debounce: nog niet direct');
+  assert.equal((await docs(page))[SAM].wijzigingen[0].status, 'Pijplijn', 'debounce: nog niet direct');
   await page.evaluate(() => window.__begrotingsapp.store.mutate('wijziging', (p) => { p.wijzigingen[1].bedrag = 1234; }));
-  await wachtOpOpslag(page);
+  await page.waitForFunction((pad) => JSON.parse(window.__docs.get(pad)).wijzigingen[1].bedrag === 1234, SAM, { timeout: 5000 });
   const opgeslagen = await docs(page);
   const sam = opgeslagen[SAM];
   assert.equal(sam.app, 'kosten');
@@ -246,6 +247,46 @@ test('werkboekimport in het portaal: scope meteen weer gekoppeld en bewaard; opn
   assert.equal(await tweede.page.locator('dialog[open]').count(), 0);
   assert.deepEqual(tweede.fouten, []);
   await tweede.page.close();
+});
+
+test('bij de start zonder wijziging: appstaat en samenvatting kosten in het portaal (nog geen appstaat)', async () => {
+  const { page, fouten } = await open();
+  await wachtOpProject(page);
+  await wachtOpOpslag(page);
+  const d = await docs(page);
+  assert.equal(d[SAM].app, 'kosten');
+  assert.equal(d[SAM].perWbs.length, SCOPE.elementen.filter((e) => e.niveau === 4).length);
+  assert.ok(d[STAAT]);
+  assert.equal(await backupKopie(page), null);
+  assert.deepEqual(fouten, []);
+  await page.close();
+});
+
+test('import met een ander projectnummer: geweigerd vóór vervangen; store en portaal ongewijzigd', async () => {
+  const { page, fouten } = await open({ docs: MET_BEGROTING });
+  await page.waitForFunction(() => window.__begrotingsapp.store.get().begrotingsregels.length > 0);
+  await wachtOpOpslag(page);
+  await page.waitForTimeout(300);
+  const voor = await docs(page);
+  const p0 = await state(page);
+  await page.click('[data-action=import]');
+  await page.waitForSelector('dialog[open] .d-head:has-text("Begroting vervangen")');
+  await page.click('dialog[open] .d-foot button.primary');
+  const kiezer = page.waitForEvent('filechooser');
+  await page.click('dialog .opt >> nth=0');
+  await (await kiezer).setFiles(WERKBOEK);
+  await page.fill('dialog input[name=projectnummer]', '000123');
+  await page.click('dialog .d-foot button.primary');
+  await page.waitForSelector('text=/hoort bij project 000123/');
+  await page.waitForTimeout(1500);
+  assert.equal(await page.locator('dialog[open]').count(), 0, 'geen "Import gereed"');
+  const p = await state(page);
+  assert.equal(p.meta.projectnummer, '000996');
+  assert.equal(p.meta.projectId, PID);
+  assert.equal(JSON.stringify(p), JSON.stringify(p0));
+  assert.deepEqual(await docs(page), voor);
+  assert.deepEqual(fouten, []);
+  await page.close();
 });
 
 test('zonder context: de app opent zoals nu (bestandsknoppen, geen portaalknop, niets naar de adapter)', async () => {

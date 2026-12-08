@@ -17,6 +17,8 @@ let store, handle = null, fileName = '', savedAt = null, saveTimer = null, pendi
 let portaalModus = false;
 /** In het portaal: (project) => Promise die appstaat en samenvatting bewaart; null = niets bewaren (bijv. laadfout). */
 let portaalOpslag = null;
+/** In het portaal: (project) => reden of null; een nieuw project met een reden wordt niet overgenomen. */
+let portaalControle = null;
 const inFrame = () => { try { return window.self !== window.top; } catch { return true; } };
 // In een ingesloten pagina blokkeert de browser de bestandskiezer: dan uploaden/downloaden.
 const supported = () => typeof window.showOpenFilePicker === 'function' && !inFrame();
@@ -215,8 +217,10 @@ export async function newProject() {
   updateLabel();
 }
 
-/** Na een import: het project is nieuw en nog niet aan een bestand gekoppeld. */
+/** Na een import: het project is nieuw en nog niet aan een bestand gekoppeld. Geeft false als het niet is overgenomen. */
 export async function adoptNew(project, name = '') {
+  const reden = portaalModus && portaalControle ? portaalControle(project) : null;
+  if (reden) { toast(`${reden} De import is niet uitgevoerd.`, 8000); return false; }
   await releaseCurrent();
   handle = null;
   fileName = name;
@@ -224,6 +228,7 @@ export async function adoptNew(project, name = '') {
   store.set(project);
   store.setReadOnly(false);
   updateLabel();
+  return true;
 }
 
 async function releaseCurrent() {
@@ -289,9 +294,10 @@ function flushSave() {
  * Projectportaal: aanroepen vóór het eerste store.set. Vanaf nu bewaart elke wijziging (na 1 s) via `opslag(project)`
  * in plaats van in een bestand (opslag null = niets bewaren, bijv. na een laadfout). Geen bestand, browserkopie of lock.
  */
-export function startPortaalModus(opslag) {
+export function startPortaalModus(opslag, { controleer = null } = {}) {
   portaalModus = true;
   portaalOpslag = opslag;
+  portaalControle = controleer;
   clearTimeout(saveTimer);
   pending = false;
   handle = null;
@@ -303,6 +309,9 @@ export function startPortaalModus(opslag) {
 
 /** Draait de app in het Projectportaal? */
 export const inPortaal = () => portaalModus;
+
+/** In het portaal één opslag inplannen (na 1 s), bijv. na de start: appstaat en samenvatting volgen de actuele stand. */
+export function planPortaalOpslag() { if (portaalModus) scheduleSave(); }
 
 /** Openstaande wijzigingen direct bewaren (bijv. vóór teruggaan naar het portaal). */
 export const bewaarNu = () => flushSave();
