@@ -160,3 +160,31 @@ test('stafVoorNaam: AFAS-naam gaat voor de naam van een ander staflid', () => {
   assert.equal(stafVoorNaam(p, 'Nieuwe naam'), a);
   assert.equal(stafVoorNaam(p, 'onbekend'), null);
 });
+
+test('éénmalig koppelen op naam kijkt ook naar de AFAS-naam (getrimd, hoofdletterongevoelig): geen lege dubbele', () => {
+  const s = lid({ naam: 'D. Bijleveld', afasNaam: 'Davy Bijleveld' });
+  const p = leeg([s]);
+  const r = koppelTeam(p, [{ id: 'd', naam: '  davy bijleveld ', rol: 'OL', organisatie: 'Nobleo' }]);
+  assert.equal(p.staf.length, 1);
+  assert.equal(r.toegevoegd, 0);
+  assert.equal(s.portaalId, 'd');
+  assert.equal(s.naam, 'davy bijleveld');
+  assert.equal(s.functieId, 'Functie 03');
+  assert.equal(stafVoorNaam(p, 'Davy Bijleveld'), s);
+});
+
+test('inactief of verdwenen gekoppeld lid krijgt nietInPortaal; weer actief haalt het weg', () => {
+  const a = lid({ naam: 'Anna', portaalId: 'a' });
+  const b = lid({ naam: 'Bert', portaalId: 'b' });
+  const c = lid({ naam: 'Cor', portaalId: 'c' });
+  const p = leeg([a, b, c]);
+  koppelTeam(p, [{ id: 'a', naam: 'Anna', actief: false }, { id: 'c', naam: 'Cor' }]);
+  assert.equal(a.nietInPortaal, true);
+  assert.equal(b.nietInPortaal, true);
+  assert.equal(c.nietInPortaal, undefined);
+  const voor = structuredClone(p);
+  koppelTeam(p, [{ id: 'a', naam: 'Anna', actief: false }, { id: 'c', naam: 'Cor' }]);
+  assert.deepEqual(p, voor, 'idempotent');
+  koppelTeam(p, [{ id: 'a', naam: 'Anna' }, { id: 'b', naam: 'Bert' }, { id: 'c', naam: 'Cor' }]);
+  for (const s of [a, b, c]) assert.equal(s.nietInPortaal, undefined, s.naam);
+});

@@ -34,7 +34,8 @@ export function stafPlanning(p, lid) {
 
 /**
  * Nieuw staflid. Optioneel: portaalId (id van het teamlid in Projectorganisatie; naam, rol en bedrijf komen dan uit het
- * portaal) en afasNaam (naam in de AFAS-uren als die afwijkt van naam).
+ * portaal), afasNaam (naam in de AFAS-uren als die afwijkt van naam) en nietInPortaal (gekoppeld lid is inactief of
+ * niet meer in Projectorganisatie).
  */
 export function nieuwStaflid(velden = {}) {
   return { id: newId(), naam: '', rol: '', functieId: '', bedrijf: '', vakgebied: '', specialisme: '', inzet: {}, ...velden };

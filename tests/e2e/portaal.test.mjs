@@ -463,6 +463,11 @@ test('staf gekoppeld aan Projectorganisatie: op naam gekoppeld en bijgewerkt (AF
   await tweede.page.click('.tab[data-tab=begroting]'); await tweede.page.click('#view-begroting .subtab[data-sub=staf]');
   const davyRij = tweede.page.locator('#staf tbody tr').filter({ hasText: 'D. Bijleveld-Jansen' });
   assert.equal((await davyRij.locator('td[data-k=afasNaam]').textContent()).trim(), 'Davy Bijleveld');
+  // Nina is uit Projectorganisatie verdwenen: zichtbaar met de tag "niet meer in Projectorganisatie", Davy niet.
+  const ninaTwee = tweede.page.locator('#staf tbody tr').filter({ hasText: 'Nina Nieuw' });
+  assert.match(await ninaTwee.locator('td[data-k=naam]').getAttribute('class'), /niet-in-portaal/);
+  assert.equal(await ninaTwee.locator('td[data-k=naam]').evaluate((td) => getComputedStyle(td, '::after').content), '"niet meer in Projectorganisatie"');
+  assert.doesNotMatch(await davyRij.locator('td[data-k=naam]').getAttribute('class'), /niet-in-portaal/);
   assert.deepEqual(tweede.fouten, []);
   await tweede.page.close();
 });

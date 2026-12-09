@@ -47,7 +47,7 @@ export function mountStaf(view, store) {
       const tekst = (key, label, veld, breedte) => ({ key, label, soort: 'tekst', breedte, waarde: (s) => s[veld], zet: (s, v) => { s[veld] = v; } });
       // In portaalmodus: naam, rol en bedrijf van gekoppelde stafleden alleen-lezen (beheerd in Projectorganisatie).
       const beheerd = (k) => (portaal ? { ...k, titel: `${k.label}: bij gekoppelde medewerkers ${BEHEERD_IN_PORTAAL}`, bewerkbaar: (s) => !gekoppeld(s),
-        klasse: (s) => (gekoppeld(s) ? 'portaal-beheerd' : '') } : k);
+        klasse: (s) => [gekoppeld(s) ? 'portaal-beheerd' : '', k.key === 'naam' && gekoppeld(s) && s.nietInPortaal ? 'niet-in-portaal' : ''].filter(Boolean).join(' ') } : k);
       return [
         beheerd(tekst('naam', 'Naam', 'naam', 170)),
         ...(portaal ? [{ ...tekst('afasNaam', 'AFAS-naam', 'afasNaam', 150), titel: 'Naam in de AFAS-uren, als die afwijkt van de naam (bij een naamswijziging in Projectorganisatie blijft de oude naam hier staan)' }] : []),
