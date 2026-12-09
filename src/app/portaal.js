@@ -4,7 +4,7 @@ import { h, toast, dialog } from './ui.js';
 import { lokaleDatum } from '../core/dates.js';
 import { parseProject } from '../core/storage.js';
 import { berekenStand } from '../core/voortgang.js';
-import { projectUitScope, koppelScope, waaromNietKoppelbaar } from '../core/portaalProject.js';
+import { projectUitScope, koppelScope, koppelTeam, waaromNietKoppelbaar } from '../core/portaalProject.js';
 import { bewaarInPortaal } from '../core/portaalSamenvatting.js';
 import { naarScope } from '../portaal/portaalClient.js';
 import { startPortaalModus, bewaarNu, planPortaalOpslag, vergeetOpenstaand } from './fileIO.js';
@@ -45,6 +45,8 @@ export async function startInPortaal(portaal, store) {
   project.lock = null;
   let scopeFout = null;
   if (!laadFout) { try { koppelScope(project, scope, datum); } catch (e) { scopeFout = e; } }
+  // Staf aan het team in Projectorganisatie koppelen (naam, rol, bedrijf); niet bij een project van een ander portaalproject.
+  if (!laadFout && !scopeFout) koppelTeam(project, s.team);
 
   // Bestandsknoppen weg, terug naar het portaal.
   for (const a of ['new', 'open', 'save']) {
@@ -85,7 +87,7 @@ export async function startInPortaal(portaal, store) {
     queueMicrotask(() => {
       if (store.isReadOnly()) return;
       try {
-        store.mutate('scope uit het portaal', (p) => { koppelScope(p, scope, lokaleDatum()); });
+        store.mutate('scope uit het portaal', (p) => { koppelScope(p, scope, lokaleDatum()); koppelTeam(p, s.team); });
       } catch (e) {
         toast(`De scope uit het portaal is niet gekoppeld: ${e.message}`, 8000);
       }
