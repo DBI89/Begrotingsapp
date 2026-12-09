@@ -13,10 +13,17 @@ export function weken(p) {
   });
 }
 
-/** Medewerker bij een naam uit de urenregistratie (hoofdletter- en spatieongevoelig, zoals Excel). */
+/** Naam vergelijken zoals Excel: hoofdletter- en spatieongevoelig. */
+export const zelfdeNaam = (a, b) => norm(a) === norm(b);
+
+/**
+ * Medewerker bij een naam uit de urenregistratie (hoofdletter- en spatieongevoelig, zoals Excel). Eerst op de AFAS-naam
+ * (afasNaam: de naam in AFAS als de naam in de app daarvan afwijkt, bijv. na een naamswijziging uit het portaal), dan op naam.
+ */
 export function stafVoorNaam(p, naam) {
   const k = norm(naam);
-  return (p.staf || []).find((s) => norm(s.naam) === k) || null;
+  const staf = p.staf || [];
+  return staf.find((s) => s.afasNaam && norm(s.afasNaam) === k) || staf.find((s) => norm(s.naam) === k) || null;
 }
 
 export function stafPlanning(p, lid) {
@@ -25,6 +32,11 @@ export function stafPlanning(p, lid) {
   return { tarief, uren, budget: uren * tarief };
 }
 
+/**
+ * Nieuw staflid. Optioneel: portaalId (id van het teamlid in Projectorganisatie; naam, rol en bedrijf komen dan uit het
+ * portaal), afasNaam (naam in de AFAS-uren als die afwijkt van naam) en nietInPortaal (gekoppeld lid is inactief of
+ * niet meer in Projectorganisatie).
+ */
 export function nieuwStaflid(velden = {}) {
   return { id: newId(), naam: '', rol: '', functieId: '', bedrijf: '', vakgebied: '', specialisme: '', inzet: {}, ...velden };
 }

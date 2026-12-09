@@ -397,3 +397,87 @@ test('item 3: context maar portaal niet bereikbaar → melding, geen voorbeeld o
   assert.deepEqual(fouten, []);
   await page.close();
 });
+
+test('staf gekoppeld aan Projectorganisatie: op naam gekoppeld en bijgewerkt (AFAS-naam bewaard), nieuw persoon zonder functiegroep, organisatie en inactief niet; naam/rol/bedrijf alleen-lezen, geen "+ Medewerker"', async () => {
+  const team = [
+    { id: 'p-davy', naam: 'D. Bijleveld-Jansen', rol: 'Integraal ontwerpleider', organisatie: 'Nobleo', soort: 'persoon' },
+    { id: 'p-ruud', naam: 'ruud steenbrink ', rol: 'Constructeur', organisatie: 'Nobleo' },
+    { id: 'p-nieuw', naam: 'Nina Nieuw', rol: 'Tekenaar', organisatie: 'Van Boekel', soort: 'persoon' },
+    { id: 'p-ws', naam: 'Waterschap', rol: 'Opdrachtgever', soort: 'organisatie' },
+    { id: 'p-weg', naam: 'Olaf Oud', rol: 'Adviseur', actief: false },
+  ];
+  // Davy staat in de begroting onder zijn AFAS-naam; eerst op naam koppelen, dan hernoemen in het portaal.
+  const eerst = { ...MET_BEGROTING, [`projecten/${PID}`]: { ...structuur, team: [{ ...team[0], naam: 'Davy Bijleveld' }, ...team.slice(1)] } };
+  const { page, fouten } = await open({ docs: eerst });
+  await page.waitForFunction(() => window.__begrotingsapp.store.get().begrotingsregels.length > 0);
+  await wachtOpOpslag(page);
+  let p = await state(page);
+  assert.equal(p.staf.length, 14, '13 + Nina; geen Waterschap, geen Olaf');
+  assert.equal(p.staf.find((s) => s.naam === 'Davy Bijleveld').portaalId, 'p-davy');
+  const ruud = p.staf.find((s) => s.portaalId === 'p-ruud');
+  assert.equal(ruud.naam, 'ruud steenbrink');
+  assert.equal(ruud.afasNaam, undefined, 'alleen hoofdletters anders: AFAS-uren vallen er nog op');
+  assert.equal(ruud.rol, 'Constructeur');
+  assert.equal(ruud.functieId, 'Functie 11', 'functiegroep blijft lokaal');
+  const nina = p.staf.find((s) => s.portaalId === 'p-nieuw');
+  assert.deepEqual([nina.naam, nina.rol, nina.bedrijf, nina.functieId], ['Nina Nieuw', 'Tekenaar', 'Van Boekel', '']);
+
+  await page.click('.tab[data-tab=begroting]'); await page.click('#view-begroting .subtab[data-sub=staf]');
+  assert.equal(await page.locator('[data-staf=nieuw]').isVisible(), false);
+  assert.match(await page.locator('.toolbar:has([data-staf=verwijderen]) .hint').textContent(), /beheerd in Projectorganisatie \(Projectportaal\)/);
+  assert.match(await page.locator('[data-staf=zonder-functie]').textContent(), /functiegroep invullen/);
+  const ninaRij = page.locator('#staf tbody tr').filter({ hasText: 'Nina Nieuw' });
+  assert.match(await ninaRij.locator('td[data-k=functie]').getAttribute('class'), /functie-leeg/);
+  for (const k of ['naam', 'rol', 'bedrijf']) assert.match(await ninaRij.locator(`td[data-k=${k}]`).getAttribute('class'), /\bro\b/, k);
+  assert.doesNotMatch(await ninaRij.locator('td[data-k=functie]').getAttribute('class'), /\bro\b/);
+  assert.match(await page.locator('#staf thead th', { hasText: 'Naam' }).first().getAttribute('title'), /beheerd in Projectorganisatie \(Projectportaal\)/);
+  // Functiegroep invullen kan hier.
+  await page.evaluate(() => window.__begrotingsapp.store.mutate('functie', (q) => { q.staf.find((s) => s.portaalId === 'p-nieuw').functieId = 'Functie 03'; }));
+  await page.waitForFunction(() => !document.querySelector('[data-staf=zonder-functie]'));
+  // Verwijderen van een gekoppeld lid wordt geweigerd.
+  await ninaRij.locator('td[data-k=rol]').click();
+  await page.click('[data-staf=verwijderen]');
+  assert.equal(await page.locator('dialog[open]').count(), 0);
+  assert.equal((await state(page)).staf.length, 14);
+  await page.waitForFunction(() => /opgeslagen/.test(document.querySelector('#file-state')?.textContent || ''));
+  await page.waitForTimeout(1500); // debounce: de opslag na de functiewijziging
+  const opgeslagen = await docs(page);
+  assert.deepEqual(fouten, []);
+  await page.close();
+
+  // Tweede start: Davy hernoemd in Projectorganisatie, Nina verdwenen. AFAS-naam bewaard, niemand verwijderd.
+  opgeslagen[`projecten/${PID}`] = { ...structuur, team: team.filter((l) => l.id !== 'p-nieuw') };
+  const tweede = await open({ docs: opgeslagen });
+  await tweede.page.waitForFunction(() => window.__begrotingsapp.store.get().begrotingsregels.length > 0);
+  p = await state(tweede.page);
+  assert.equal(p.staf.length, 14);
+  const davy = p.staf.find((s) => s.portaalId === 'p-davy');
+  assert.deepEqual([davy.naam, davy.afasNaam, davy.rol, davy.functieId], ['D. Bijleveld-Jansen', 'Davy Bijleveld', 'Integraal ontwerpleider', 'Functie 12']);
+  assert.equal(p.staf.find((s) => s.portaalId === 'p-nieuw').functieId, 'Functie 03');
+  // De AFAS-uren van Davy blijven bij hem: in Capaciteit geen rij "Davy Bijleveld" buiten de staf, wel werkelijke uren bij hem.
+  assert.ok(p.uren.regels.some((r) => r.naam === 'Davy Bijleveld'));
+  await tweede.page.click('.tab[data-tab=inzichten]'); await tweede.page.click('#view-inzichten .subtab[data-sub=capaciteit]');
+  await tweede.page.locator('#capaciteit tbody tr').first().waitFor();
+  assert.equal(await tweede.page.locator('#capaciteit tbody tr[data-naam="Davy Bijleveld"]').count(), 0);
+  assert.ok(await tweede.page.locator('#capaciteit tbody tr[data-soort=werkelijk][data-naam="D. Bijleveld-Jansen"]').count() > 0);
+  await tweede.page.click('.tab[data-tab=begroting]'); await tweede.page.click('#view-begroting .subtab[data-sub=staf]');
+  const davyRij = tweede.page.locator('#staf tbody tr').filter({ hasText: 'D. Bijleveld-Jansen' });
+  assert.equal((await davyRij.locator('td[data-k=afasNaam]').textContent()).trim(), 'Davy Bijleveld');
+  // Nina is uit Projectorganisatie verdwenen: zichtbaar met de tag "niet meer in Projectorganisatie", Davy niet.
+  const ninaTwee = tweede.page.locator('#staf tbody tr').filter({ hasText: 'Nina Nieuw' });
+  assert.match(await ninaTwee.locator('td[data-k=naam]').getAttribute('class'), /niet-in-portaal/);
+  assert.equal(await ninaTwee.locator('td[data-k=naam]').evaluate((td) => getComputedStyle(td, '::after').content), '"niet meer in Projectorganisatie"');
+  assert.doesNotMatch(await davyRij.locator('td[data-k=naam]').getAttribute('class'), /niet-in-portaal/);
+  assert.deepEqual(tweede.fouten, []);
+  await tweede.page.close();
+});
+
+test('staf zonder portaalcontext: "+ Medewerker" zichtbaar, geen AFAS-naamkolom', async () => {
+  const { page, fouten } = await open({ context: false });
+  await page.waitForFunction(() => !!window.__begrotingsapp?.store.get());
+  await page.click('.tab[data-tab=begroting]'); await page.click('#view-begroting .subtab[data-sub=staf]');
+  assert.equal(await page.locator('[data-staf=nieuw]').isVisible(), true);
+  assert.equal(await page.locator('#staf thead th', { hasText: 'AFAS-naam' }).count(), 0);
+  assert.deepEqual(fouten, []);
+  await page.close();
+});
