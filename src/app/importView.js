@@ -27,7 +27,7 @@ async function importeerWerkboekBestand() {
     const { project, rapport } = importWerkboek(XLSX, new Uint8Array(await f.arrayBuffer()), { projectnummer });
     project.uren.geimporteerdOp = vandaag();
     sluitImportPeriodes(project, { datum: vandaag() });
-    await adoptNew(project, '');
+    if (!(await adoptNew(project, ''))) return; // geweigerd (bijv. ander project dan in het portaal)
     const tel = (n) => project.elementen.filter((e) => e.niveau === n).length;
     await dialog('Import gereed', h('div', {},
       h('p', {}, `${project.meta.naam}: ${tel(2)} werkdomeinen, ${tel(3)} werkpakketten, ${tel(4)} activiteiten, ${project.begrotingsregels.length} begrotingsregels, `,
@@ -49,7 +49,7 @@ async function importeerScopeBestand() {
     if (!g) return;
     const p = nieuwProjectUitScope(scope, { startdatum: g.startdatum, naam: g.naam });
     p.scopeBron = { bestandsnaam: f.name, gekoppeldOp: vandaag(), verdwenen: [] };
-    await adoptNew(p, '');
+    if (!(await adoptNew(p, ''))) return;
     toast(`Project gemaakt uit ${f.name}: ${p.elementen.length - 1} elementen.`, 5000);
   } catch (e) {
     await dialog('Importeren mislukt', h('p', {}, e.message));

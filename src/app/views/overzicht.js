@@ -7,6 +7,7 @@ import { normKleur } from '../../core/dashboard.js';
 import { voorspeldeVoortgang } from '../../core/planning.js';
 import { SOORTEN_MET_ONBEKEND } from '../../core/lijsten.js';
 import { fmtEuro, fmtProcent, fmtKpi } from '../invoer.js';
+import { plaatsFilterBalk, zichtbareElementen, bijFilterWijziging } from '../portaalFilter.js';
 
 const inspring = (n) => ' '.repeat(Math.max(0, n - 1));
 const STATUS = { Afgerond: 'af', 'In productie': 'ip', 'Niet gestart': 'ng' };
@@ -53,13 +54,14 @@ function detail(p, stand, a, g) {
 }
 
 /** Overzichtstabel; ook gebruikt door de PDF-rapportage (dan zonder uitklappen). */
-export function renderOverzicht(p, stand, { alleenWerkpakketten = false, open = new Set(), dicht = new Set(), interactief = true, kopRij = null } = {}) {
+export function renderOverzicht(p, stand, { alleenWerkpakketten = false, open = new Set(), dicht = new Set(), interactief = true, kopRij = null, zichtbaar = null } = {}) {
   const kop = h('tr', {}, ['Code', 'Activiteit', 'Status', '% gereed', 'Budget (BAC)', 'Kosten (AC)', 'Verdiend (EV)', 'Prognose einde', 'Delta', 'CPI', 'SPI', 'Controle']
     .map((t, i) => h('th', { class: i >= 3 && i <= 10 ? 'num' : '' }, t)));
   const body = h('tbody');
   const verborgenDoor = new Set(); // ids onder een dichtgeklapt werkdomein of werkpakket
   for (const e of p.elementen) if (dicht.has(e.ouderId) || verborgenDoor.has(e.ouderId)) verborgenDoor.add(e.id);
   for (const e of p.elementen) {
+    if (zichtbaar && !zichtbaar.has(e.id)) continue; // filter uit het Projectportaal
     const isAct = e.niveau === MAX_NIVEAU_ELEMENT;
     const g = isAct ? stand.activiteiten[e.id] : stand.elementen[e.id];
     if (!g) continue;
@@ -94,6 +96,7 @@ export function mountOverzicht(view, store) {
   const wrap = h('div', { class: 'tabel-wrap', id: 'overzicht' });
   view.append(h('div', { class: 'toolbar' }, wpKnop, h('span', { class: 'sep' }), label,
     h('span', { class: 'hint' }, 'Klik op een activiteit voor alle cijfers en de verantwoording. Totalen zijn gewogen.')), wrap);
+  plaatsFilterBalk(view, wrap);
   wrap.addEventListener('click', (e) => {
     const klap = e.target.closest('.klap');
     if (klap) {
@@ -114,12 +117,13 @@ export function mountOverzicht(view, store) {
     label.textContent = `Peilperiode ${p.meta.peilperiode} · ${bevroren ? 'afgesloten' : 'herberekend'}`;
     wpKnop.classList.toggle('primary', alleenWp);
     const top = wrap.scrollTop;
-    wrap.replaceChildren(renderOverzicht(p, stand, { alleenWerkpakketten: alleenWp, open, dicht }));
+    wrap.replaceChildren(renderOverzicht(p, stand, { alleenWerkpakketten: alleenWp, open, dicht, zichtbaar: zichtbareElementen(p) }));
     wrap.scrollTop = top;
     const eerste = wrap.querySelector('tbody td:nth-child(1)');
     if (eerste) wrap.style.setProperty('--k1', `${eerste.offsetWidth}px`);
   });
   store.subscribe(render);
+  bijFilterWijziging(render);
   render();
   return { openActiviteit(id) { open.add(id); alleenWp = false; dicht.clear(); render(); wrap.querySelector(`tr[data-id="${id}"]`)?.scrollIntoView({ block: 'center' }); } };
 }

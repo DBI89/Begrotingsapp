@@ -13,6 +13,12 @@ const TYPES = [{ description: 'Begrotingsbestand', accept: { 'application/json':
 // zodat ongedaan maken (dat een oudere kopie van het project terugzet) hem niet uit het bestand haalt.
 let mijnLock = null;
 let store, handle = null, fileName = '', savedAt = null, saveTimer = null, pending = false, saving = Promise.resolve();
+/** Draait de app in het Projectportaal? Dan geen bestanden, browserkopie of lock (los van of opslaan kan). */
+let portaalModus = false;
+/** In het portaal: (project) => Promise die appstaat en samenvatting bewaart; null = niets bewaren (bijv. laadfout). */
+let portaalOpslag = null;
+/** In het portaal: (project) => reden of null; een nieuw project met een reden wordt niet overgenomen. */
+let portaalControle = null;
 const inFrame = () => { try { return window.self !== window.top; } catch { return true; } };
 // In een ingesloten pagina blokkeert de browser de bestandskiezer: dan uploaden/downloaden.
 const supported = () => typeof window.showOpenFilePicker === 'function' && !inFrame();
@@ -33,6 +39,7 @@ function updateLabel() {
   const el = document.getElementById('file-state');
   if (!el) return;
   const ro = store.isReadOnly() ? ' · alleen lezen' : '';
+  if (portaalModus) { el.textContent = `Projectportaal${savedAt ? ` · opgeslagen ${savedAt}` : ''}${ro}`; return; }
   if (!handle) el.textContent = fileName ? `${fileName} (niet gekoppeld)${ro}` : `Niet opgeslagen${ro}`;
   else el.textContent = `${fileName}${savedAt ? ` · opgeslagen ${savedAt}` : ''}${ro}`;
 }
@@ -50,10 +57,35 @@ async function writeHandle() {
 }
 
 function backup() {
+  if (portaalModus) return; // in het portaal nooit een browserkopie
   ls((s) => s.setItem(BACKUP_KEY, JSON.stringify({ savedAt: new Date().toISOString(), fileName, project: store.get() })));
 }
 
+async function writePortaal() {
+  // pending pas definitief kwijt na een geslaagde opslag; mislukt het, dan blijft de wijziging openstaan
+  // (beforeunload waarschuwt, bewaarNu meldt false).
+  pending = false;
+  try {
+    await portaalOpslag(store.get()); // altijd de actuele stand op het moment van schrijven
+  } catch (e) {
+    pending = true;
+    throw e;
+  }
+  savedAt = new Date().toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+  updateLabel();
+}
+
 function scheduleSave() {
+  if (portaalModus) {
+    // zelfde moment als de automatische opslag in een bestand: 1 s na de laatste wijziging
+    if (!portaalOpslag || store.isReadOnly()) return;
+    clearTimeout(saveTimer);
+    pending = true;
+    saveTimer = setTimeout(() => {
+      saving = saving.then(writePortaal).catch((e) => toast(`Opslaan in het portaal mislukt: ${e.message}`, 6000));
+    }, 1000);
+    return;
+  }
   backup();
   if (!handle || store.isReadOnly()) return;
   clearTimeout(saveTimer);
@@ -111,11 +143,13 @@ async function adopt(project, newHandle, name, { forceReadOnly = false } = {}) {
 }
 
 export async function confirmLeaveUnsaved(action) {
+  if (portaalModus) return true;
   if (handle || !heeftInhoud(store.get())) return true;
   return confirmDialog('Niet opgeslagen werk', `Het huidige project is niet als bestand opgeslagen. Toch ${action}? Gebruik anders eerst Opslaan.`, `Toch ${action}`);
 }
 
 export async function openProject() {
+  if (portaalModus) return; // in het portaal: geen eigen bestanden
   try {
     if (!(await confirmLeaveUnsaved('openen'))) return;
     if (supported()) {
@@ -135,6 +169,7 @@ export async function openProject() {
 }
 
 export async function saveProject({ saveAs = false } = {}) {
+  if (portaalModus) { if (portaalOpslag && !store.isReadOnly()) { pending = true; await flushSave(); } return; }
   const p = store.get();
   if (store.isReadOnly()) { toast('Alleen-lezen geopend: opslaan is uitgeschakeld.'); return; }
   const name = `${(`${p.meta.projectnummer} ${p.meta.naam}`.trim() || 'project').replace(/[\\/:*?"<>|]/g, '-')}.begroting.json`;
@@ -177,6 +212,7 @@ export async function vraagProjectgegevens(titel = 'Nieuw project', vooraf = {})
 }
 
 export async function newProject() {
+  if (portaalModus) return;
   if (!(await confirmLeaveUnsaved('een nieuw project beginnen'))) return;
   const g = await vraagProjectgegevens();
   if (!g) return;
@@ -188,8 +224,10 @@ export async function newProject() {
   updateLabel();
 }
 
-/** Na een import: het project is nieuw en nog niet aan een bestand gekoppeld. */
+/** Na een import: het project is nieuw en nog niet aan een bestand gekoppeld. Geeft false als het niet is overgenomen. */
 export async function adoptNew(project, name = '') {
+  const reden = portaalModus && portaalControle ? portaalControle(project) : null;
+  if (reden) { toast(`${reden} De import is niet uitgevoerd.`, 8000); return false; }
   await releaseCurrent();
   handle = null;
   fileName = name;
@@ -197,6 +235,7 @@ export async function adoptNew(project, name = '') {
   store.set(project);
   store.setReadOnly(false);
   updateLabel();
+  return true;
 }
 
 async function releaseCurrent() {
@@ -213,11 +252,16 @@ async function releaseCurrent() {
 
 /** Vóór een import: bevestiging als er een project open is (opgeslagen of niet). */
 export async function confirmVervangen(action) {
+  if (portaalModus) {
+    if (store.isReadOnly()) { toast('Alleen-lezen geopend: importeren is uitgeschakeld.'); return false; }
+    return confirmDialog('Begroting vervangen', 'Importeren maakt een nieuwe begroting en vervangt die in het Projectportaal. De scope uit het portaal wordt daarna weer gekoppeld.', 'Vervangen');
+  }
   if (!handle) return confirmLeaveUnsaved(action);
   return confirmDialog('Huidig project sluiten', `Importeren maakt een nieuw project. Het huidige project is opgeslagen in ${fileName} en wordt gesloten.`, 'Doorgaan');
 }
 
 export async function offerRestore() {
+  if (portaalModus) return false;
   const raw = ls((s) => s.getItem(BACKUP_KEY));
   if (!raw) return false;
   let data;
@@ -237,7 +281,7 @@ export async function offerRestore() {
 
 /** Proefversie: laad het VBG-voorbeeld als er nog niets geladen is (alleen via http, niet als los bestand). */
 export async function loadSample() {
-  if (heeftInhoud(store.get()) || !location.protocol.startsWith('http')) return;
+  if (portaalModus || heeftInhoud(store.get()) || !location.protocol.startsWith('http')) return;
   try {
     const r = await fetch('voorbeeld.begroting.json');
     if (!r.ok) return;
@@ -247,16 +291,52 @@ export async function loadSample() {
 }
 
 function flushSave() {
-  if (!pending || !handle || store.isReadOnly()) return;
+  if (!pending || (portaalModus ? !portaalOpslag : !handle) || store.isReadOnly()) return saving;
   clearTimeout(saveTimer);
-  saving = saving.then(writeHandle).catch((e) => toast(`Opslaan mislukt: ${e.message}`, 6000));
+  saving = saving.then(portaalModus ? writePortaal : writeHandle).catch((e) => toast(`Opslaan mislukt: ${e.message}`, 6000));
+  return saving;
+}
+
+/**
+ * Projectportaal: aanroepen vóór het eerste store.set. Vanaf nu bewaart elke wijziging (na 1 s) via `opslag(project)`
+ * in plaats van in een bestand (opslag null = niets bewaren, bijv. na een laadfout). Geen bestand, browserkopie of lock.
+ */
+export function startPortaalModus(opslag, { controleer = null } = {}) {
+  portaalModus = true;
+  portaalOpslag = opslag;
+  portaalControle = controleer;
+  clearTimeout(saveTimer);
+  pending = false;
+  handle = null;
+  fileName = '';
+  savedAt = null;
+  mijnLock = null;
+  updateLabel();
+}
+
+/** Draait de app in het Projectportaal? */
+export const inPortaal = () => portaalModus;
+
+/** In het portaal één opslag inplannen (na 1 s), bijv. na de start: appstaat en samenvatting volgen de actuele stand. */
+export function planPortaalOpslag() { if (portaalModus) scheduleSave(); }
+
+/** Openstaande wijzigingen direct bewaren (bijv. vóór teruggaan naar het portaal). */
+export async function bewaarNu() {
+  await flushSave();
+  return !pending;
+}
+
+/** Openstaande wijzigingen bewust laten vallen (gebruiker kiest "toch teruggaan"): geen waarschuwing bij weggaan. */
+export function vergeetOpenstaand() {
+  clearTimeout(saveTimer);
+  pending = false;
 }
 
 export function mountFileIO(theStore) {
   store = theStore;
   store.subscribe((label) => {
     if (label === 'readonly') { updateLabel(); return; }
-    if (label === 'project') { backup(); updateLabel(); return; }
+    if (label === 'project') { backup(); updateLabel(); return; } // backup() doet niets in het portaal
     scheduleSave();
   });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); });
@@ -264,7 +344,7 @@ export function mountFileIO(theStore) {
     if (handle && !store.isReadOnly()) { clearTimeout(saveTimer); mijnLock = null; releaseLock(store.get()); writeHandle(); }
   });
   window.addEventListener('beforeunload', (e) => {
-    if (pending || (!handle && heeftInhoud(store.get()))) { e.preventDefault(); e.returnValue = ''; }
+    if (pending || (!handle && !portaalModus && heeftInhoud(store.get()))) { e.preventDefault(); e.returnValue = ''; }
   });
   updateLabel();
 }

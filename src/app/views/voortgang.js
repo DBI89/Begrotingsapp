@@ -6,19 +6,22 @@ import { procentTot } from '../../core/voortgang.js';
 import { planningDatum, voorspeldeVoortgang } from '../../core/planning.js';
 import { fmtProcent } from '../invoer.js';
 import { registreer } from '../navigatie.js';
+import { plaatsFilterBalk, zichtbareElementen, bijFilterWijziging } from '../portaalFilter.js';
 
 export function mountVoortgang(view, store) {
   const wrapper = h('div', { style: { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' } });
   view.append(h('div', { class: 'toolbar' }, h('span', { class: 'hint', style: { marginLeft: 0 } },
     'Vul % gereed in bij de periode; een lege periode neemt de laatst ingevulde waarde over (grijs). Afgesloten periodes zijn vergrendeld.')), wrapper);
+  plaatsFilterBalk(view, wrapper);
   let eersteKeer = true;
 
   const rijen = () => {
     const p = store.get();
     const uit = [];
+    const zichtbaar = zichtbareElementen(p); // filter uit het Projectportaal
     let wp = null;
     for (const e of p.elementen) {
-      if (e.niveau !== MAX_NIVEAU_ELEMENT) continue;
+      if (e.niveau !== MAX_NIVEAU_ELEMENT || (zichtbaar && !zichtbaar.has(e.id))) continue;
       const ouder = elementById(p, e.ouderId);
       if (ouder !== wp) { wp = ouder; uit.push({ groep: true, x: ouder }); }
       uit.push({ groep: false, x: e });
@@ -93,6 +96,7 @@ export function mountVoortgang(view, store) {
     }
   });
   store.subscribe(render);
+  bijFilterWijziging(render);
   render();
   registreer('voortgang', ({ activiteitId }) => {
     eersteKeer = false;
